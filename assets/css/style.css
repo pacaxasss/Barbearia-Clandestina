@@ -441,3 +441,118 @@
         cursor: auto !important;
       }
     }
+
+    /* ========================================================
+       MINI BARBER POLE & EXPANSÃO CINÉTICA DOS BARBEIROS
+       ======================================================== */
+    .barber-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .barber-card-name {
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .barber-card-name {
+      letter-spacing: 0.18em !important;
+      color: #ffffff;
+    }
+
+    .mini-barber-pole {
+      width: 6px;
+      height: 22px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 1px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #141414;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    /* Riscas em repouso (Idle) - Deslizar contínuo para cima em loop infinito */
+    .mini-barber-pole::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #1a1a1a;
+      background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.25) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0.25) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 8px 8px;
+      animation: barberPoleScroll 2s linear infinite;
+      opacity: 1;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Riscas no Hover - Vermelho vibrante & Branco puro + aceleração de rotação */
+    .mini-barber-pole::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #e11d48;
+      background-image: linear-gradient(
+        -45deg,
+        #ffffff 25%,
+        transparent 25%,
+        transparent 50%,
+        #ffffff 50%,
+        #ffffff 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 8px 8px;
+      animation: barberPoleScrollFast 1s linear infinite;
+      opacity: 0;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Interatividade ao passar o rato no Card (.group:hover) */
+    .group:hover .mini-barber-pole {
+      border-color: rgba(225, 29, 72, 0.7);
+      box-shadow: 0 0 10px rgba(225, 29, 72, 0.45);
+    }
+
+    .group:hover .mini-barber-pole::before {
+      opacity: 0;
+    }
+
+    .group:hover .mini-barber-pole::after {
+      opacity: 1;
+    }
+
+    @keyframes barberPoleScroll {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: 0 -16px;
+      }
+    }
+
+    @keyframes barberPoleScrollFast {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: 0 -16px;
+      }
+    }
+
+
+
+
+

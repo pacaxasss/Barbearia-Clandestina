@@ -3,8 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BARBEARIA CLANDESTINA | ABRANTES • MODO CLANDESTINO</title>
-  
+
+  <!-- ==================== FAVICON / ÍCONE DO SITE (LOGO ORIGINAL) ==================== -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <link rel="icon" type="image/png" href="assets/images/logo_semfundo.png">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+
+  <!-- ==================== SEO & METADADOS PRINCIPAIS ==================== -->
+  <title>BARBEARIA CLANDESTINA | Barbearia em Abrantes • Cortes &amp; Barboterapia</title>
+  <meta name="description" content="Barbearia Clandestina no centro histórico de Abrantes. Especialistas em corte fade, barba à navalha, ritual de toalha quente e barboterapia. Reserva online direta via Buk.pt.">
+  <meta name="keywords" content="barbearia em abrantes, barbeiro abrantes, barbearia clandestina, corte fade abrantes, barboterapia abrantes, corte de cabelo homem abrantes, toalha quente, skin fade abrantes, aparar barba, corte senior, melhor barbearia abrantes, agendamento online buk pt, barbearia medio tejo">
+  <meta name="author" content="Barbearia Clandestina">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://barbeariaclandestina.pt/">
+
+  <!-- Metadados de Geolocalização (SEO Local Abrantes) -->
+  <meta name="geo.region" content="PT-14">
+  <meta name="geo.placename" content="Abrantes, Santarém, Portugal">
+  <meta name="geo.position" content="39.4637;-8.1983">
+  <meta name="ICBM" content="39.4637, -8.1983">
+
+  <!-- Open Graph / Redes Sociais (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="business.business">
+  <meta property="og:title" content="BARBEARIA CLANDESTINA | Barbearia em Abrantes">
+  <meta property="og:description" content="O ritual da navalha, corte fade milimétrico e toalha quente no centro histórico de Abrantes. Marcação direta no Buk.pt.">
+  <meta property="og:image" content="assets/images/logo.jpg">
+  <meta property="og:url" content="https://barbeariaclandestina.pt/">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Barbearia Clandestina">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BARBEARIA CLANDESTINA | Barbearia em Abrantes">
+  <meta name="twitter:description" content="Precisão, detalhe e autenticidade desde 2021 em Abrantes. Reserva o teu serviço online.">
+  <meta name="twitter:image" content="assets/images/logo.jpg">
+
+  <!-- Dados Estruturados Schema.org / JSON-LD (Google Rich Snippets & Maps) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Barbearia Clandestina",
+    "image": "https://barbeariaclandestina.pt/assets/images/logo.jpg",
+    "url": "https://barbeariaclandestina.pt/",
+    "telephone": "+351912345678",
+    "priceRange": "€€",
+    "currenciesAccepted": "EUR",
+    "paymentAccepted": "Cash, Multibanco, MBWay",
+    "description": "Fundada em 2021 no coração de Abrantes, a Barbearia Clandestina oferece serviços de corte de cabelo masculino, fade, desenho de barba à navalha e barboterapia.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Abrantes",
+      "addressRegion": "Santarém",
+      "postalCode": "2200",
+      "addressCountry": "PT"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 39.4637,
+      "longitude": -8.1983
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:20",
+        "closes": "13:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Serviços Barbearia Clandestina",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Corte de Cabelo (Fade / Tesoura)"
+          },
+          "price": "12.00",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Corte + Barba"
+          },
+          "price": "18.00",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Corte + Barboterapia"
+          },
+          "price": "22.00",
+          "priceCurrency": "EUR"
+        }
+      ]
+    },
+    "sameAs": [
+      "https://instagram.com/abarbeariaclandestina",
+      "https://linktr.ee/Barbeariaclandestina",
+      "https://buk.pt/barbearia-clandestina"
+    ]
+  }
+  </script>
+
   <!-- Tailwind CSS CDN & Configuração Externa -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
@@ -276,7 +390,7 @@
 
 
   <!-- ==================== REGISTO LATERAL DE PROFUNDIDADE (BARBER SCROLL DEPTH) ==================== -->
-  <aside id="barber-scroll-track" class="fixed right-3 lg:right-5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center select-none pointer-events-auto">
+  <aside id="barber-scroll-track" class="fixed right-3 lg:right-5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center select-none opacity-0 translate-x-4 pointer-events-none">
     <div class="relative w-8 flex flex-col items-center py-4 bg-black/85 backdrop-blur-md border border-neutral-800 rounded-full shadow-2xl">
       
       <!-- Lâmina de Navalha Indicadora Deslizante com Giro Tátil -->
@@ -326,7 +440,7 @@
   </aside>
 
   <!-- ==================== HEADER COM FOCO P&B ==================== -->
-  <header class="fixed top-0 left-0 w-full z-50 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-neutral-800 transition-all">
+  <header class="fixed top-0 left-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/10 transition-all">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
       
@@ -338,30 +452,27 @@
         <div class="flex flex-col">
           <span class="font-title text-lg sm:text-xl tracking-widest uppercase text-white leading-none">CLANDESTINA</span>
           <span class="font-mono text-[8px] sm:text-[9px] text-neutral-400 uppercase tracking-widest mt-0.5">
-            <span class="text-white font-bold">ABRANTES</span> • EST. 2019
+            <span class="text-white font-bold">ABRANTES</span> • EST. 2021
           </span>
         </div>
       </a>
 
-      <!-- Navegação Editorial Monocromática -->
-      <nav class="hidden md:flex items-center gap-6 xl:gap-8 text-xs font-mono uppercase tracking-widest text-neutral-400">
-        <a href="#home" class="interactive-el hover:text-white transition-colors razor-slash py-1 text-white">Início</a>
+      <!-- Navegação Editorial Monocromática Simplificada (Foco Essencial) -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 xl:gap-11 text-xs font-mono uppercase tracking-widest text-neutral-400">
         <a href="#quemsomos" class="interactive-el hover:text-white transition-colors razor-slash py-1">História</a>
         <a href="#equipa" class="interactive-el hover:text-white transition-colors razor-slash py-1">Equipa</a>
         <a href="#servicos" class="interactive-el hover:text-white transition-colors razor-slash py-1">Serviços</a>
-        <a href="#cartao" class="interactive-el hover:text-white transition-colors razor-slash py-1">Caderneta</a>
         <a href="#galeria" class="interactive-el hover:text-white transition-colors razor-slash py-1">Galeria</a>
-        <a href="#feedbacks" class="interactive-el hover:text-white transition-colors razor-slash py-1">Avaliações</a>
         <a href="#contacto" class="interactive-el hover:text-white transition-colors razor-slash py-1">Contacto</a>
       </nav>
 
       <!-- Painel de Ações & Marcação -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Botão Marcar em Preto & Branco com Alto Contraste (desktop / tablet) -->
-        <button onclick="openBookingModal('Geral')" class="interactive-el hidden sm:flex px-4 sm:px-6 py-2 sm:py-2.5 bg-white hover:bg-neutral-200 text-black font-title text-xs sm:text-sm uppercase tracking-wider transition-all items-center gap-1.5 sm:gap-2 shadow-lg shadow-black/60 active:scale-95">
-          <span>MARCAR</span>
+        <!-- Botão Marcar Discreto na Barra Superior (evita competir com o CTA principal da Hero) -> Plataforma Buk.pt -->
+        <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="interactive-el hidden sm:flex px-4 sm:px-5 py-2 bg-transparent hover:bg-white text-white hover:text-black border border-white/30 hover:border-white font-title text-xs sm:text-sm uppercase tracking-wider transition-all items-center gap-1.5 sm:gap-2 active:scale-95 rounded-sm">
+          <span><strong class="font-bold">MARCAR</strong> SERVIÇOS</span>
           <i class="fa-solid fa-scissors text-[10px] sm:text-xs"></i>
-        </button>
+        </a>
 
         <!-- Mobile Menu Toggle (44px+ touch target) -->
         <button id="mobile-menu-btn" aria-label="Abrir Menu de Navegação" class="interactive-el md:hidden text-white text-lg w-11 h-11 border border-neutral-800 bg-[#121212] rounded-sm hover:border-neutral-500 transition-colors flex items-center justify-center active:scale-95">
@@ -379,45 +490,45 @@
       
       <span class="font-mono text-[10px] text-neutral-500 uppercase tracking-widest px-3 mb-1">Navegação Principal</span>
 
-      <a href="#home" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
-        <span>01 Início</span>
+      <a href="#quemsomos" onclick="closeMobileMenu()" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
+        <span>01 História</span>
         <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
       </a>
-      <a href="#quemsomos" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
-        <span>02 História</span>
+      <a href="#equipa" onclick="closeMobileMenu()" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
+        <span>02 Equipa</span>
         <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
       </a>
-      <a href="#equipa" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
-        <span>03 Equipa</span>
+      <a href="#servicos" onclick="closeMobileMenu()" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
+        <span>03 Serviços & Preços</span>
         <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
       </a>
-      <a href="#servicos" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
-        <span>04 Serviços & Preços</span>
+      <a href="#galeria" onclick="closeMobileMenu()" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
+        <span>04 Galeria de Cortes</span>
         <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
       </a>
-      <a href="#cartao" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
-        <span>05 Caderneta Fidelidade</span>
-        <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
-      </a>
-      <a href="#galeria" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
-        <span>06 Galeria de Cortes</span>
-        <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
-      </a>
-      <a href="#feedbacks" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
-        <span>07 Avaliações</span>
-        <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
-      </a>
-      <a href="#contacto" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors">
-        <span>08 Contacto & Mapa</span>
+      <a href="#contacto" onclick="closeMobileMenu()" class="mobile-item flex items-center justify-between px-3 py-3 rounded-sm text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors border-b border-neutral-900">
+        <span>05 Contacto & Mapa</span>
         <i class="fa-solid fa-chevron-right text-[10px] text-neutral-600"></i>
       </a>
 
+      <!-- Atalhos Rápidos Secundários -->
+      <div class="grid grid-cols-2 gap-2 pt-2.5 pb-1 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+        <a href="#cartao" onclick="closeMobileMenu()" class="p-2.5 bg-neutral-900/70 border border-neutral-800 rounded-sm flex items-center justify-between hover:text-white transition-colors">
+          <span>Caderneta</span>
+          <i class="fa-solid fa-stamp text-[9px] text-neutral-500"></i>
+        </a>
+        <a href="#feedbacks" onclick="closeMobileMenu()" class="p-2.5 bg-neutral-900/70 border border-neutral-800 rounded-sm flex items-center justify-between hover:text-white transition-colors">
+          <span>Avaliações</span>
+          <i class="fa-solid fa-star text-[9px] text-neutral-500"></i>
+        </a>
+      </div>
+
       <!-- Ação Direta no Drawer -->
       <div class="pt-4 mt-2 border-t border-neutral-800 space-y-3">
-        <button onclick="closeMobileMenu(); openBookingModal('Geral');" class="w-full py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-base uppercase tracking-wider font-bold shadow-lg flex items-center justify-center gap-2 rounded-sm active:scale-95 transition-all">
-          <span>RESERVAR CADEIRA</span>
+        <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu(); if(window.sound) sound.playScissors();" class="w-full py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-base uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 rounded-sm active:scale-95 transition-all">
+          <span><strong class="font-black text-black">MARCAR</strong> SERVIÇOS</span>
           <i class="fa-solid fa-scissors text-xs"></i>
-        </button>
+        </a>
 
         <!-- Informações Rápidas -->
         <div class="grid grid-cols-2 gap-2 text-[10px] font-mono text-neutral-400 pt-1">
@@ -432,129 +543,79 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION: PRETO E BRANCO COM DETALHES DE BARBEARIA ==================== -->
-  <section id="home" class="min-h-[calc(100svh-4.5rem)] lg:min-h-screen pt-20 lg:pt-20 pb-4 lg:pb-6 flex flex-col justify-between px-4 sm:px-6 lg:px-8 relative border-b border-neutral-800 overflow-hidden bg-[#0a0a0a]">
+  <!-- ==================== HERO SECTION: PRETO E BRANCO COM VÍDEO CINEMATOGRÁFICO CENTRADO ==================== -->
+  <section id="home" class="min-h-[calc(100svh-4.5rem)] lg:min-h-screen pt-20 lg:pt-24 pb-6 lg:pb-8 flex flex-col justify-between px-4 sm:px-6 lg:px-8 relative border-b border-neutral-800 overflow-hidden bg-[#0a0a0a]">
 
-    <!-- Marca d'Água / Ilustração de Fundo Cinematográfica (Exclusivo Mobile - Abordagem 2) -->
-    <div class="lg:hidden absolute -right-3 top-[10%] w-[290px] sm:w-[320px] max-w-[80vw] pointer-events-none select-none z-0 opacity-[0.14] transition-opacity" aria-hidden="true">
-      <img
-        src="assets/images/logo_semfundo.png"
-        alt=""
-        class="w-full h-auto object-contain filter drop-shadow-[0_0_35px_rgba(255,255,255,0.06)]"
+    <!-- Vídeo de Fundo Cinematográfico da Barbearia -->
+    <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+      <video
+        id="hero-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/images/life_clandestina.jpg"
+        class="w-full h-full object-cover object-center contrast-110 brightness-105 opacity-85 scale-[1.02]"
       >
+        <source src="assets/videos/hero-bg.mp4" type="video/mp4">
+      </video>
+      <!-- Vinheta Radial Leve para Preservar Visibilidade do Vídeo e Contraste do Texto -->
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,10,10,0.45)_0%,rgba(10,10,10,0.28)_55%,rgba(10,10,10,0.72)_100%)]"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-[#0a0a0a]/55"></div>
     </div>
 
-    <!-- Contentor com Enquadramento Total sem Scroll -->
-    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-between relative z-10 py-1 sm:py-2">
-      
-      <!-- 1. Top Bar de Barbearia Monocromática Limpa -->
-      <div class="reveal flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest border-b border-neutral-800 pb-2 mb-2 lg:mb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-          <span class="text-white font-bold tracking-wider">BARBEARIA CLANDESTINA</span>
-          <span class="text-neutral-500">• ABRANTES</span>
-        </div>
-        <div class="hidden sm:flex items-center gap-4 text-[10px] text-neutral-400">
-          <span>CORTE DE CABELO</span>
-          <span class="text-neutral-600">•</span>
-          <span>BARBA À NAVALHA</span>
-          <span class="text-neutral-600">•</span>
-          <span>TOALHA QUENTE</span>
-          <span class="text-neutral-600">•</span>
-          <span class="text-white font-bold">DESDE 2019</span>
-        </div>
-      </div>
+    <!-- Contentor Principal Centrado -->
+    <div class="max-w-5xl mx-auto w-full flex-1 flex flex-col justify-between relative z-10">
 
-      <!-- 2. Grid Principal Equilibrado do Hero -->
-      <div class="flex-1 flex flex-col justify-center lg:grid lg:grid-cols-12 gap-5 lg:gap-6 xl:gap-10 items-center py-2 lg:py-3 xl:py-5 my-auto lg:my-auto w-full">
-        
-        <!-- Lado Esquerdo: Tipografia Majestosa & Ações -->
-        <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-5 lg:space-y-3.5 xl:space-y-5 w-full flex-1 lg:flex-initial py-1 lg:py-0">
+      <!-- Espaçador Superior Sutil -->
+      <div class="hidden lg:block h-4" aria-hidden="true"></div>
 
-          <!-- Linha de Título Dominante com Fonte Royal King em Todo o Título -->
-          <div class="reveal w-full pt-1 sm:pt-2 relative z-10">
-            <h1 class="font-royal text-[42px] sm:text-6xl lg:text-5xl xl:text-6xl 2xl:text-7xl text-white tracking-normal uppercase leading-[0.95]">
-              ENTRA EM <span class="text-neutral-500 hover:text-white transition-colors">MODO</span> <br>
-              <span class="inline-block mt-1 sm:mt-1.5 text-white">CLANDESTINO.</span>
-            </h1>
-          </div>
+      <!-- Bloco Central: Tipografia Equilibrada & Ações -->
+      <div class="flex-1 flex flex-col justify-center items-center text-center py-8 my-auto w-full">
 
-          <!-- Parágrafo Editorial de Apresentação com Excelente Leitura -->
-          <p class="reveal text-neutral-300 text-sm sm:text-base lg:text-sm xl:text-base max-w-xl font-sans leading-relaxed relative z-10">
-            Fundada em 2019 no coração de Abrantes para quem exige corte cirúrgico: o zumbido magnético da máquina, o corte rente da shaver, a navalha no couro e o ritual revigorante da toalha quente aromática.
-          </p>
-
-          <!-- Selos Editoriais Sutis (Pills Monocromáticas Apenas Mobile) -->
-          <div class="reveal flex lg:hidden flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs text-neutral-300 uppercase tracking-wider relative z-10">
-            <span class="px-2.5 py-1.5 bg-[#141414]/90 backdrop-blur-sm border border-neutral-800 rounded-sm flex items-center gap-1.5">
-              <i class="fa-solid fa-scissors text-[9px] text-white"></i> Fade & Clássico
-            </span>
-            <span class="px-2.5 py-1.5 bg-[#141414]/90 backdrop-blur-sm border border-neutral-800 rounded-sm flex items-center gap-1.5">
-              <i class="fa-solid fa-fire text-[9px] text-white"></i> Toalha Quente
-            </span>
-            <span class="px-2.5 py-1.5 bg-[#141414]/90 backdrop-blur-sm border border-neutral-800 rounded-sm flex items-center gap-1.5">
-              <i class="fa-solid fa-certificate text-[9px] text-white"></i> Barboterapia
-            </span>
-          </div>
-
-          <!-- Ações Principais: Sem Duplicação no Mobile (Apenas Ver Serviços & Preços no Fluxo) -->
-          <div class="reveal flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-stretch sm:items-center pt-1.5 sm:pt-2 relative z-10">
-            <!-- Botão Agendar Cadeira (Exibido Apenas em Desktop/Tablet, já que Mobile tem Barra Fixa no Rodapé) -->
-            <button onclick="openBookingModal('Geral')" class="interactive-el hidden lg:flex w-full sm:w-auto px-6 xl:px-8 py-2.5 sm:py-3 xl:py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-xs sm:text-sm xl:text-base uppercase tracking-wider transition-all items-center justify-center gap-2 shadow-lg shadow-black/50 active:scale-95 font-bold rounded-sm">
-              <span>AGENDAR CADEIRA</span>
-              <i class="fa-solid fa-scissors text-[10px] sm:text-xs"></i>
-            </button>
-
-            <!-- Botão Único Principal no Mobile: Ver Serviços & Preços -->
-            <a href="#servicos" class="interactive-el w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-3.5 bg-transparent hover:bg-white/5 border border-neutral-700 hover:border-white text-white font-title text-sm sm:text-base uppercase tracking-widest transition-all flex items-center justify-center gap-2 active:scale-95 rounded-sm" onmouseenter="sound.playRealScissors()">
-              <span>VER SERVIÇOS & PREÇOS</span>
-              <i class="fa-solid fa-arrow-down text-xs"></i>
-            </a>
-          </div>
-
-          <!-- Métricas Integradas com Detalhes Finos (Apenas Desktop) -->
-          <div class="reveal hidden lg:grid grid-cols-3 gap-2.5 xl:gap-3 pt-2 xl:pt-2.5 border-t border-neutral-800 font-mono text-xs">
-            <div class="p-2 xl:p-2.5 rounded bg-[#121212] border-t-2 border-white border-l border-r border-b border-neutral-800 text-left">
-              <span class="font-title text-xl xl:text-2xl text-white block leading-none">+5 ANOS</span>
-              <span class="text-[9px] xl:text-[10px] text-neutral-400 uppercase mt-1 block">Em Abrantes</span>
-            </div>
-            <div class="p-2 xl:p-2.5 rounded bg-[#121212] border-t-2 border-white border-l border-r border-b border-neutral-800 text-left">
-              <span class="font-title text-xl xl:text-2xl text-white block leading-none">10º CORTE</span>
-              <span class="text-[9px] xl:text-[10px] text-neutral-400 uppercase mt-1 block">Oferta Cartão</span>
-            </div>
-            <div class="p-2 xl:p-2.5 rounded bg-[#121212] border-t-2 border-neutral-500 border-l border-r border-b border-neutral-800 text-left">
-              <span class="font-title text-xl xl:text-2xl text-white block leading-none">4.9 / 5★</span>
-              <span class="text-[9px] xl:text-[10px] text-neutral-400 uppercase mt-1 block">+150 Avaliações</span>
-            </div>
-          </div>
-
+        <!-- Tag Editorial Limpa Sem Caixa -->
+        <div class="reveal inline-flex items-center justify-center gap-3 font-mono text-[10px] sm:text-[11px] text-neutral-200 uppercase tracking-[0.26em] mb-3.5 sm:mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          <span class="hidden sm:inline-block w-5 h-px bg-white/40"></span>
+          <span>CORTE • BARBA À NAVALHA • TOALHA QUENTE</span>
+          <span class="hidden sm:inline-block w-5 h-px bg-white/40"></span>
         </div>
 
-        <!-- Lado Direito: Logotipo Oficial da Barbearia em Desktop (Bem Centrado entre Conteúdo e Fim do Ecrã) -->
-        <div class="hidden lg:flex lg:col-span-6 xl:col-span-6 relative justify-center items-center py-2 lg:py-0 w-full h-full">
-          
-          <!-- Efeito Atmosférico de Profundidade Subtil atrás do Logo -->
-          <div class="absolute w-[340px] lg:w-[480px] xl:w-[580px] 2xl:w-[680px] h-[340px] lg:h-[480px] xl:h-[580px] 2xl:h-[680px] rounded-full bg-gradient-to-tr from-white/[0.04] via-transparent to-white/[0.04] blur-3xl pointer-events-none -z-10 lg:-translate-x-5 xl:-translate-x-3"></div>
+        <!-- Título Principal Uniforme e Proporcional com Fonte Royal King -->
+        <div class="reveal w-full relative z-10 mb-1 sm:mb-1.5">
+          <h1 class="font-royal text-[34px] sm:text-5xl lg:text-[54px] xl:text-6xl text-white tracking-normal uppercase leading-[0.94] drop-shadow-[0_8px_28px_rgba(0,0,0,0.95)]">
+            ENTRA EM MODO <br>
+            <span class="inline-block mt-1.5 text-white">CLANDESTINO.</span>
+          </h1>
+        </div>
 
-          <!-- Contentor do Logotipo de Alto Impacto -->
-          <div class="reveal relative select-none flex items-center justify-center w-full">
-            <img
-              id="hero-logo-img"
-              src="assets/images/logo_semfundo.png"
-              alt="Logo Barbearia Clandestina"
-              class="w-auto h-auto max-h-[58vh] xl:max-h-[66vh] 2xl:max-h-[74vh] max-w-full lg:max-w-[450px] xl:max-w-[560px] 2xl:max-w-[660px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)] lg:-translate-x-5 xl:-translate-x-3 transition-all duration-500 pointer-events-none"
-            >
-          </div>
+        <!-- Punchline Concisa para Leitura Instantânea -->
+        <p class="reveal text-neutral-100 text-sm sm:text-base max-w-lg mx-auto font-sans leading-relaxed relative z-10 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] mb-7 sm:mb-8">
+          Precisão cirúrgica, navalha afiada e toalha quente — no coração de Abrantes, sem pressas e à nossa maneira.
+        </p>
+
+        <!-- Ações Principais Centradas -->
+        <div class="reveal flex flex-col sm:flex-row gap-3 sm:gap-3.5 justify-center items-stretch sm:items-center relative z-10 w-full sm:w-auto">
+          <!-- Botão Marcar Serviços (Desktop/Tablet) -> Plataforma Buk.pt -->
+          <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="interactive-el hidden lg:flex w-full sm:w-auto px-7 py-3 bg-white hover:bg-neutral-200 text-black font-title text-sm xl:text-base uppercase tracking-wider transition-all items-center justify-center gap-2.5 shadow-xl shadow-black/70 active:scale-95 rounded-sm">
+            <span><strong class="font-black text-black">MARCAR</strong> SERVIÇOS</span>
+            <i class="fa-solid fa-scissors text-xs"></i>
+          </a>
+
+          <!-- Botão Secundário / Mobile: Ver Serviços & Preços -->
+          <a href="#servicos" class="interactive-el w-full sm:w-auto px-7 py-3 bg-black/55 backdrop-blur-md hover:bg-white/15 border border-white/40 hover:border-white text-white font-title text-sm sm:text-base uppercase tracking-widest transition-all flex items-center justify-center gap-2.5 active:scale-95 rounded-sm" onmouseenter="sound.playRealScissors()">
+            <span>VER SERVIÇOS & PREÇOS</span>
+            <i class="fa-solid fa-arrow-down text-xs"></i>
+          </a>
         </div>
 
       </div>
 
-      <!-- 3. Bottom Bar do Hero Monocromática (Apenas Desktop - Removida do Mobile) -->
-      <div class="reveal hidden lg:flex items-center justify-between text-[10px] font-mono text-neutral-400 uppercase tracking-widest pt-2 xl:pt-2.5 border-t border-neutral-800">
-        <span class="text-neutral-400">ABRANTES • CENTRO HISTÓRICO • SEG A SÁB</span>
-        <a href="#servicos" class="hover:text-white transition-colors flex items-center gap-1.5 font-bold text-white">
-          <span>VER SERVIÇOS & PREÇOS</span>
-          <i class="fa-solid fa-chevron-down text-[8px]"></i>
+      <!-- Indicador Sutil de Scroll Centrado -->
+      <div class="reveal hidden lg:flex items-center justify-center text-[10px] font-mono text-neutral-300/90 uppercase tracking-[0.26em] pt-3">
+        <a href="#quemsomos" class="hover:text-white transition-colors flex flex-col items-center gap-2 group">
+          <span>EXPLORAR</span>
+          <span class="w-px h-5 bg-gradient-to-b from-white/70 to-transparent group-hover:h-7 transition-all duration-300"></span>
         </a>
       </div>
 
@@ -563,7 +624,7 @@
   </section>
 
   <!-- ==================== HISTÓRIA: A AUTÊNTICA CLANDESTINA ==================== -->
-  <section id="quemsomos" class="py-24 bg-[#0f0f0f] border-b border-neutral-800 relative overflow-hidden">
+  <section id="quemsomos" class="py-14 lg:py-16 bg-[#0f0f0f] border-b border-neutral-800 relative overflow-hidden">
     <!-- Marca de Água Atmosférica da Navalha Clássica com Parallax -->
     <div class="absolute right-4 top-1/2 -translate-y-1/2 w-80 h-80 opacity-[0.025] pointer-events-none select-none text-white parallax-bg hidden lg:block" aria-hidden="true">
       <svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full">
@@ -571,57 +632,57 @@
       </svg>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
       
       <!-- Foto Real 1: Life at Clandestina em Cores Autênticas com Moldura P&B -->
-      <div class="lg:col-span-6 reveal reveal-left">
-        <div class="relative border border-neutral-800 p-2.5 bg-[#141414] shadow-xl shadow-black/60 rounded-sm">
+      <div class="lg:col-span-5 reveal reveal-left">
+        <div class="relative border border-neutral-800 p-2 bg-[#141414] shadow-xl shadow-black/60 rounded-sm">
           <!-- Detalhe de Tag Limpa -->
-          <div class="absolute -top-1 left-6 px-3 py-0.5 bg-neutral-900 border border-neutral-700 text-white font-mono text-[9px] uppercase tracking-widest font-bold flex items-center">
+          <div class="absolute -top-1 left-5 z-10 px-3 py-0.5 bg-neutral-900 border border-neutral-700 text-white font-mono text-[9px] uppercase tracking-widest font-bold flex items-center">
             <span>ESPAÇO REAL • ABRANTES</span>
           </div>
 
-          <div class="overflow-hidden">
+          <div class="overflow-hidden rounded-sm">
             <img
               src="assets/images/life_clandestina.jpg"
               alt="Ambiente real da Barbearia Clandestina em Abrantes"
-              class="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-500 rounded-sm"
+              class="w-full aspect-[4/3] lg:aspect-auto lg:h-[56vh] lg:max-h-[450px] object-cover object-[50%_54%] hover:scale-[1.02] transition-transform duration-500 rounded-sm"
             >
           </div>
-          <div class="p-4 border-t border-neutral-800 flex items-center justify-between font-mono text-xs text-neutral-400">
+          <div class="px-3.5 py-2.5 border-t border-neutral-800 flex items-center justify-between font-mono text-[11px] text-neutral-400">
             <span class="text-white">
-              AMBIENTE AUTÊNTICO & FAMILIAR
+              AMBIENTE AUTÊNTICO &amp; FAMILIAR
             </span>
-            <span>ABRANTES • DESDE 2019</span>
+            <span>ABRANTES • DESDE 2021</span>
           </div>
         </div>
       </div>
 
       <!-- Texto Histórico em Preto e Branco -->
-      <div class="lg:col-span-6 reveal">
+      <div class="lg:col-span-7 reveal">
         <div class="flex items-center gap-2 font-mono text-xs text-neutral-400 uppercase tracking-widest mb-2">
           <span>REGISTO DE CASA • 5 ANOS DE CONFIANÇA</span>
         </div>
-        <h2 class="font-title text-4xl sm:text-6xl text-white tracking-tight uppercase mb-6 leading-none">
+        <h2 class="font-title text-3xl sm:text-5xl xl:text-[54px] text-white tracking-tight uppercase mb-4 leading-[0.98]">
           TRADIÇÃO, NAVALHA AFIADA E A TRANQUILIDADE QUE MERECES.
         </h2>
 
-        <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-sans">
+        <p class="text-neutral-300 text-sm leading-relaxed mb-4 font-sans">
           A <strong class="text-white">Barbearia Clandestina</strong> nasceu em Abrantes com um propósito claro: resgatar o cuidado masculino sem pressas, aliando a mestria da navalha tradicional a técnicas modernas de corte e visagismo.
         </p>
 
-        <p class="text-neutral-400 text-sm leading-relaxed mb-8 font-sans">
+        <p class="text-neutral-400 text-sm leading-relaxed mb-6 font-sans">
           Mais do que cortar o cabelo ou aparar a barba, é um espaço para desligar da rotina: uma cadeira clássica, toalha quente aromática, boa música e conversa honesta. É por isso que celebramos mais de 5 anos de confiança diária com quem se senta connosco.
         </p>
 
-        <div class="border border-neutral-800 p-4 sm:p-6 bg-[#141414] grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 font-mono text-xs rounded-sm shadow-md">
+        <div class="border border-neutral-800 p-4 sm:p-5 bg-[#141414] grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs rounded-sm shadow-md">
           <div class="border-l-2 border-white pl-3">
             <span class="text-white font-bold block text-sm mb-1">ATENDIMENTO DEDICADO</span>
             <span class="text-neutral-400">Sem filas caóticas, com marcação cuidada e pontualidade.</span>
           </div>
           <div class="border-l-2 border-white pl-3">
             <span class="text-white font-bold block text-sm mb-1">PRODUTOS SELECIONADOS</span>
-            <span class="text-neutral-400">Pomadas, bálsamos e óleos de alta performance para barba e cabelo.</span>
+            <span class="text-neutral-400">Ceras, bálsamos e óleos de alta qualidade para barba e cabelo.</span>
           </div>
         </div>
       </div>
@@ -630,7 +691,7 @@
   </section>
 
   <!-- ==================== EQUIPA: OS MESTRES DA CADEIRA (3 BARBEIROS) ==================== -->
-  <section id="equipa" class="py-20 lg:py-24 bg-[#080808] border-b border-neutral-800 relative overflow-hidden">
+  <section id="equipa" class="py-14 lg:py-16 bg-[#080808] border-b border-neutral-800 relative overflow-hidden">
     <!-- Marca d'Água de Fundo Sutil com Parallax -->
     <div class="absolute right-6 top-1/2 -translate-y-1/2 w-80 h-80 opacity-[0.025] pointer-events-none select-none text-white parallax-bg hidden lg:block" aria-hidden="true">
       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full">
@@ -642,224 +703,38 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
       
       <!-- Cabeçalho da Secção -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 border-b border-neutral-800 pb-6 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 lg:mb-10 border-b border-neutral-800 pb-4 reveal">
         <div>
-          <div class="font-mono text-xs text-neutral-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+          <div class="font-mono text-xs text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
             <span class="text-white font-bold">CORPO TÉCNICO</span>
             <span class="text-neutral-600">•</span>
-            <span>3 CADEIRAS EM ABRANTES</span>
+            <span id="equipa-cadeiras-count">3 CADEIRAS EM ABRANTES</span>
           </div>
-          <h2 class="font-title text-4xl sm:text-6xl text-white tracking-tight uppercase leading-none">
-            MESTRES DA CADEIRA & NAVALHA
+          <h2 class="font-title text-3xl sm:text-5xl text-white tracking-tight uppercase leading-none">
+            MESTRES DA CADEIRA &amp; NAVALHA
           </h2>
         </div>
-        <p class="font-sans text-xs sm:text-sm text-neutral-400 max-w-md mt-4 md:mt-0 leading-relaxed">
+        <p class="font-sans text-xs sm:text-sm text-neutral-400 max-w-md mt-3 md:mt-0 leading-relaxed">
           Sem rotatividade impessoal. Três profissionais dedicados ao rigor do corte cirúrgico, ao fade milimétrico e ao ritual relaxante da toalha quente.
         </p>
       </div>
 
-      <!-- Grid das 3 Cadeiras / Barbeiros -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-        
-        <!-- CARD 1: CADEIRA 01 -->
-        <div onmouseenter="sound.playClick()" class="reveal stagger-1 razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:border-neutral-500 rounded-sm p-6 sm:p-7 flex flex-col justify-between transition-all group shadow-xl">
-          <div>
-            <!-- Header do Card -->
-            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800/80 pb-3 mb-5">
-              <span class="flex items-center gap-1.5 text-white font-bold">
-                <span class="w-1.5 h-1.5 rounded-full bg-white"></span> CADEIRA 01
-              </span>
-              <span class="px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-white rounded-sm font-bold">FUNDADOR</span>
-            </div>
-
-            <!-- Moldura de Retrato / Craft Box -->
-            <div class="relative w-full aspect-[4/3] bg-black border border-neutral-800 rounded-sm overflow-hidden mb-5 group-hover:border-neutral-600 transition-colors">
-              <img
-                src="assets/images/barbeiro_1.jpg"
-                alt="Mestre Barbeiro - Cadeira 01"
-                class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              >
-              <!-- Placeholder Artístico P&B Clandestino -->
-              <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#181818] to-[#0d0d0d] p-4 text-center">
-                <div class="w-16 h-16 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center mb-3 shadow-lg group-hover:border-white transition-colors">
-                  <i class="fa-solid fa-scissors text-2xl text-white"></i>
-                </div>
-                <span class="font-title text-2xl text-white tracking-widest">CADEIRA 01</span>
-                <span class="font-mono text-[9px] text-neutral-400 uppercase tracking-widest mt-0.5">MESTRE BARBEIRO</span>
-              </div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 backdrop-blur-sm border border-neutral-800 font-mono text-[9px] text-white uppercase tracking-wider">
-                +10 ANOS OFÍCIO
-              </div>
-            </div>
-
-            <!-- Informações do Profissional -->
-            <div class="mb-4">
-              <h3 class="font-title text-2xl sm:text-3xl text-white uppercase tracking-wide group-hover:text-neutral-200 transition-colors leading-none mb-1">
-                MESTRE BARBEIRO
-              </h3>
-              <span class="font-mono text-[11px] text-neutral-400 uppercase tracking-widest block">
-                Fundador & Visagista Principal
-              </span>
-            </div>
-
-            <p class="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed mb-5">
-              Guardião do padrão Clandestina. Especialista em visagismo clássico, cortes de precisão na tesoura e o tradicional barbear à lâmina com navalha no couro.
-            </p>
-
-            <!-- Especialidades / Pills -->
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-neutral-400 uppercase mb-6">
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Visagismo</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Tesoura</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Navalha Clássica</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Toalha Quente</span>
-            </div>
-          </div>
-
-          <!-- Ação Direta de Marcação -->
-          <button onclick="openBookingModal('Geral', 'Cadeira 01 - Mestre Barbeiro')" class="interactive-el w-full py-3 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95 font-bold">
-            <span>MARCAR CADEIRA 01</span>
-            <i class="fa-solid fa-scissors text-xs"></i>
-          </button>
-        </div>
-
-        <!-- CARD 2: CADEIRA 02 -->
-        <div onmouseenter="sound.playClick()" class="reveal stagger-2 razor-sheen-card border border-neutral-800 border-t-2 border-t-neutral-400 bg-[#121212] hover:border-neutral-500 rounded-sm p-6 sm:p-7 flex flex-col justify-between transition-all group shadow-xl">
-          <div>
-            <!-- Header do Card -->
-            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800/80 pb-3 mb-5">
-              <span class="flex items-center gap-1.5 text-white font-bold">
-                <span class="w-1.5 h-1.5 rounded-full bg-white"></span> CADEIRA 02
-              </span>
-              <span class="px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-300 rounded-sm">FADE SPECIALIST</span>
-            </div>
-
-            <!-- Moldura de Retrato / Craft Box -->
-            <div class="relative w-full aspect-[4/3] bg-black border border-neutral-800 rounded-sm overflow-hidden mb-5 group-hover:border-neutral-600 transition-colors">
-              <img
-                src="assets/images/barbeiro_2.jpg"
-                alt="Fade Specialist - Cadeira 02"
-                class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              >
-              <!-- Placeholder Artístico P&B Clandestino -->
-              <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#181818] to-[#0d0d0d] p-4 text-center">
-                <div class="w-16 h-16 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center mb-3 shadow-lg group-hover:border-white transition-colors">
-                  <i class="fa-solid fa-bolt text-2xl text-white"></i>
-                </div>
-                <span class="font-title text-2xl text-white tracking-widest">CADEIRA 02</span>
-                <span class="font-mono text-[9px] text-neutral-400 uppercase tracking-widest mt-0.5">FADE & FREESTYLE</span>
-              </div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 backdrop-blur-sm border border-neutral-800 font-mono text-[9px] text-white uppercase tracking-wider">
-                DEGRADÉ CIRÚRGICO
-              </div>
-            </div>
-
-            <!-- Informações do Profissional -->
-            <div class="mb-4">
-              <h3 class="font-title text-2xl sm:text-3xl text-white uppercase tracking-wide group-hover:text-neutral-200 transition-colors leading-none mb-1">
-                FADE SPECIALIST
-              </h3>
-              <span class="font-mono text-[11px] text-neutral-400 uppercase tracking-widest block">
-                Cortes Modernos & Texturas
-              </span>
-            </div>
-
-            <p class="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed mb-5">
-              Rigor milimétrico em Skin Fade, Taper, Low & Mid Fade. Domínio afiado de máquina, shaver e transições suaves com zero marcas, aliado a linhas limpas de contorno.
-            </p>
-
-            <!-- Especialidades / Pills -->
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-neutral-400 uppercase mb-6">
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Skin Fade</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Taper Fade</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Contornos Shaver</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Texturização</span>
-            </div>
-          </div>
-
-          <!-- Ação Direta de Marcação -->
-          <button onclick="openBookingModal('Geral', 'Cadeira 02 - Fade Specialist')" class="interactive-el w-full py-3 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95 font-bold">
-            <span>MARCAR CADEIRA 02</span>
-            <i class="fa-solid fa-scissors text-xs"></i>
-          </button>
-        </div>
-
-        <!-- CARD 3: CADEIRA 03 -->
-        <div onmouseenter="sound.playClick()" class="reveal stagger-3 razor-sheen-card border border-neutral-800 border-t-2 border-t-neutral-400 bg-[#121212] hover:border-neutral-500 rounded-sm p-6 sm:p-7 flex flex-col justify-between transition-all group shadow-xl">
-          <div>
-            <!-- Header do Card -->
-            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800/80 pb-3 mb-5">
-              <span class="flex items-center gap-1.5 text-white font-bold">
-                <span class="w-1.5 h-1.5 rounded-full bg-white"></span> CADEIRA 03
-              </span>
-              <span class="px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-300 rounded-sm">BEARD MASTER</span>
-            </div>
-
-            <!-- Moldura de Retrato / Craft Box -->
-            <div class="relative w-full aspect-[4/3] bg-black border border-neutral-800 rounded-sm overflow-hidden mb-5 group-hover:border-neutral-600 transition-colors">
-              <img
-                src="assets/images/barbeiro_3.jpg"
-                alt="Beard Master - Cadeira 03"
-                class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              >
-              <!-- Placeholder Artístico P&B Clandestino -->
-              <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#181818] to-[#0d0d0d] p-4 text-center">
-                <div class="w-16 h-16 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center mb-3 shadow-lg group-hover:border-white transition-colors">
-                  <i class="fa-solid fa-fire text-2xl text-white"></i>
-                </div>
-                <span class="font-title text-2xl text-white tracking-widest">CADEIRA 03</span>
-                <span class="font-mono text-[9px] text-neutral-400 uppercase tracking-widest mt-0.5">BARBA & TERAPIA</span>
-              </div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 backdrop-blur-sm border border-neutral-800 font-mono text-[9px] text-white uppercase tracking-wider">
-                RITUAL & TERAPIA
-              </div>
-            </div>
-
-            <!-- Informações do Profissional -->
-            <div class="mb-4">
-              <h3 class="font-title text-2xl sm:text-3xl text-white uppercase tracking-wide group-hover:text-neutral-200 transition-colors leading-none mb-1">
-                BEARD & SPA MASTER
-              </h3>
-              <span class="font-mono text-[11px] text-neutral-400 uppercase tracking-widest block">
-                Barboterapia & Cuidados Faciais
-              </span>
-            </div>
-
-            <p class="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed mb-5">
-              Dedicação total ao desenho, simetria e saúde da barba. Mestre no ritual da toalha quente aromática, massagem facial relaxante e óleos de nutrição profunda.
-            </p>
-
-            <!-- Especialidades / Pills -->
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-neutral-400 uppercase mb-6">
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Barboterapia</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Toalha Quente</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Design de Barba</span>
-              <span class="px-2 py-1 bg-neutral-900/90 border border-neutral-800 text-neutral-300 rounded-sm">Tratamento Rosto</span>
-            </div>
-          </div>
-
-          <!-- Ação Direta de Marcação -->
-          <button onclick="openBookingModal('Geral', 'Cadeira 03 - Beard Master')" class="interactive-el w-full py-3 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95 font-bold">
-            <span>MARCAR CADEIRA 03</span>
-            <i class="fa-solid fa-scissors text-xs"></i>
-          </button>
-        </div>
-
+      <!-- Grid das Cadeiras / Barbeiros (Renderizado dinamicamente por loadLiveBarbers) -->
+      <div id="barbers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+        <!-- Renderizado dinamicamente por loadLiveBarbers() -->
       </div>
 
       <!-- Rodapé da Secção: Garantia Clandestina -->
-      <div class="mt-12 p-4 sm:p-5 border border-neutral-800 bg-[#0d0d0d] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-400 rounded-sm reveal">
+      <div class="mt-8 p-3.5 sm:p-4 border border-neutral-800 bg-[#0d0d0d] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-400 rounded-sm reveal">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-certificate text-white text-base"></i>
-          <span><strong class="text-white">ATENDIMENTO PERSONALIZADO:</strong> Podes escolher o teu barbeiro habitual ou reservar a próxima cadeira disponível.</span>
+          <span><strong class="text-white">ATENDIMENTO PERSONALIZADO:</strong> Podes escolher o teu barbeiro habitual ou reservar a próxima cadeira disponível no Buk.pt.</span>
         </div>
-        <button onclick="openBookingModal('Geral')" class="whitespace-nowrap text-white font-bold hover:underline flex items-center gap-1.5">
+        <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="whitespace-nowrap text-white font-bold hover:underline flex items-center gap-1.5">
           <span>VER HORÁRIOS DISPONÍVEIS</span>
           <i class="fa-solid fa-arrow-right text-[10px]"></i>
-        </button>
+        </a>
       </div>
 
     </div>
@@ -884,7 +759,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-neutral-800 pb-6 reveal">
         <div>
           <div class="font-mono text-xs text-neutral-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-            <span>TABELA OFICIAL DE PREÇOS</span>
+            <span>TABELA DE PREÇOS</span>
             <span class="text-neutral-600">•</span>
             <span class="text-white font-bold">8 SERVIÇOS</span>
           </div>
@@ -915,200 +790,13 @@
       <!-- Slider Track com Scroll Snap Horizontal e Zero Desperdício Vertical -->
       <div class="relative">
         <div id="services-slider" class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 px-1 focus:outline-none select-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-
-          <!-- 1. CORTE (15 €) -->
-          <div onmouseenter="sound.playHairCutClipper(1.4)" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
-                <span class="font-bold text-white">#01 • CORTE</span>
-                <span class="text-[9px] font-mono text-neutral-500 group-hover:text-neutral-300 transition-colors uppercase tracking-wider">[CLIPPER & TESOURA]</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">CORTE</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed mb-6 font-sans">
-                Corte de cabelo completo à máquina e tesoura, fade gradual ou corte clássico, lavagem relaxante com massagem capilar e penteado final com produto.
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span>15 €</span>
-                <span class="text-xs font-mono text-neutral-500 font-normal">máquina & tesoura</span>
-              </div>
-              <button onclick="openBookingModal('Corte')" class="interactive-el w-full py-3 bg-neutral-800 hover:bg-white text-white hover:text-black font-title text-base uppercase tracking-wider transition-colors rounded-sm">
-                MARCAR CORTE
-              </button>
-            </div>
-          </div>
-
-          <!-- 2. CABELO + BARBA (21 €) -->
-          <div onmouseenter="sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
-                <span class="font-bold text-white">#02 • DUPLO</span>
-                <span class="text-[9px] font-mono text-neutral-500 group-hover:text-neutral-300 transition-colors uppercase tracking-wider">[CABELO + BARBA]</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">CABELO + BARBA</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed mb-6 font-sans">
-                O combo clássico de barbearia: corte estilizado completo acompanhado de aparar, desenho e contorno de barba com toalha quente e finalização hidratante.
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span>21 €</span>
-                <span class="text-xs font-mono text-neutral-500 font-normal">cuidado integral</span>
-              </div>
-              <button onclick="openBookingModal('Cabelo + Barba')" class="interactive-el w-full py-3 bg-neutral-800 hover:bg-white text-white hover:text-black font-title text-base uppercase tracking-wider transition-colors rounded-sm">
-                MARCAR CABELO + BARBA
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. CORTE + BARBOTERAPIA (23 € - DESTAQUE) -->
-          <div onmouseenter="sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border-2 border-white bg-[#141414] p-7 flex flex-col justify-between transition-all relative group cursor-pointer shadow-xl shadow-black/80 rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-4 flex items-center justify-between">
-                <span class="font-bold text-white">#03 • COMBO VIP</span>
-                <span class="text-[9px] font-mono text-neutral-400 group-hover:text-white transition-colors uppercase tracking-wider">[OZONO & NAVALHA]</span>
-              </div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-white text-black font-mono text-[9px] font-bold uppercase tracking-widest rounded-sm mb-3">
-                <span>★ MAIS PEDIDO</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">CORTE + BARBOTERAPIA</h3>
-              <p class="text-xs text-neutral-300 leading-relaxed mb-6 font-sans">
-                A experiência suprema da casa: corte de cabelo de precisão com ritual completo de barboterapia (vapor de ozono, óleos nutritivos, toalha quente e lâmina cirúrgica).
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span class="text-white">23 €</span>
-                <span class="text-xs font-mono text-neutral-400 font-bold">experiência completa</span>
-              </div>
-              <button onclick="openBookingModal('Corte + Barboterapia')" class="interactive-el w-full py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-base uppercase tracking-wider transition-all shadow-md active:scale-95 rounded-sm">
-                MARCAR COMBO VIP
-              </button>
-            </div>
-          </div>
-
-          <!-- 4. BARBA (C/ TOALHA QUENTE) (8 €) -->
-          <div onmouseenter="sound.playRazorStrop()" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
-                <span class="font-bold text-white">#04 • BARBA</span>
-                <span class="text-[9px] font-mono text-neutral-500 group-hover:text-neutral-300 transition-colors uppercase tracking-wider">[TOALHA QUENTE]</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">BARBA (C/ TOALHA QUENTE)</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed mb-6 font-sans">
-                Ritual tradicional com toalha quente aromática para relaxamento dos poros, desenho detalhado de linhas com lâmina afiada e bálsamo refrescante.
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span>8 €</span>
-                <span class="text-xs font-mono text-neutral-500 font-normal">ritual tradicional</span>
-              </div>
-              <button onclick="openBookingModal('Barba (c/ toalha quente)')" class="interactive-el w-full py-3 bg-neutral-800 hover:bg-white text-white hover:text-black font-title text-base uppercase tracking-wider transition-colors rounded-sm">
-                MARCAR BARBA
-              </button>
-            </div>
-          </div>
-
-          <!-- 5. CORTE SÉNIOR (+60 ANOS) (12 €) -->
-          <div onmouseenter="sound.playRealScissors()" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
-                <span class="font-bold text-white">#05 • SÉNIOR</span>
-                <span class="text-[9px] font-mono text-neutral-500 group-hover:text-neutral-300 transition-colors uppercase tracking-wider">[+60 ANOS]</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">CORTE SÉNIOR (+60 ANOS)</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed mb-6 font-sans">
-                Corte de cabelo clássico à máquina e tesoura dedicado a clientes seniores (+60 anos), com todo o cuidado, respeito, atenção aos pormenores e conversa de casa.
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span>12 €</span>
-                <span class="text-xs font-mono text-neutral-500 font-normal">tarifa especial +60</span>
-              </div>
-              <button onclick="openBookingModal('Corte sénior (+60 anos)')" class="interactive-el w-full py-3 bg-neutral-800 hover:bg-white text-white hover:text-black font-title text-base uppercase tracking-wider transition-colors rounded-sm">
-                MARCAR SÉNIOR
-              </button>
-            </div>
-          </div>
-
-          <!-- 6. BARBOTERAPIA (11 €) -->
-          <div onmouseenter="sound.playWaterSpray()" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
-                <span class="font-bold text-white">#06 • TERAPIA</span>
-                <span class="text-[9px] font-mono text-neutral-500 group-hover:text-neutral-300 transition-colors uppercase tracking-wider">[OZONO & BÁLSAMO]</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">BARBOTERAPIA</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed mb-6 font-sans">
-                Definição e modelagem da barba, vaporização com ozono, hidratação profunda com óleos essenciais, massagem relaxante, bálsamos e toalha quente revigorante.
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span>11 €</span>
-                <span class="text-xs font-mono text-neutral-500 font-normal">vapor & ozono</span>
-              </div>
-              <button onclick="openBookingModal('Barboterapia')" class="interactive-el w-full py-3 bg-neutral-800 hover:bg-white text-white hover:text-black font-title text-base uppercase tracking-wider transition-colors rounded-sm">
-                MARCAR BARBOTERAPIA
-              </button>
-            </div>
-          </div>
-
-          <!-- 7. CORTE + TRATAMENTO DE ROSTO (34 €) -->
-          <div onmouseenter="sound.playWaterSpray(); sound.playHairCutClipper(1.2);" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
-                <span class="font-bold text-white">#07 • CUIDADO TOTAL</span>
-                <span class="text-[9px] font-mono text-neutral-500 group-hover:text-neutral-300 transition-colors uppercase tracking-wider">[CABELO + PELE]</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">CORTE + TRATAMENTO DE ROSTO</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed mb-6 font-sans">
-                Corte de cabelo de alta precisão conjugado com tratamento facial completo: esfoliação profunda, vapor de ozono desintoxicante, limpeza de pele e hidratação.
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span>34 €</span>
-                <span class="text-xs font-mono text-neutral-500 font-normal">cabelo & pele</span>
-              </div>
-              <button onclick="openBookingModal('Corte + tratamento de rosto')" class="interactive-el w-full py-3 bg-neutral-800 hover:bg-white text-white hover:text-black font-title text-base uppercase tracking-wider transition-colors rounded-sm">
-                MARCAR TRATAMENTO TOTAL
-              </button>
-            </div>
-          </div>
-
-          <!-- 8. TRATAMENTO DE ROSTO (21 €) -->
-          <div onmouseenter="sound.playWaterSpray()" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
-            <div>
-              <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
-                <span class="font-bold text-white">#08 • SKINCARE</span>
-                <span class="text-[9px] font-mono text-neutral-500 group-hover:text-neutral-300 transition-colors uppercase tracking-wider">[SPA MASCULINO]</span>
-              </div>
-              <h3 class="font-title text-3xl text-white uppercase mb-3">TRATAMENTO DE ROSTO</h3>
-              <p class="text-xs text-neutral-400 leading-relaxed mb-6 font-sans">
-                Limpeza profunda dos poros, vaporização com ozono, esfoliação suave, massagem revitalizante e hidratação revigorante para recuperação da frescura facial.
-              </p>
-            </div>
-            <div>
-              <div class="font-title text-4xl text-white mb-5 border-t border-neutral-800 pt-4 flex items-baseline gap-2">
-                <span>21 €</span>
-                <span class="text-xs font-mono text-neutral-500 font-normal">skincare masculino</span>
-              </div>
-              <button onclick="openBookingModal('Tratamento de rosto')" class="interactive-el w-full py-3 bg-neutral-800 hover:bg-white text-white hover:text-black font-title text-base uppercase tracking-wider transition-colors rounded-sm">
-                MARCAR TRATAMENTO DE ROSTO
-              </button>
-            </div>
-          </div>
-
+          <!-- Renderizado dinamicamente por loadLiveServices() -->
         </div>
       </div>
 
       <!-- Indicadores de Pontos (Dots) e Dica Touch Mobile -->
       <div class="flex flex-col items-center justify-center mt-6">
-        <div class="flex items-center gap-2">
+        <div id="services-dots-container" class="flex items-center gap-2">
           <button onclick="goToServiceSlide(0)" class="services-slider-dot h-1.5 rounded-full transition-all duration-300 bg-white w-6" aria-label="Serviço 1"></button>
           <button onclick="goToServiceSlide(1)" class="services-slider-dot h-1.5 rounded-full transition-all duration-300 bg-neutral-800 w-2" aria-label="Serviço 2"></button>
           <button onclick="goToServiceSlide(2)" class="services-slider-dot h-1.5 rounded-full transition-all duration-300 bg-neutral-800 w-2" aria-label="Serviço 3"></button>
@@ -1228,70 +916,22 @@
         </a>
       </div>
 
-      <!-- Grade 4 Fotos Reais da Barbearia em Cores Normais com Cascata Fluida -->
+      <!-- Grade Fotos Reais da Barbearia (Sincronizada em Direto com o Dashboard) -->
       <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Renderizado dinamicamente por loadLiveGalleryPhotos() -->
+      </div>
 
-        <!-- Foto 1: 5 anos -->
-        <div onmouseenter="sound.playClick()" class="reveal stagger-1 razor-sheen-card border border-neutral-800 bg-[#121212] hover:border-neutral-500 p-2.5 cursor-pointer group rounded-sm shadow-md transition-all" onclick="openPhoto('assets/images/5_anos.jpg', '5 Anos de Barbearia Clandestina em Abrantes')">
-          <div class="aspect-square overflow-hidden bg-black relative rounded-sm">
-            <img src="assets/images/5_anos.jpg" alt="5 Anos de Barbearia Clandestina em Abrantes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center font-mono text-xs text-white uppercase tracking-wider">
-              <span class="px-3 py-1 bg-black/90 border border-white text-white font-bold">[AMPLIAR FOTOGRAFIA]</span>
-            </div>
-          </div>
-          <div class="p-3 font-mono text-[11px] text-neutral-400 uppercase flex justify-between">
-            <span class="text-white font-bold">REGISTO #01</span>
-            <span>5 ANOS EM ABRANTES</span>
-          </div>
-        </div>
-
-        <!-- Foto 2: Arte Tesoura -->
-        <div onmouseenter="sound.playClick()" class="reveal stagger-2 razor-sheen-card border border-neutral-800 bg-[#121212] hover:border-neutral-500 p-2.5 cursor-pointer group rounded-sm shadow-md transition-all" onclick="openPhoto('assets/images/arte_tesoura.jpg', 'A Arte e o Detalhe da Tesoura de Barbeiro')">
-          <div class="aspect-square overflow-hidden bg-black relative rounded-sm">
-            <img src="assets/images/arte_tesoura.jpg" alt="A arte e o detalhe da tesoura de barbeiro" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center font-mono text-xs text-white uppercase tracking-wider">
-              <span class="px-3 py-1 bg-black/90 border border-white text-white font-bold">[AMPLIAR FOTOGRAFIA]</span>
-            </div>
-          </div>
-          <div class="p-3 font-mono text-[11px] text-neutral-400 uppercase flex justify-between">
-            <span class="text-white font-bold">REGISTO #02</span>
-            <span>ARTE NA TESOURA</span>
-          </div>
-        </div>
-
-        <!-- Foto 3: Life Clandestina -->
-        <div onmouseenter="sound.playClick()" class="reveal stagger-3 razor-sheen-card border border-neutral-800 bg-[#121212] hover:border-neutral-500 p-2.5 cursor-pointer group rounded-sm shadow-md transition-all" onclick="openPhoto('assets/images/life_clandestina.jpg', 'Ambiente da Barbearia Clandestina')">
-          <div class="aspect-square overflow-hidden bg-black relative rounded-sm">
-            <img src="assets/images/life_clandestina.jpg" alt="Ambiente da Barbearia Clandestina" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center font-mono text-xs text-white uppercase tracking-wider">
-              <span class="px-3 py-1 bg-black/90 border border-white text-white font-bold">[AMPLIAR FOTOGRAFIA]</span>
-            </div>
-          </div>
-          <div class="p-3 font-mono text-[11px] text-neutral-400 uppercase flex justify-between">
-            <span class="text-white font-bold">REGISTO #03</span>
-            <span>O ESPAÇO REAL</span>
-          </div>
-        </div>
-
-        <!-- Foto 4: Cartão Cliente -->
-        <div onmouseenter="sound.playClick()" class="reveal stagger-4 razor-sheen-card border border-neutral-800 bg-[#121212] hover:border-neutral-500 p-2.5 cursor-pointer group rounded-sm shadow-md transition-all" onclick="openPhoto('assets/images/cartao_cliente.jpeg', 'Cartão Cliente e Sistema de Lealdade')">
-          <div class="aspect-square overflow-hidden bg-black relative rounded-sm">
-            <img src="assets/images/cartao_cliente.jpeg" alt="Cartão Cliente e Sistema de Lealdade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center font-mono text-xs text-white uppercase tracking-wider">
-              <span class="px-3 py-1 bg-black/90 border border-white text-white font-bold">[AMPLIAR FOTOGRAFIA]</span>
-            </div>
-          </div>
-          <div class="p-3 font-mono text-[11px] text-neutral-400 uppercase flex justify-between">
-            <span class="text-white font-bold">REGISTO #04</span>
-            <span>CADERNETA & LEALDADE</span>
-          </div>
-        </div>
-
+      <!-- Botão Ver Mais / Ver Menos Trabalhos Reais -->
+      <div id="gallery-load-more-container" class="mt-12 text-center hidden">
+        <button type="button" id="btn-gallery-toggle" onclick="toggleGalleryExpand()" class="interactive-el px-8 py-3.5 bg-neutral-900 hover:bg-white text-white hover:text-black font-title text-base sm:text-lg uppercase tracking-wider transition-all border border-neutral-800 hover:border-white rounded-sm shadow-md active:scale-95 inline-flex items-center gap-3">
+          <i class="fa-solid fa-camera text-sm"></i>
+          <span id="btn-gallery-toggle-text">VER MAIS TRABALHOS REAIS</span>
+          <i id="btn-gallery-toggle-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+        </button>
       </div>
 
     </div>
   </section>
-
 
   <!-- ==================== AVALIAÇÕES & FEEDBACKS DOS CLIENTES (FOCO P&B) ==================== -->
   <section id="feedbacks" class="py-24 bg-[#080808] border-b border-neutral-800 relative overflow-hidden">
@@ -1322,12 +962,39 @@
             </div>
             <span class="text-[10px] text-neutral-400 uppercase tracking-wider block">Satisfação Máxima • Abrantes</span>
           </div>
+
+          <!-- Controles do Slider de Avaliações -->
+          <div class="flex items-center gap-2">
+            <button type="button" id="feedback-prev-btn" onclick="slideFeedbacks(-1)" aria-label="Avaliação anterior" class="interactive-el w-11 h-11 bg-[#121212] hover:bg-white text-white hover:text-black border border-neutral-800 hover:border-white rounded-sm flex items-center justify-center transition-all shadow-md active:scale-95 disabled:opacity-30 disabled:pointer-events-none">
+              <i class="fa-solid fa-chevron-left text-sm"></i>
+            </button>
+            <button type="button" id="feedback-next-btn" onclick="slideFeedbacks(1)" aria-label="Avaliação seguinte" class="interactive-el w-11 h-11 bg-[#121212] hover:bg-white text-white hover:text-black border border-neutral-800 hover:border-white rounded-sm flex items-center justify-center transition-all shadow-md active:scale-95 disabled:opacity-30 disabled:pointer-events-none">
+              <i class="fa-solid fa-chevron-right text-sm"></i>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Grade Dinâmica de Feedbacks (Sincronizada em Direto com o Dashboard) -->
-      <div id="feedbacks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Renderizado dinamicamente por loadLiveFeedbacks() -->
+      <!-- Slider / Carrossel de Avaliações (Sincronizado em Direto com o Dashboard) -->
+      <div class="relative">
+        <div id="feedbacks-slider-viewport" class="overflow-hidden w-full select-none cursor-grab active:cursor-grabbing">
+          <div id="feedbacks-track" class="flex transition-transform duration-500 ease-out gap-6 items-stretch">
+            <!-- Renderizado dinamicamente por loadLiveFeedbacks() -->
+          </div>
+        </div>
+
+        <!-- Barra Inferior de Paginação / Indicadores do Slider -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 pt-4 border-t border-neutral-800/80">
+          <div id="feedback-dots" class="flex items-center gap-2">
+            <!-- Dots dinâmicos gerados via JS -->
+          </div>
+          <div class="font-mono text-xs text-neutral-400 flex items-center gap-2">
+            <span class="text-neutral-500 uppercase">A MOSTRAR:</span>
+            <span id="feedback-counter-current" class="text-white font-bold">1</span>
+            <span class="text-neutral-600">/</span>
+            <span id="feedback-counter-total" class="text-neutral-400 font-bold">1</span>
+          </div>
+        </div>
       </div>
 
       <!-- Chamada para Ação no Fim dos Feedbacks -->
@@ -1337,10 +1004,10 @@
           <span>A tua palavra é o nosso maior padrão de qualidade. Agenda a tua próxima cadeira ou deixa o teu feedback.</span>
         </div>
 
-        <button onclick="openBookingModal('Geral')" class="interactive-el px-8 py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-lg uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center gap-2 whitespace-nowrap rounded-sm font-bold">
-          <span>RESERVAR CADEIRA</span>
+        <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="interactive-el px-8 py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-lg uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center gap-2 whitespace-nowrap rounded-sm">
+          <span><strong class="font-black text-black">MARCAR</strong> SERVIÇOS</span>
           <i class="fa-solid fa-scissors text-xs"></i>
-        </button>
+        </a>
       </div>
 
     </div>
@@ -1373,18 +1040,19 @@
           </div>
 
           <div class="border-l-2 border-white pl-4 bg-[#141414] p-3 rounded-r-sm">
-            <span class="text-neutral-400 uppercase font-bold block mb-1">AGENDAMENTO ONLINE OFICIAL:</span>
-            <a href="https://linktr.ee/Barbeariaclandestina" target="_blank" class="text-white hover:underline font-semibold">
-              linktr.ee/Barbeariaclandestina
+            <span class="text-neutral-400 uppercase font-bold block mb-1">PLATAFORMA DE RESERVAS ONLINE:</span>
+            <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" class="text-white hover:underline font-semibold flex items-center gap-1.5">
+              <span>buk.pt/barbearia-clandestina</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
           </div>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
-          <button onclick="openBookingModal('Geral')" class="interactive-el w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-white hover:bg-neutral-200 text-black font-title text-lg sm:text-xl uppercase tracking-wider transition-all shadow-lg shadow-black/50 active:scale-95 flex items-center justify-center gap-2">
-            <span>Marcar Horário</span>
+          <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="interactive-el w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-white hover:bg-neutral-200 text-black font-title text-lg sm:text-xl uppercase tracking-wider transition-all shadow-lg shadow-black/50 active:scale-95 flex items-center justify-center gap-2">
+            <span><strong class="font-black text-black">MARCAR</strong> SERVIÇOS</span>
             <i class="fa-solid fa-scissors text-xs"></i>
-          </button>
+          </a>
           <a href="https://maps.google.com/?q=Abrantes+Portugal" target="_blank" class="interactive-el w-full sm:w-auto px-8 py-3.5 sm:py-4 border border-neutral-700 bg-neutral-900 hover:border-white text-white font-title text-lg sm:text-xl uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
             <span>Abrir no Google Maps</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
@@ -1416,31 +1084,216 @@
     </div>
   </section>
 
-  <!-- ==================== FOOTER (FOCO P&B) ==================== -->
-  <footer class="bg-[#080808] border-t border-neutral-800 font-mono text-xs text-neutral-400 relative">
+  <!-- ==================== FOOTER PREMIUM BRUTALISTA ==================== -->
+  <footer class="bg-[#080808] border-t border-neutral-800 font-mono text-xs text-neutral-400 relative overflow-hidden">
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-24 md:pb-12 flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Marca de Água Tipográfica no Fundo -->
+    <div class="pointer-events-none select-none absolute bottom-0 right-0 left-0 overflow-hidden leading-none opacity-[0.03] font-title text-[18vw] text-white tracking-widest text-center whitespace-nowrap -mb-6 sm:-mb-10 z-0">
+      CLANDESTINA
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-12 relative z-10">
       
-      <div class="flex items-center gap-4">
-        <img src="assets/images/logo.jpg" alt="Logo Barbearia Clandestina" class="h-9 w-auto border border-neutral-800 rounded-sm shadow-sm">
-        <span class="text-white font-title text-xl uppercase tracking-wide">BARBEARIA CLANDESTINA</span>
+      <!-- Top Hook: Manifesto & Chamada para Ação -->
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-12 border-b border-neutral-800/80">
+        <div>
+          <span class="font-mono text-[10px] tracking-widest uppercase text-neutral-400 block mb-2 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span>DESDE 2021 • ABRANTES, PORTUGAL</span>
+          </span>
+          <h3 class="font-title text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight leading-none">
+            O RITUAL DA NAVALHA. A IDENTIDADE CLANDESTINA.
+          </h3>
+        </div>
+        <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="interactive-el shrink-0 px-6 sm:px-8 py-3.5 sm:py-4 bg-white hover:bg-neutral-200 text-black font-title text-base sm:text-lg uppercase tracking-wider transition-all flex items-center gap-2.5 rounded-sm shadow-xl active:scale-95 group">
+          <span><strong class="font-black text-black">MARCAR</strong> SERVIÇOS</span>
+          <i class="fa-solid fa-scissors text-xs group-hover:rotate-45 transition-transform"></i>
+        </a>
       </div>
 
-      <div class="flex items-center gap-6">
-        <a href="https://instagram.com/abarbeariaclandestina" target="_blank" class="text-neutral-400 hover:text-white transition-colors flex items-center gap-1.5">
-          <i class="fa-brands fa-instagram"></i> Instagram
-        </a>
-        <a href="https://linktr.ee/Barbeariaclandestina" target="_blank" class="text-neutral-400 hover:text-white transition-colors flex items-center gap-1.5">
-          <i class="fa-solid fa-link"></i> Linktree
-        </a>
-        <a href="https://www.livroreclamacoes.pt/" target="_blank" class="text-neutral-500 hover:text-white transition-colors">Livro de Reclamações</a>
-        <a href="dashboard.html" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-1 text-[11px]" title="Área de Gestão da Galeria">
-          <i class="fa-solid fa-lock text-[10px]"></i> Painel
-        </a>
+      <!-- Grelha Principal com 4 Colunas Compostas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 py-12 border-b border-neutral-800/80">
+        
+        <!-- Coluna 1: Marca & Síntese (lg:col-span-4) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <img src="assets/images/logo.jpg" alt="Logo Barbearia Clandestina" class="h-11 w-auto border border-neutral-800 rounded-sm shadow-md">
+            <div>
+              <span class="font-title text-2xl tracking-wider text-white uppercase block leading-none">BARBEARIA CLANDESTINA</span>
+              <span class="font-mono text-[10px] text-neutral-400 uppercase tracking-widest mt-1 block">Abrantes • Est. 2021</span>
+            </div>
+          </div>
+          <p class="text-neutral-400 font-sans text-xs sm:text-sm leading-relaxed max-w-sm">
+            Fundada em 2021 no coração de Abrantes, a Clandestina nasceu para quem valoriza a precisão, o detalhe e a autenticidade. O cruzamento da barbearia clássica com uma atitude jovem e irreverente.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#121212] border border-neutral-800 font-mono text-[10px] text-neutral-300 uppercase rounded-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              3 Cadeiras Ativas
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#121212] border border-neutral-800 font-mono text-[10px] text-neutral-300 uppercase rounded-sm">
+              <i class="fa-solid fa-calendar-check text-[9px] text-neutral-400"></i>
+              Buk.pt 24/7
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#121212] border border-neutral-800 font-mono text-[10px] text-neutral-300 uppercase rounded-sm">
+              <i class="fa-solid fa-location-dot text-[9px] text-neutral-400"></i>
+              Centro Histórico
+            </span>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Navegação & Secções (lg:col-span-3) -->
+        <div class="lg:col-span-3">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-4 pb-2 border-b border-neutral-800/80 flex items-center justify-between">
+            <span>// NAVEGAÇÃO</span>
+            <span class="text-neutral-600">MAPA</span>
+          </div>
+          <ul class="space-y-2 font-mono text-xs text-neutral-400">
+            <li>
+              <a href="#home" class="hover:text-white transition-colors flex items-center justify-between group py-0.5">
+                <span>00. Início</span>
+                <span class="text-neutral-600 group-hover:text-white transition-colors text-[10px]">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="#quemsomos" class="hover:text-white transition-colors flex items-center justify-between group py-0.5">
+                <span>01. História &amp; Conceito</span>
+                <span class="text-neutral-600 group-hover:text-white transition-colors text-[10px]">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="#equipa" class="hover:text-white transition-colors flex items-center justify-between group py-0.5">
+                <span>02. A Equipa (Cadeiras)</span>
+                <span class="text-neutral-600 group-hover:text-white transition-colors text-[10px]">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="#servicos" class="hover:text-white transition-colors flex items-center justify-between group py-0.5">
+                <span>03. Tabela de Preços</span>
+                <span class="text-neutral-600 group-hover:text-white transition-colors text-[10px]">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="#galeria" class="hover:text-white transition-colors flex items-center justify-between group py-0.5">
+                <span>04. Galeria de Cortes</span>
+                <span class="text-neutral-600 group-hover:text-white transition-colors text-[10px]">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="#feedbacks" class="hover:text-white transition-colors flex items-center justify-between group py-0.5">
+                <span>05. Avaliações dos Clientes</span>
+                <span class="text-neutral-600 group-hover:text-white transition-colors text-[10px]">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contacto" class="hover:text-white transition-colors flex items-center justify-between group py-0.5">
+                <span>06. Contacto &amp; Localização</span>
+                <span class="text-neutral-600 group-hover:text-white transition-colors text-[10px]">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Horários & Morada (lg:col-span-3) -->
+        <div class="lg:col-span-3">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-4 pb-2 border-b border-neutral-800/80 flex items-center justify-between">
+            <span>// HORÁRIOS &amp; MORADA</span>
+            <span class="text-neutral-600">ABRANTES</span>
+          </div>
+          <div class="space-y-3 font-mono text-xs">
+            <div class="bg-[#121212] p-3.5 border border-neutral-800 rounded-sm">
+              <span class="text-neutral-400 block text-[10px] uppercase font-bold mb-1.5">FUNCIONAMENTO:</span>
+              <div class="flex justify-between text-neutral-300 py-1 border-b border-neutral-800/60">
+                <span>Seg — Sex:</span>
+                <strong class="text-white">10:00 — 20:00</strong>
+              </div>
+              <div class="flex justify-between text-neutral-300 py-1 border-b border-neutral-800/60">
+                <span>Sábado:</span>
+                <strong class="text-white">09:20 — 13:00</strong>
+              </div>
+              <div class="flex justify-between text-neutral-500 py-1">
+                <span>Domingo:</span>
+                <span class="italic">Descanso semanal</span>
+              </div>
+            </div>
+
+            <div class="bg-[#121212] p-3.5 border border-neutral-800 rounded-sm">
+              <span class="text-neutral-400 block text-[10px] uppercase font-bold mb-1">LOCALIZAÇÃO:</span>
+              <p class="text-neutral-300 text-xs mb-2">Centro Histórico de Abrantes, Portugal</p>
+              <a href="https://maps.google.com/?q=Abrantes+Portugal" target="_blank" rel="noopener noreferrer" class="text-white hover:underline text-[11px] inline-flex items-center gap-1.5 font-semibold">
+                <span>Abrir no Google Maps</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna 4: Canais & Plataformas (lg:col-span-2) -->
+        <div class="lg:col-span-2">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-4 pb-2 border-b border-neutral-800/80 flex items-center justify-between">
+            <span>// PLATAFORMAS</span>
+            <span class="text-neutral-600">LINKS</span>
+          </div>
+          <div class="space-y-2 font-mono text-xs">
+            <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" class="w-full p-2.5 bg-[#121212] hover:bg-white text-neutral-300 hover:text-black border border-neutral-800 hover:border-white transition-all rounded-sm flex items-center justify-between group">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-calendar-check text-white group-hover:text-black transition-colors"></i>
+                <span class="font-bold">Buk.pt</span>
+              </span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-black transition-colors">24/7 ↗</span>
+            </a>
+
+            <a href="https://instagram.com/abarbeariaclandestina" target="_blank" rel="noopener noreferrer" class="w-full p-2.5 bg-[#121212] hover:bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800 hover:border-neutral-600 transition-all rounded-sm flex items-center justify-between group">
+              <span class="flex items-center gap-2">
+                <i class="fa-brands fa-instagram text-neutral-400 group-hover:text-pink-500 transition-colors"></i>
+                <span>Instagram</span>
+              </span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-400">↗</span>
+            </a>
+
+            <a href="https://linktr.ee/Barbeariaclandestina" target="_blank" rel="noopener noreferrer" class="w-full p-2.5 bg-[#121212] hover:bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800 hover:border-neutral-600 transition-all rounded-sm flex items-center justify-between group">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-link text-neutral-400 group-hover:text-emerald-400 transition-colors"></i>
+                <span>Linktree</span>
+              </span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-400">↗</span>
+            </a>
+
+            <a href="https://api.whatsapp.com/send?phone=+351912345678&text=Ol%C3%A1%20Barbearia%20Clandestina!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer" class="w-full p-2.5 bg-[#121212] hover:bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800 hover:border-neutral-600 transition-all rounded-sm flex items-center justify-between group">
+              <span class="flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-neutral-400 group-hover:text-emerald-500 transition-colors"></i>
+                <span>WhatsApp</span>
+              </span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-400">↗</span>
+            </a>
+          </div>
+        </div>
+
       </div>
 
-      <div class="text-neutral-500">
-        © 2026 BARBEARIA CLANDESTINA • ABRANTES.
+      <!-- Barra de Fecho Legal e Direitos de Autor -->
+      <div class="pt-8 pb-24 md:pb-6 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] text-neutral-500">
+        
+        <div>
+          © 2026 <strong class="text-neutral-300">BARBEARIA CLANDESTINA</strong> • ABRANTES, PORTUGAL. TODOS OS DIREITOS RESERVADOS.
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-neutral-400">
+          <a href="termos.html" class="hover:text-white transition-colors border-b border-transparent hover:border-white pb-0.5">Termos &amp; Privacidade</a>
+          <span class="text-neutral-700">•</span>
+          <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1">
+            <i class="fa-solid fa-book-open text-[10px]"></i>
+            <span>Livro de Reclamações</span>
+          </a>
+          <span class="text-neutral-700">•</span>
+          <a href="https://www.cniacc.pt/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">RAL (CNIACC)</a>
+          <span class="text-neutral-700">•</span>
+          <a href="dashboard.html" class="hover:text-white transition-colors flex items-center gap-1 text-[10px] text-neutral-600 hover:text-neutral-300" title="Área de Gestão da Galeria">
+            <i class="fa-solid fa-lock text-[9px]"></i>
+            <span>Painel</span>
+          </a>
+        </div>
+
       </div>
 
     </div>
@@ -1453,83 +1306,14 @@
         <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i>
         <span>WhatsApp</span>
       </a>
-      <button onclick="openBookingModal('Geral')" class="flex-[1.5] py-2.5 px-3 bg-white hover:bg-neutral-200 text-black font-title text-sm uppercase tracking-wider flex items-center justify-center gap-2 rounded-sm shadow-md active:scale-95 transition-all font-bold">
-        <span>MARCAR CADEIRA</span>
+      <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="flex-[1.5] py-2.5 px-3 bg-white hover:bg-neutral-200 text-black font-title text-sm uppercase tracking-wider flex items-center justify-center gap-2 rounded-sm shadow-md active:scale-95 transition-all">
+        <span><strong class="font-black text-black">MARCAR</strong> SERVIÇOS</span>
         <i class="fa-solid fa-scissors text-xs"></i>
-      </button>
+      </a>
     </div>
   </div>
 
-  <!-- ==================== MODAL DE MARCAÇÃO (FOCO P&B) ==================== -->
-  <div id="booking-modal" class="fixed inset-0 z-[120] bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="border border-neutral-700 bg-[#121212] w-full max-w-md p-5 sm:p-8 relative shadow-2xl rounded-sm my-auto max-h-[92vh] overflow-y-auto">
-      
-      <button onclick="closeBookingModal()" class="interactive-el absolute top-6 right-6 text-neutral-400 hover:text-white text-xl">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
 
-      <span class="font-mono text-xs text-neutral-400 uppercase tracking-widest block mb-2 font-bold">[MARCAÇÃO DIRETA]</span>
-      <h3 class="font-title text-4xl text-white uppercase mb-6">RESERVAR CADEIRA</h3>
-
-      <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-3.5 sm:space-y-4 font-mono text-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-          <div>
-            <label class="block text-neutral-400 mb-1 uppercase text-[11px] sm:text-xs">Nome Completo</label>
-            <input type="text" id="b-name" required placeholder="Ex: Diogo Silva" class="w-full bg-neutral-900 border border-neutral-800 focus:border-white px-4 py-3 text-base sm:text-xs text-white outline-none rounded-sm">
-          </div>
-          <div>
-            <label class="block text-neutral-400 mb-1 uppercase text-[11px] sm:text-xs">Contacto</label>
-            <input type="tel" id="b-phone" required placeholder="912 345 678" class="w-full bg-neutral-900 border border-neutral-800 focus:border-white px-4 py-3 text-base sm:text-xs text-white outline-none rounded-sm">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-          <div>
-            <label class="block text-neutral-400 mb-1 uppercase text-[11px] sm:text-xs">Serviço</label>
-            <select id="b-service" class="w-full bg-neutral-900 border border-neutral-800 focus:border-white px-4 py-3 text-base sm:text-xs text-white outline-none rounded-sm">
-              <option value="Corte">Corte (15 €)</option>
-              <option value="Cabelo + Barba">Cabelo + Barba (21 €)</option>
-              <option value="Corte + Barboterapia" selected>Corte + Barboterapia (23 €)</option>
-              <option value="Barba (c/ toalha quente)">Barba (c/ toalha quente) (8 €)</option>
-              <option value="Corte sénior (+60 anos)">Corte sénior (+60 anos) (12 €)</option>
-              <option value="Barboterapia">Barboterapia (11 €)</option>
-              <option value="Corte + tratamento de rosto">Corte + tratamento de rosto (34 €)</option>
-              <option value="Tratamento de rosto">Tratamento de rosto (21 €)</option>
-              <option value="Cartão Cliente">Pedir Cartão Fidelidade</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-neutral-400 mb-1 uppercase text-[11px] sm:text-xs">Barbeiro / Cadeira</label>
-            <select id="b-barber" class="w-full bg-neutral-900 border border-neutral-800 focus:border-white px-4 py-3 text-base sm:text-xs text-white outline-none rounded-sm">
-              <option value="Qualquer Barbeiro Disponível">Qualquer Barbeiro Disponível</option>
-              <option value="Cadeira 01 - Mestre Barbeiro">Cadeira 01 — Mestre Barbeiro</option>
-              <option value="Cadeira 02 - Fade Specialist">Cadeira 02 — Fade Specialist</option>
-              <option value="Cadeira 03 - Beard Master">Cadeira 03 — Beard Master</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-          <div>
-            <label class="block text-neutral-400 mb-1 uppercase text-[11px] sm:text-xs">Dia</label>
-            <input type="date" id="b-date" required class="w-full bg-neutral-900 border border-neutral-800 focus:border-white px-4 py-3 text-base sm:text-xs text-white outline-none rounded-sm">
-          </div>
-          <div>
-            <label class="block text-neutral-400 mb-1 uppercase text-[11px] sm:text-xs">Hora</label>
-            <input type="time" id="b-time" required class="w-full bg-neutral-900 border border-neutral-800 focus:border-white px-4 py-3 text-base sm:text-xs text-white outline-none rounded-sm">
-          </div>
-        </div>
-
-        <div class="pt-2 sm:pt-4">
-          <button type="submit" class="interactive-el w-full py-3.5 sm:py-4 bg-white hover:bg-neutral-200 text-black font-title text-lg sm:text-xl uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95 rounded-sm">
-            <i class="fa-brands fa-whatsapp text-2xl text-emerald-600"></i>
-            <span>Confirmar por WhatsApp</span>
-          </button>
-        </div>
-      </form>
-
-    </div>
-  </div>
 
   <!-- ==================== LIGHTBOX DE FOTOGRAFIA EM CORES REAIS ==================== -->
   <div id="photo-modal" class="fixed inset-0 z-[130] bg-black/95 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
@@ -1547,6 +1331,7 @@
   </div>
 
   <!-- Lógica e Efeitos Interativos da Barbearia (JavaScript Externo) -->
+  <script src="assets/js/cloud-config.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

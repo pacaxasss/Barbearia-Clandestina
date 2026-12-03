@@ -1,48 +1,90 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" class="bg-[#0a0a0a] text-white">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard & Gestão de Galeria | Barbearia Clandestina</title>
-  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard de Gestão • Barbearia Clandestina</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <link rel="icon" type="image/png" href="assets/images/logo_semfundo.png">
 
-  <!-- Google Fonts -->
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#0a0a0a',
+              card: '#121212',
+              cardAlt: '#181818',
+              border: '#262626',
+              amber: '#D4AF37'
+            }
+          },
+          fontFamily: {
+            title: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome 6 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Tailwind CSS CDN & Configuração Externa -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind-config.js"></script>
-
-  <!-- Estilos Personalizados do Dashboard (CSS Externo) -->
-  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <style>
+    /* Estilos Brutalistas e Utilitários */
+    .brutal-card {
+      background-color: #121212;
+      border: 1px solid #262626;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .brutal-card:hover {
+      border-color: #404040;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #404040;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#080808] text-neutral-200 antialiased selection:bg-white selection:text-black selection:text-white flex flex-col justify-between custom-scroll">
+<body class="bg-[#0a0a0a] text-neutral-200 font-sans antialiased min-h-screen flex flex-col selection:bg-white selection:text-black custom-scrollbar">
 
-
-  <!-- =========================================================================
+  <!-- ========================================================
        1. TELA DE AUTENTICAÇÃO / LOGIN SEGURO (SEÇÃO DE BLOQUEIO)
-       ========================================================================= -->
+       ======================================================== -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative z-10">
-    <div class="w-full max-w-md brutal-card p-6 sm:p-8 rounded-sm relative border-t-2 border-t-white">
+    <div class="w-full max-w-md brutal-card p-6 sm:p-8 rounded-sm shadow-2xl border-t-2 border-t-white">
       
-      <!-- Cabeçalho de Segurança -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-neutral-900 border border-neutral-800 mb-4 shadow-inner">
-          <i class="fa-solid fa-shield-halved text-2xl text-white"></i>
+      <!-- Cabeçalho do Card de Login -->
+      <div class="text-center mb-6 border-b border-neutral-800 pb-6">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-neutral-900 border border-neutral-700 mb-3 text-white">
+          <i class="fa-solid fa-lock text-xl"></i>
         </div>
-        <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1">
-          Área Restrita • Barbearia Clandestina
+        <div class="font-mono text-xs uppercase tracking-widest text-neutral-400 mb-1">
+          Barbearia Clandestina • Abrantes
         </div>
-        <h1 class="font-title text-3xl sm:text-4xl text-white uppercase tracking-wide">
+        <h1 class="font-title text-3xl sm:text-4xl text-white tracking-wider uppercase leading-none">
           PAINEL DE GESTÃO
         </h1>
         <p class="text-xs text-neutral-400 font-sans mt-1">
-          Autenticação de segurança para gerir a secção "TRABALHO REAL".
+          Autenticação de segurança para gerir a equipa, galeria e avaliações.
         </p>
       </div>
 
@@ -97,76 +139,94 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-[11px] pt-1">
-          <label class="flex items-center gap-2 cursor-pointer text-neutral-400 hover:text-white select-none">
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none text-neutral-400">
             <input type="checkbox" id="login-remember" class="accent-white rounded">
-            <span>Lembrar sessão (neste browser)</span>
+            <span>Manter sessão iniciada</span>
           </label>
+          <span class="text-[10px] text-neutral-600">Sessão: 60 min</span>
         </div>
 
         <button
           type="submit"
           id="login-btn"
-          class="w-full py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-xl uppercase tracking-wider transition-all shadow-lg shadow-black/60 active:scale-[0.98] mt-2 flex items-center justify-center gap-2 rounded-sm"
+          class="w-full py-3.5 bg-white hover:bg-neutral-200 text-black font-title text-xl uppercase tracking-wider transition-all shadow-lg active:scale-[0.98] rounded-sm flex items-center justify-center gap-2 font-bold mt-2"
         >
-          <span>ACEDER AO PAINEL</span>
-          <i class="fa-solid fa-arrow-right text-sm"></i>
+          <span>ENTRAR NO SISTEMA</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
         </button>
       </form>
 
       <!-- Rodapé do Card de Login -->
-      <div class="mt-8 pt-4 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-500">
-        <a href="index.html" class="hover:text-white transition-colors flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left text-[9px]"></i> Voltar ao Website
+      <div class="mt-6 pt-4 border-t border-neutral-800 text-center font-mono text-[10px] text-neutral-500 flex items-center justify-between">
+        <span>Protegido com SHA-256</span>
+        <a href="index.html" class="hover:text-white transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left"></i> Voltar ao Website
         </a>
-        <span>Criptografia SHA-256</span>
       </div>
 
     </div>
   </div>
 
-  <!-- =========================================================================
-       2. PAINEL DE CONTROLO PRINCIPAL (AUTENTICADO)
-       ========================================================================= -->
-  <div id="dashboard-app" class="hidden min-h-screen flex flex-col justify-between pt-6">
 
-    <!-- Top Navigation Bar -->
-    <header class="bg-[#101010] border-b border-neutral-800 sticky top-0 z-40 px-4 sm:px-8 py-3.5 shadow-xl">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+  <!-- ========================================================
+       2. PAINEL PRINCIPAL DE GESTÃO (ATIVADO APÓS AUTENTICAÇÃO)
+       ======================================================== -->
+  <div id="dashboard-app" class="hidden min-h-screen flex-col">
+    
+    <!-- Barra Superior / Header do Dashboard -->
+    <header class="bg-[#0e0e0e] border-b border-neutral-800 sticky top-0 z-40 backdrop-blur-md bg-opacity-90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
         
-        <!-- Identidade -->
-        <div class="flex items-center gap-3">
-          <img src="assets/images/logo_semfundo.png" alt="Logo Barbearia Clandestina" class="h-9 w-auto">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-title text-xl text-white uppercase tracking-wider">BARBEARIA CLANDESTINA</span>
-              <span class="px-2 py-0.5 bg-neutral-900 text-neutral-300 border border-neutral-700 font-mono text-[9px] uppercase font-bold rounded-sm">
-                ADMIN
-              </span>
+        <!-- Logo e Título -->
+        <div class="flex items-center gap-4">
+          <a href="index.html" class="flex items-center gap-3 group" title="Ver website ao vivo">
+            <img src="assets/images/logo_semfundo.png" alt="Barbearia Clandestina" class="h-9 w-auto object-contain">
+            <div>
+              <div class="font-title text-xl text-white tracking-wider uppercase leading-none group-hover:text-neutral-300 transition-colors">
+                BARBEARIA CLANDESTINA
+              </div>
+              <div class="font-mono text-[10px] text-neutral-400 uppercase tracking-widest">
+                Painel Administrativo
+              </div>
             </div>
-            <div class="font-mono text-[10px] text-neutral-400">
-              Gestão de Fotos: <span class="text-white">"TRABALHO REAL. CUIDADO SEM PRESSAS."</span>
-            </div>
-          </div>
+          </a>
         </div>
 
-        <!-- Ações do Administrador & Sessão -->
-        <div class="flex items-center gap-3 font-mono text-xs">
-          <!-- Temporizador de Inatividade -->
-          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#181818] border border-neutral-800 text-neutral-400 rounded-sm" title="Tempo restante de sessão">
-            <i class="fa-regular fa-clock text-white"></i>
-            <span>Sessão:</span>
+        <!-- Ações do Administrador e Sessão -->
+        <div class="flex items-center gap-3 sm:gap-6 font-mono text-xs">
+          
+          <!-- Indicador de Sessão Ativa com Countdown -->
+          <div class="hidden md:flex items-center gap-2 bg-[#181818] px-3 py-1.5 border border-neutral-800 rounded-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-neutral-400">Sessão:</span>
             <span id="session-timer" class="text-white font-bold">59:59</span>
           </div>
 
-          <a href="index.html" target="_blank" class="px-3.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white rounded-sm transition-colors flex items-center gap-1.5" title="Ver website ao vivo">
+          <!-- Utilizador Ligado -->
+          <div class="flex items-center gap-2 text-neutral-300">
+            <i class="fa-solid fa-circle-user text-base text-neutral-400"></i>
+            <span id="active-user-label" class="uppercase font-bold text-white">ADMIN</span>
+          </div>
+
+          <!-- Ver Website ao Vivo -->
+          <a
+            href="index.html"
+            target="_blank"
+            class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700 rounded-sm transition-colors"
+          >
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            <span class="hidden sm:inline">Ver Site</span>
+            <span>Ver Website</span>
           </a>
 
-          <button onclick="handleLogout()" class="px-3.5 py-1.5 bg-white hover:bg-white text-black text-white rounded-sm transition-colors flex items-center gap-1.5 font-bold" title="Encerrar sessão segura">
-            <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
-            <span>Sair</span>
+          <!-- Botão Terminar Sessão -->
+          <button
+            onclick="handleLogout()"
+            class="px-3.5 py-1.5 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black border border-neutral-700/80 rounded-sm transition-all flex items-center gap-1.5"
+            title="Terminar sessão com segurança"
+          >
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span class="hidden sm:inline">Sair</span>
           </button>
         </div>
 
@@ -180,8 +240,24 @@
       <div id="toast-container" class="fixed top-20 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
       <!-- Barra de Resumo & Estatísticas -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 font-mono text-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8 font-mono text-xs">
         
+        <div class="p-4 bg-[#121212] border border-neutral-800 border-t-2 border-t-white rounded-sm">
+          <div class="text-neutral-400 uppercase text-[10px] mb-1">Cadeiras / Barbeiros</div>
+          <div class="flex items-baseline justify-between">
+            <span id="stat-total-barbers" class="font-title text-3xl text-white">3</span>
+            <span class="text-neutral-500 text-[10px]">#equipa</span>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#121212] border border-neutral-800 border-t-2 border-t-white rounded-sm">
+          <div class="text-neutral-400 uppercase text-[10px] mb-1">Tabela de Preços</div>
+          <div class="flex items-baseline justify-between">
+            <span id="stat-total-services" class="font-title text-3xl text-white">8</span>
+            <span class="text-neutral-500 text-[10px]">#preçário</span>
+          </div>
+        </div>
+
         <div class="p-4 bg-[#121212] border border-neutral-800 border-t-2 border-t-white rounded-sm">
           <div class="text-neutral-400 uppercase text-[10px] mb-1">Fotos na Galeria</div>
           <div class="flex items-baseline justify-between">
@@ -198,7 +274,7 @@
           </div>
         </div>
 
-        <div class="p-4 bg-[#121212] border border-neutral-800 border-t-2 border-t-white rounded-sm">
+        <div class="p-4 bg-[#121212] border border-neutral-800 border-t-2 border-t-neutral-600 rounded-sm col-span-2 sm:col-span-1">
           <div class="text-neutral-400 uppercase text-[10px] mb-1">Média de Avaliações</div>
           <div class="flex items-baseline justify-between">
             <span id="stat-avg-rating" class="font-title text-3xl text-white">5.0 ★</span>
@@ -206,18 +282,9 @@
           </div>
         </div>
 
-        <div class="p-4 bg-[#121212] border border-neutral-800 border-t-2 border-t-neutral-600 rounded-sm">
-          <div class="text-neutral-400 uppercase text-[10px] mb-1">Sincronização & Dados</div>
-          <div class="flex items-center gap-2 font-bold text-emerald-400">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>TEMPO REAL</span>
-          </div>
-          <div class="text-neutral-500 text-[10px] mt-0.5" id="stat-storage-used">~350 KB em cache</div>
-        </div>
-
       </div>
 
-      <!-- Abas de Navegação do Painel (Galeria vs Feedbacks) -->
+      <!-- Abas de Navegação do Painel (Galeria vs Feedbacks vs Barbeiros) -->
       <div class="flex flex-wrap items-center gap-3 mb-8 border-b border-neutral-800 pb-4">
         <button
           type="button"
@@ -238,196 +305,228 @@
           <i class="fa-solid fa-comments"></i>
           <span>Feedbacks & Avaliações (<span id="tab-count-feedbacks">3</span>)</span>
         </button>
+
+        <button
+          type="button"
+          id="btn-tab-barbers"
+          onclick="switchDashboardTab('barbers')"
+          class="px-6 py-3 bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-400 hover:text-white font-title text-xl uppercase tracking-wider rounded-sm transition-all flex items-center gap-2"
+        >
+          <i class="fa-solid fa-users"></i>
+          <span>Cadeiras & Barbeiros (<span id="tab-count-barbers">3</span>)</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-tab-services"
+          onclick="switchDashboardTab('services')"
+          class="px-6 py-3 bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-400 hover:text-white font-title text-xl uppercase tracking-wider rounded-sm transition-all flex items-center gap-2"
+        >
+          <i class="fa-solid fa-tags"></i>
+          <span>Preços & Serviços (<span id="tab-count-services">8</span>)</span>
+        </button>
       </div>
 
-      <!-- SEÇÃO 1: GESTÃO DA GALERIA DE FOTOS -->
+      <!-- ========================================================
+           SEÇÃO 1: GESTÃO DA GALERIA DE FOTOS (TRABALHO REAL)
+           ======================================================== -->
       <div id="section-gallery">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        <!-- ========================================================
-             COLUNA 1: FORMULÁRIO DE ADIÇÃO DE NOVA FOTOGRAFIA
-             ======================================================== -->
-        <div class="lg:col-span-5 brutal-card p-6 rounded-sm border-t-2 border-t-white">
-          
-          <div class="flex items-center justify-between pb-4 border-b border-neutral-800 mb-6">
-            <div>
-              <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">NOVO REGISTO</span>
-              <h2 class="font-title text-2xl text-white uppercase tracking-wide">ADICIONAR FOTO À GALERIA</h2>
-            </div>
-            <i class="fa-solid fa-camera-retro text-2xl text-neutral-600"></i>
-          </div>
-
-          <form id="add-photo-form" onsubmit="handleAddPhoto(event)" class="space-y-5 font-mono text-xs">
+          <!-- COLUNA 1: FORMULÁRIO DE ADIÇÃO DE NOVA FOTOGRAFIA -->
+          <div class="lg:col-span-5 brutal-card p-6 rounded-sm border-t-2 border-t-white">
             
-            <!-- Zona de Upload de Imagem (Drag & Drop ou Clique) -->
-            <div>
-              <label class="block text-neutral-400 uppercase mb-2 font-bold">
-                Fotografia (Ficheiro ou URL)
-              </label>
-
-              <!-- Abas de Modo: Ficheiro vs Link -->
-              <div class="grid grid-cols-2 gap-2 mb-3">
-                <button
-                  type="button"
-                  id="tab-mode-upload"
-                  onclick="setPhotoInputMode('upload')"
-                  class="py-2 px-3 text-[11px] uppercase font-bold border border-white bg-white/10 text-white rounded-sm transition-colors text-center"
-                >
-                  <i class="fa-solid fa-upload mr-1"></i> Ficheiro Local
-                </button>
-                <button
-                  type="button"
-                  id="tab-mode-url"
-                  onclick="setPhotoInputMode('url')"
-                  class="py-2 px-3 text-[11px] uppercase font-bold border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-white rounded-sm transition-colors text-center"
-                >
-                  <i class="fa-solid fa-link mr-1"></i> Nome / URL
-                </button>
+            <div class="flex items-center justify-between pb-4 border-b border-neutral-800 mb-6">
+              <div>
+                <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">NOVO REGISTO</span>
+                <h2 class="font-title text-2xl text-white uppercase tracking-wide">ADICIONAR FOTO À GALERIA</h2>
               </div>
+              <i class="fa-solid fa-camera-retro text-2xl text-neutral-600"></i>
+            </div>
 
-              <!-- Contentor 1: Drag & Drop Upload File -->
-              <div id="input-container-upload">
-                <div
-                  id="drop-zone"
-                  onclick="document.getElementById('file-input').click()"
-                  ondragover="handleDragOver(event)"
-                  ondragleave="handleDragLeave(event)"
-                  ondrop="handleFileDrop(event)"
-                  class="border-2 border-dashed border-neutral-700 hover:border-white bg-[#161616] p-6 text-center cursor-pointer rounded-sm transition-all group"
-                >
-                  <input
-                    type="file"
-                    id="file-input"
-                    accept="image/png, image/jpeg, image/webp"
-                    class="hidden"
-                    onchange="handleFileSelect(event)"
+            <form id="add-photo-form" onsubmit="handleAddPhoto(event)" class="space-y-4 font-mono text-xs">
+              
+              <!-- Zona de Upload de Imagem (Drag & Drop ou Clique) -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-2 font-bold">
+                  Imagem da Fotografia
+                </label>
+                
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                  <button
+                    type="button"
+                    id="tab-mode-upload"
+                    onclick="setPhotoInputMode('upload')"
+                    class="py-2 px-3 text-[11px] uppercase font-bold border border-white bg-white/10 text-white rounded-sm transition-colors text-center"
                   >
-                  <div class="flex flex-col items-center gap-2">
-                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-neutral-500 group-hover:text-white transition-colors"></i>
-                    <span class="text-white font-bold text-xs uppercase">Clica para escolher foto</span>
-                    <span class="text-[10px] text-neutral-500">ou arrasta a imagem para aqui</span>
-                    <span class="text-[9px] text-neutral-600 uppercase tracking-widest mt-1">JPG, PNG, WEBP (Comprime automaticamente)</span>
+                    <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Ficheiro Local
+                  </button>
+                  <button
+                    type="button"
+                    id="tab-mode-url"
+                    onclick="setPhotoInputMode('url')"
+                    class="py-2 px-3 text-[11px] uppercase font-bold border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-white rounded-sm transition-colors text-center"
+                  >
+                    <i class="fa-solid fa-link mr-1.5"></i> URL / Caminho
+                  </button>
+                </div>
+
+                <!-- Contentor 1: Drag & Drop com Input File -->
+                <div id="input-container-upload">
+                  <div
+                    id="drop-zone"
+                    class="border-2 border-dashed border-neutral-800 hover:border-neutral-600 rounded-sm p-6 text-center cursor-pointer transition-colors group"
+                    onclick="document.getElementById('file-input').click()"
+                    ondragover="handleDragOver(event)"
+                    ondragleave="handleDragLeave(event)"
+                    ondrop="handleFileDrop(event)"
+                  >
+                    <input
+                      type="file"
+                      id="file-input"
+                      accept="image/*"
+                      class="hidden"
+                      onchange="handleFileSelect(event)"
+                    >
+                    <div class="flex flex-col items-center gap-2">
+                      <i class="fa-solid fa-cloud-arrow-up text-3xl text-neutral-500 group-hover:text-white transition-colors"></i>
+                      <span class="text-white font-bold text-xs uppercase">Clica para escolher foto</span>
+                      <span class="text-[10px] text-neutral-500">ou arrasta a imagem para aqui</span>
+                      <span class="text-[9px] text-neutral-600 uppercase tracking-widest mt-1">JPG, PNG, WEBP (Comprime automaticamente)</span>
+                    </div>
                   </div>
+                </div>
+
+                <!-- Contentor 2: Nome ou URL Direto -->
+                <div id="input-container-url" class="hidden">
+                  <input
+                    type="text"
+                    id="url-input"
+                    placeholder="Ex: novo_corte.jpg ou https://..."
+                    class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm"
+                    oninput="handleUrlInput(event)"
+                  >
+                  <span class="text-[10px] text-neutral-500 block mt-1">Pode ser o nome de uma foto já na pasta do projeto ou um link direto.</span>
                 </div>
               </div>
 
-              <!-- Contentor 2: Nome ou URL Direto -->
-              <div id="input-container-url" class="hidden">
+              <!-- Preview da Imagem Selecionada -->
+              <div id="preview-box" class="hidden border border-neutral-800 bg-black p-2 rounded-sm">
+                <div class="flex items-center justify-between text-[10px] text-neutral-400 uppercase pb-2 mb-2 border-b border-neutral-900">
+                  <span class="font-bold text-white"><i class="fa-solid fa-eye text-white mr-1"></i> Pré-visualização</span>
+                  <span id="preview-meta" class="text-neutral-500">100% pronta</span>
+                </div>
+                <div class="aspect-square w-full max-h-56 bg-neutral-950 overflow-hidden flex items-center justify-center relative rounded-sm">
+                  <img id="preview-img" src="" alt="Pré-visualização" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <!-- Subtítulo / Tag do Registo (ex: "ARTE NA TESOURA") -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">
+                  Tag / Subtítulo da Foto
+                </label>
                 <input
                   type="text"
-                  id="url-input"
-                  placeholder="Ex: novo_corte.jpg ou https://..."
-                  class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm"
-                  oninput="handleUrlInput(event)"
+                  id="photo-title"
+                  required
+                  placeholder="Ex: CORTE FADE CIRÚRGICO"
+                  class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm uppercase tracking-wider"
                 >
-                <span class="text-[10px] text-neutral-500 block mt-1">Pode ser o nome de uma foto já na pasta do projeto ou um link direto.</span>
+                <span class="text-[10px] text-neutral-500 block mt-1">Aparece ao lado de REGISTO #0X no cartão.</span>
               </div>
-            </div>
 
-            <!-- Preview da Imagem Selecionada -->
-            <div id="preview-box" class="hidden border border-neutral-800 bg-black p-2 rounded-sm">
-              <div class="flex items-center justify-between text-[10px] text-neutral-400 uppercase pb-2 mb-2 border-b border-neutral-900">
-                <span class="font-bold text-white"><i class="fa-solid fa-eye text-white mr-1"></i> Pré-visualização</span>
-                <span id="preview-meta" class="text-neutral-500">100% pronta</span>
+              <!-- Descrição Completa / Legenda do Lightbox -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">
+                  Legenda Completa (Ao Ampliar)
+                </label>
+                <textarea
+                  id="photo-caption"
+                  rows="2"
+                  required
+                  placeholder="Ex: Corte degradé clássico com acabamento à navalha e shaver em Abrantes"
+                  class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm resize-none font-sans text-xs"
+                ></textarea>
               </div>
-              <div class="aspect-square w-full max-h-56 bg-neutral-950 overflow-hidden flex items-center justify-center relative rounded-sm">
-                <img id="preview-img" src="" alt="Pré-visualização" class="w-full h-full object-cover">
+
+              <!-- Opção de Fixar Registo no Início da Galeria -->
+              <div class="flex items-center gap-2.5 p-3 bg-neutral-900 border border-neutral-800 rounded-sm">
+                <input
+                  type="checkbox"
+                  id="photo-pin-checkbox"
+                  class="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                >
+                <label for="photo-pin-checkbox" class="text-neutral-300 text-[11px] cursor-pointer select-none font-bold uppercase flex items-center gap-1.5">
+                  <i class="fa-solid fa-thumbtack text-amber-400 text-xs"></i>
+                  <span>Fixar publicação no início da galeria</span>
+                </label>
               </div>
-            </div>
 
-            <!-- Subtítulo / Tag do Registo (ex: "ARTE NA TESOURA") -->
-            <div>
-              <label class="block text-neutral-400 uppercase mb-1.5 font-bold">
-                Tag / Subtítulo da Foto
-              </label>
-              <input
-                type="text"
-                id="photo-title"
-                required
-                placeholder="Ex: CORTE FADE CIRÚRGICO"
-                class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm uppercase tracking-wider"
-              >
-              <span class="text-[10px] text-neutral-500 block mt-1">Aparece ao lado de REGISTO #0X no cartão.</span>
-            </div>
-
-            <!-- Descrição Completa / Legenda do Lightbox -->
-            <div>
-              <label class="block text-neutral-400 uppercase mb-1.5 font-bold">
-                Legenda Completa (Ao Ampliar)
-              </label>
-              <textarea
-                id="photo-caption"
-                rows="2"
-                required
-                placeholder="Ex: Corte degradé clássico com acabamento à navalha e shaver em Abrantes"
-                class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm resize-none font-sans text-xs"
-              ></textarea>
-            </div>
-
-            <!-- Botão de Submissão -->
-            <button
-              type="submit"
-              id="submit-photo-btn"
-              class="w-full py-4 bg-white hover:bg-neutral-200 text-black font-title text-xl uppercase tracking-wider transition-all shadow-lg active:scale-[0.98] rounded-sm flex items-center justify-center gap-2 font-bold"
-            >
-              <i class="fa-solid fa-plus text-sm"></i>
-              <span>PUBLICAR NA GALERIA</span>
-            </button>
-
-          </form>
-
-        </div>
-
-        <!-- ========================================================
-             COLUNA 2: LISTAGEM E GESTÃO DAS FOTOS ATIVAS
-             ======================================================== -->
-        <div class="lg:col-span-7 brutal-card p-6 rounded-sm">
-          
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-neutral-800 mb-6 gap-3">
-            <div>
-              <span class="font-mono text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">ORGANIZAÇÃO EM TEMPO REAL</span>
-              <h2 class="font-title text-2xl text-white uppercase tracking-wide">
-                FOTOS PUBLICADAS (<span id="count-active-photos">0</span>)
-              </h2>
-            </div>
-
-            <!-- Ferramentas Rápidas -->
-            <div class="flex items-center gap-2 font-mono text-[11px]">
+              <!-- Botão de Submissão -->
               <button
-                onclick="resetToDefaultPhotos()"
-                class="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white rounded-sm transition-colors"
-                title="Repor as 4 fotografias originais de fábrica"
+                type="submit"
+                id="submit-photo-btn"
+                class="w-full py-4 bg-white hover:bg-neutral-200 text-black font-title text-xl uppercase tracking-wider transition-all shadow-lg active:scale-[0.98] rounded-sm flex items-center justify-center gap-2 font-bold"
               >
-                <i class="fa-solid fa-rotate-left mr-1"></i> Repor Fábrica
+                <i class="fa-solid fa-plus text-sm"></i>
+                <span>PUBLICAR NA GALERIA</span>
               </button>
-              <button
-                onclick="exportGalleryBackup()"
-                class="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white rounded-sm transition-colors"
-                title="Fazer download de backup da galeria"
-              >
-                <i class="fa-solid fa-download mr-1"></i> Backup
-              </button>
-            </div>
+
+            </form>
+
           </div>
 
-          <!-- Grelha das Fotos Publicadas -->
-          <div id="photos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Gerado via JavaScript -->
-          </div>
+          <!-- COLUNA 2: LISTAGEM E GESTÃO DAS FOTOS ATIVAS -->
+          <div class="lg:col-span-7 brutal-card p-6 rounded-sm">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-neutral-800 mb-6 gap-3">
+              <div>
+                <span class="font-mono text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">ORGANIZAÇÃO EM TEMPO REAL</span>
+                <h2 class="font-title text-2xl text-white uppercase tracking-wide">
+                  FOTOS PUBLICADAS (<span id="count-active-photos">0</span>)
+                </h2>
+              </div>
 
-          <!-- Estado Vazio caso todas sejam apagadas -->
-          <div id="empty-state" class="hidden p-12 text-center border border-dashed border-neutral-800 rounded-sm">
-            <i class="fa-solid fa-images text-4xl text-neutral-600 mb-3"></i>
-            <p class="font-title text-2xl text-white uppercase mb-1">Nenhuma fotografia ativa</p>
-            <p class="font-mono text-xs text-neutral-500 mb-4">Adiciona uma foto no formulário ao lado ou restaura as fotos originais.</p>
-            <button onclick="resetToDefaultPhotos()" class="px-4 py-2 bg-white text-black hover:bg-neutral-200 text-black text-white font-mono text-xs uppercase font-bold rounded-sm">
-              Restaurar Fotos Originais
-            </button>
+              <!-- Ferramentas Rápidas -->
+              <div class="flex items-center gap-2 font-mono text-[11px]">
+                <button
+                  onclick="resetToDefaultPhotos()"
+                  class="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white rounded-sm transition-colors"
+                  title="Repor as 4 fotografias originais de fábrica"
+                >
+                  <i class="fa-solid fa-rotate-left mr-1"></i> Repor Fábrica
+                </button>
+                <button
+                  onclick="exportGalleryBackup()"
+                  class="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white rounded-sm transition-colors"
+                  title="Fazer download de backup da galeria"
+                >
+                  <i class="fa-solid fa-download mr-1"></i> Backup
+                </button>
+              </div>
+            </div>
+
+            <!-- Grelha das Fotos Publicadas -->
+            <div id="photos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Gerado via JavaScript -->
+            </div>
+
+            <!-- Estado Vazio caso todas sejam apagadas -->
+            <div id="empty-state" class="hidden p-12 text-center border border-dashed border-neutral-800 rounded-sm">
+              <i class="fa-solid fa-images text-4xl text-neutral-600 mb-3"></i>
+              <p class="font-title text-2xl text-white uppercase mb-1">Nenhuma fotografia ativa</p>
+              <p class="font-mono text-xs text-neutral-500 mb-4">Adiciona uma foto no formulário ao lado ou restaura as fotos originais.</p>
+              <button onclick="resetToDefaultPhotos()" class="px-4 py-2 bg-white text-black hover:bg-neutral-200 text-black text-white font-mono text-xs uppercase font-bold rounded-sm">
+                Restaurar Fotos Originais
+              </button>
+            </div>
+
           </div>
 
         </div>
       </div>
-    </div>
+
 
       <!-- ========================================================
            SEÇÃO 2: GESTÃO DE FEEDBACKS & AVALIAÇÕES DE CLIENTES
@@ -447,83 +546,83 @@
 
             <form id="add-feedback-form" onsubmit="handleAddFeedback(event)" class="space-y-4 font-mono text-xs">
               <div>
-                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Nome do Cliente</label>
+                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Nome do Cliente *</label>
                 <input
                   type="text"
                   id="feedback-author"
                   required
-                  placeholder="Ex: Pedro Alentejano"
+                  placeholder="Ex: MIGUEL CARDOSO"
                   class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm uppercase tracking-wider"
                 >
               </div>
 
               <div>
-                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Tag / Serviço Realizado</label>
+                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Serviço / Tag do Cliente</label>
                 <input
                   type="text"
                   id="feedback-tag"
-                  placeholder="Ex: Cliente Habitual • Barba & Corte"
+                  placeholder="Ex: Cliente Habitual • Fade & Barba"
                   class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm"
                 >
-                <span class="text-[10px] text-neutral-500 block mt-1">Identifica o tipo de cliente ou serviço recebido.</span>
               </div>
 
-              <!-- Seletor Interativo de Classificação (Estrelas) -->
               <div>
                 <label class="block text-neutral-400 uppercase mb-1.5 font-bold flex justify-between items-center">
-                  <span>Classificação</span>
+                  <span>Classificação por Estrelas *</span>
                   <span id="new-rating-label" class="text-white font-bold">5 / 5 Estrelas</span>
                 </label>
                 <input type="hidden" id="feedback-rating" value="5">
                 <div class="flex items-center gap-2 bg-[#181818] border border-neutral-800 p-3 rounded-sm">
-                  <button type="button" onclick="setNewRating(1)" class="new-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
-                  <button type="button" onclick="setNewRating(2)" class="new-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
-                  <button type="button" onclick="setNewRating(3)" class="new-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
-                  <button type="button" onclick="setNewRating(4)" class="new-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
-                  <button type="button" onclick="setNewRating(5)" class="new-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="setNewRating(1)" class="star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="setNewRating(2)" class="star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="setNewRating(3)" class="star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="setNewRating(4)" class="star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="setNewRating(5)" class="star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
                 </div>
               </div>
 
               <div>
-                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Data / Referência</label>
+                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Data / Referência Temporal</label>
                 <input
                   type="text"
                   id="feedback-date"
-                  placeholder="Ex: Há 2 semanas, Google Review, Março 2026"
+                  placeholder="Ex: Há 3 dias ou 14/10/2026"
                   class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm"
                 >
               </div>
 
               <div>
-                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Comentário / Testemunho</label>
+                <label class="block text-neutral-400 uppercase mb-1.5 font-bold">Testemunho do Cliente *</label>
                 <textarea
                   id="feedback-text"
                   rows="4"
                   required
-                  placeholder="Ex: Trabalho de mestre na tesoura e na navalha. Atendimento de excelência sem pressas..."
+                  placeholder="Ex: Excelente atendimento, profissionalismo de topo e toalha quente no ponto."
                   class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm resize-none font-sans text-xs leading-relaxed"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                class="w-full py-4 bg-white hover:bg-neutral-200 text-black font-title text-xl uppercase tracking-wider transition-all shadow-lg active:scale-[0.98] rounded-sm flex items-center justify-center gap-2 font-bold"
+                class="w-full py-4 bg-white hover:bg-neutral-200 text-black font-title text-xl uppercase tracking-wider rounded-sm transition-all font-bold shadow-lg mt-2 flex items-center justify-center gap-2"
               >
-                <i class="fa-solid fa-plus text-sm"></i>
-                <span>PUBLICAR FEEDBACK NO SITE</span>
+                <i class="fa-solid fa-plus"></i>
+                <span>PUBLICAR FEEDBACK</span>
               </button>
             </form>
           </div>
 
-          <!-- COLUNA 2: LISTA DE FEEDBACKS ATIVOS -->
+          <!-- COLUNA 2: LISTAGEM DE FEEDBACKS ATIVOS -->
           <div class="lg:col-span-7 brutal-card p-6 rounded-sm border-t-2 border-t-white">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-neutral-800 mb-6 gap-3">
               <div>
-                <h3 class="font-title text-2xl text-white uppercase tracking-wide">AVALIAÇÕES ATIVAS NO SITE</h3>
-                <span class="font-mono text-[10px] text-neutral-400">Total visível: <strong id="count-active-feedbacks" class="text-white">3</strong></span>
+                <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">AVALIAÇÕES PÚBLICAS</span>
+                <h2 class="font-title text-2xl text-white uppercase tracking-wide">
+                  FEEDBACKS ATIVOS (<span id="count-active-feedbacks">3</span>)
+                </h2>
               </div>
-              
-              <div class="flex items-center gap-2 font-mono text-xs">
+
+              <div class="flex items-center gap-2 font-mono text-[11px]">
                 <button
                   type="button"
                   onclick="resetToDefaultFeedbacks()"
@@ -558,11 +657,321 @@
         </div>
       </div>
 
+
       <!-- ========================================================
-           SEÇÃO DE CONFIGURAÇÕES DE SEGURANÇA (RODAPÉ DO DASHBOARD)
+           SEÇÃO 3: GESTÃO DAS CADEIRAS & BARBEIROS DA EQUIPA
            ======================================================== -->
-      <div class="mt-12 pt-8 border-t border-neutral-800">
+      <div id="section-barbers" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- COLUNA 1: ADICIONAR NOVO BARBEIRO -->
+          <div class="lg:col-span-5 brutal-card p-6 rounded-sm border-t-2 border-t-white">
+            <div class="flex items-center justify-between pb-4 border-b border-neutral-800 mb-6">
+              <div>
+                <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">NOVO PROFISSIONAL</span>
+                <h2 class="font-title text-2xl text-white uppercase tracking-wide">ADICIONAR BARBEIRO / CADEIRA</h2>
+              </div>
+              <i class="fa-solid fa-user-plus text-2xl text-neutral-600"></i>
+            </div>
+
+            <form id="add-barber-form" onsubmit="handleAddBarber(event)" class="space-y-4 font-mono text-xs">
+              
+              <!-- Modo de Imagem do Barbeiro -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-2 font-bold">Fotografia do Barbeiro</label>
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                  <button
+                    type="button"
+                    id="barber-tab-mode-upload"
+                    onclick="setBarberPhotoInputMode('upload')"
+                    class="py-2 px-3 text-[11px] uppercase font-bold border border-white bg-white/10 text-white rounded-sm transition-colors text-center"
+                  >
+                    <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Ficheiro Local
+                  </button>
+                  <button
+                    type="button"
+                    id="barber-tab-mode-url"
+                    onclick="setBarberPhotoInputMode('url')"
+                    class="py-2 px-3 text-[11px] uppercase font-bold border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-white rounded-sm transition-colors text-center"
+                  >
+                    <i class="fa-solid fa-link mr-1.5"></i> URL / Caminho
+                  </button>
+                </div>
+
+                <!-- Input Upload -->
+                <div
+                  id="barber-drop-zone"
+                  class="border-2 border-dashed border-neutral-800 hover:border-neutral-600 rounded-sm p-4 text-center cursor-pointer transition-colors"
+                  onclick="document.getElementById('barber-file-input').click()"
+                  ondragover="handleBarberDragOver(event)"
+                  ondragleave="handleBarberDragLeave(event)"
+                  ondrop="handleBarberFileDrop(event)"
+                >
+                  <input
+                    type="file"
+                    id="barber-file-input"
+                    accept="image/*"
+                    class="hidden"
+                    onchange="handleBarberFileSelect(event)"
+                  >
+                  <i class="fa-solid fa-image text-2xl text-neutral-600 mb-1.5 block"></i>
+                  <p class="text-neutral-300 font-bold mb-0.5">Clica ou arrasta a foto do barbeiro</p>
+                  <p class="text-neutral-500 text-[10px]">JPG, PNG ou WebP</p>
+                </div>
+
+                <!-- Input URL -->
+                <div id="barber-url-zone" class="hidden">
+                  <input
+                    type="text"
+                    id="barber-photo-url"
+                    placeholder="assets/images/eduardo.jpeg ou https://..."
+                    oninput="handleBarberUrlInput(event)"
+                    class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm transition-all text-xs"
+                  >
+                </div>
+
+                <!-- Preview Imagem Barbeiro -->
+                <div id="barber-preview-box" class="hidden mt-3 p-3 bg-neutral-900 border border-neutral-800 rounded-sm flex items-center gap-3">
+                  <img id="barber-preview-img" src="" class="w-12 h-12 object-cover rounded-sm border border-neutral-700">
+                  <div class="flex-1 truncate">
+                    <span class="text-white font-bold block truncate text-[11px]">Foto Selecionada</span>
+                    <span id="barber-preview-meta" class="text-neutral-500 text-[10px]">Pronta</span>
+                  </div>
+                  <button type="button" onclick="clearBarberPhotoPreview()" class="text-neutral-500 hover:text-white p-1">
+                    <i class="fa-solid fa-trash text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Nome do Barbeiro -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-1 font-bold">Nome do Barbeiro *</label>
+                <input
+                  type="text"
+                  id="barber-name"
+                  required
+                  placeholder="Ex: GONÇALO ou RUI"
+                  class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm transition-all uppercase tracking-wider"
+                >
+              </div>
+
+              <!-- Cadeira & Identificação -->
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-neutral-400 uppercase mb-1 font-bold">Cadeira *</label>
+                  <input
+                    type="text"
+                    id="barber-chair"
+                    required
+                    placeholder="Ex: CADEIRA 04"
+                    class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm transition-all uppercase"
+                  >
+                </div>
+                <div>
+                  <label class="block text-neutral-400 uppercase mb-1 font-bold">Badge / Nome Curto</label>
+                  <input
+                    type="text"
+                    id="barber-badge"
+                    placeholder="Ex: Gonçalo"
+                    class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm transition-all"
+                  >
+                </div>
+              </div>
+
+              <!-- Especialidade / Descrição -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-1 font-bold">Especialidade / Título</label>
+                <input
+                  type="text"
+                  id="barber-specialty"
+                  placeholder="Ex: Especialista em Degradê & Fade Cirúrgico"
+                  class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm transition-all"
+                >
+              </div>
+
+              <!-- Link Buk.pt -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-1 font-bold">Link de Marcação (Buk.pt)</label>
+                <input
+                  type="url"
+                  id="barber-booking-url"
+                  value="https://buk.pt/barbearia-clandestina"
+                  class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm transition-all"
+                >
+              </div>
+
+              <!-- Ícone Simbólico -->
+              <div>
+                <label class="block text-neutral-400 uppercase mb-1 font-bold">Ícone Representativo</label>
+                <select id="barber-icon" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm transition-all">
+                  <option value="fa-scissors">Tesoura (fa-scissors)</option>
+                  <option value="fa-bolt">Raio de Precisão (fa-bolt)</option>
+                  <option value="fa-fire">Fogo / Estilo (fa-fire)</option>
+                  <option value="fa-award">Distintivo Mestre (fa-award)</option>
+                  <option value="fa-star">Estrela de Lealdade (fa-star)</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 bg-white hover:bg-neutral-200 text-black font-title text-xl uppercase tracking-wider rounded-sm transition-all font-bold shadow-lg mt-2 flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-plus"></i>
+                <span>ADICIONAR CADEIRA / BARBEIRO</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- COLUNA 2: LISTA DE BARBEIROS / CADEIRAS ATIVAS -->
+          <div class="lg:col-span-7 brutal-card p-6 rounded-sm border-t-2 border-t-white">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-neutral-800 mb-6 gap-3">
+              <div>
+                <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">GESTÃO DO CORPO TÉCNICO</span>
+                <h2 class="font-title text-2xl text-white uppercase tracking-wide">
+                  CADEIRAS DA BARBEARIA (<span id="count-active-barbers">3</span>)
+                </h2>
+              </div>
+              
+              <button
+                type="button"
+                onclick="restoreFactoryBarbers()"
+                class="text-neutral-400 hover:text-white text-xs font-mono uppercase underline flex items-center gap-1.5 self-start sm:self-auto"
+                title="Repor os 3 barbeiros originais de fábrica (Eduardo, Fábio, Pedro)"
+              >
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Restaurar Originais</span>
+              </button>
+            </div>
+
+            <!-- Contentor de Cartões de Barbeiros -->
+            <div id="barbers-list" class="space-y-4">
+              <!-- Renderizado dinamicamente via renderBarbersList() -->
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="empty-barbers-state" class="hidden text-center py-12 text-neutral-500 font-mono text-xs">
+              <i class="fa-solid fa-user-slash text-4xl mb-3 text-neutral-700 block"></i>
+              Nenhum barbeiro cadastrado. Adiciona uma nova cadeira à esquerda ou clica em restaurar originais.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================
+           SEÇÃO 4: GESTÃO DE PREÇOS E SERVIÇOS (TABELA DE PREÇOS)
+           ======================================================== -->
+      <div id="section-services" class="hidden">
+        <div class="brutal-card p-6 sm:p-7 rounded-sm border-t-2 border-t-white">
+          
+          <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-neutral-800 mb-6 gap-4">
+            <div>
+              <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">TABELA DE SERVIÇOS & PREÇÁRIO</span>
+              <h2 class="font-title text-2xl sm:text-3xl text-white uppercase tracking-wide">
+                ALTERAÇÃO DE PREÇOS (<span id="count-active-services">8</span> SERVIÇOS)
+              </h2>
+              <p class="font-sans text-xs text-neutral-400 mt-1 max-w-2xl">
+                Altera os valores dos serviços da barbearia em tempo real. Podes usar o campo rápido para mudar o preço diretamente ou clicar no lápis para editar o nome e a descrição.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Pesquisa Rápida -->
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
+                <input
+                  type="text"
+                  id="services-search-input"
+                  placeholder="Pesquisar serviço..."
+                  oninput="handleFilterServices(event)"
+                  class="bg-[#181818] border border-neutral-800 focus:border-white pl-8 pr-3 py-2 text-white font-mono text-xs rounded-sm outline-none transition-all placeholder:text-neutral-600"
+                >
+              </div>
+
+              <!-- Restaurar Preços Originais -->
+              <button
+                type="button"
+                onclick="restoreFactoryServices()"
+                class="px-3.5 py-2 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black border border-neutral-800 hover:border-white rounded-sm font-mono text-xs uppercase transition-all flex items-center gap-1.5 active:scale-95 shadow-sm"
+                title="Repor os preços e serviços originais de fábrica"
+              >
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Repor Originais</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grelha de Serviços com Edição Rápida de Preço -->
+          <div id="services-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Renderizado dinamicamente via renderServicesList() -->
+          </div>
+
+          <!-- Estado Vazio caso filtro não encontre resultados -->
+          <div id="empty-services-state" class="hidden text-center py-16 text-neutral-500 font-mono text-xs">
+            <i class="fa-solid fa-tags text-4xl mb-3 text-neutral-700 block"></i>
+            Nenhum serviço corresponde à pesquisa.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================
+           SEÇÃO DE PUBLICAÇÃO, BACKUP JSON & CLOUD SYNC (PRODUÇÃO)
+           ======================================================== -->
+      <div class="mt-12 pt-8 border-t border-neutral-800 space-y-6">
+
         <div class="brutal-card p-6 rounded-sm border-l-2 border-l-white">
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider">PRODUÇÃO &amp; PUBLICAÇÃO</span>
+                <span id="cloud-status-badge" class="px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-400 font-mono text-[9px] uppercase rounded-sm">
+                  Modo Local (Este Dispositivo)
+                </span>
+              </div>
+              <h3 class="font-title text-xl sm:text-2xl text-white uppercase">PUBLICAR ALTERAÇÕES PARA TODOS OS VISITANTES</h3>
+              <p class="text-xs text-neutral-400 font-sans mt-1 max-w-2xl leading-relaxed">
+                Exporta o ficheiro <code class="text-neutral-200 font-mono">site-data.json</code> para substituir em <code class="text-neutral-200 font-mono">assets/data/site-data.json</code> no teu servidor, ou liga ao <strong class="text-white">Supabase</strong> para publicar em direto para qualquer telemóvel sem mexer em ficheiros.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+              <button
+                type="button"
+                onclick="exportSiteDataJson()"
+                class="px-4 py-2.5 bg-white hover:bg-neutral-200 text-black font-title text-sm uppercase tracking-wider transition-all font-bold rounded-sm flex items-center gap-2 shadow-md active:scale-95"
+                title="Descarregar todos os preços, barbeiros, fotos e avaliações num ficheiro site-data.json"
+              >
+                <i class="fa-solid fa-file-export text-xs"></i>
+                <span>Exportar site-data.json</span>
+              </button>
+
+              <label
+                for="import-json-input"
+                class="cursor-pointer px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 hover:border-neutral-500 text-neutral-200 font-mono text-xs uppercase tracking-wider transition-all rounded-sm flex items-center gap-2 active:scale-95"
+                title="Importar um ficheiro site-data.json guardado anteriormente"
+              >
+                <i class="fa-solid fa-file-import text-xs"></i>
+                <span>Importar JSON</span>
+                <input type="file" id="import-json-input" accept="application/json,.json" class="hidden" onchange="importSiteDataJson(event)">
+              </label>
+
+              <button
+                type="button"
+                onclick="openCloudSyncModal()"
+                class="px-4 py-2.5 bg-neutral-900 hover:bg-white hover:text-black border border-neutral-700 hover:border-white text-white font-mono text-xs uppercase tracking-wider transition-all font-bold rounded-sm flex items-center gap-2 active:scale-95"
+              >
+                <i class="fa-solid fa-cloud-arrow-up text-xs"></i>
+                <span>Cloud Sync</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             SEÇÃO DE CONFIGURAÇÕES DE SEGURANÇA (RODAPÉ DO DASHBOARD)
+             ======================================================== -->
+        <div class="brutal-card p-6 rounded-sm border-l-2 border-l-neutral-500">
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">SEGURANÇA DA CONTA</span>
@@ -627,6 +1036,19 @@
           <textarea id="edit-photo-caption" rows="3" required class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm font-sans text-xs resize-none"></textarea>
         </div>
 
+        <!-- Opção de Fixar Registo no Modal de Edição -->
+        <div class="flex items-center gap-2.5 p-3 bg-neutral-900 border border-neutral-800 rounded-sm">
+          <input
+            type="checkbox"
+            id="edit-photo-pinned"
+            class="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+          >
+          <label for="edit-photo-pinned" class="text-neutral-300 text-[11px] cursor-pointer select-none font-bold uppercase flex items-center gap-1.5">
+            <i class="fa-solid fa-thumbtack text-amber-400 text-xs"></i>
+            <span>Fixar esta publicação no início da galeria</span>
+          </label>
+        </div>
+
         <div class="flex justify-end gap-3 pt-2">
           <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-mono text-xs uppercase rounded-sm">
             Cancelar
@@ -640,7 +1062,215 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 2: ALTERAÇÃO DE PALAVRA-PASSE
+       MODAL 2: EDITAR FEEDBACK DE CLIENTE
+       ========================================================================= -->
+  <div id="edit-feedback-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="brutal-card w-full max-w-md p-6 rounded-sm border-t-2 border-t-white relative">
+      <div class="flex items-center justify-between pb-3 border-b border-neutral-800 mb-4">
+        <h3 class="font-title text-2xl text-white uppercase">Editar Feedback</h3>
+        <button onclick="closeEditFeedbackModal()" class="text-neutral-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="edit-feedback-form" onsubmit="saveEditedFeedback(event)" class="space-y-4 font-mono text-xs">
+        <input type="hidden" id="edit-feedback-id">
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Nome do Cliente</label>
+          <input type="text" id="edit-feedback-author" required class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm uppercase">
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Tag / Serviço</label>
+          <input type="text" id="edit-feedback-tag" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold flex justify-between items-center">
+            <span>Classificação</span>
+            <span id="edit-rating-label" class="text-white font-bold">5 / 5 Estrelas</span>
+          </label>
+          <input type="hidden" id="edit-feedback-rating" value="5">
+          <div class="flex items-center gap-2 bg-[#181818] border border-neutral-800 p-3 rounded-sm">
+            <button type="button" onclick="setEditRating(1)" class="edit-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            <button type="button" onclick="setEditRating(2)" class="edit-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            <button type="button" onclick="setEditRating(3)" class="edit-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            <button type="button" onclick="setEditRating(4)" class="edit-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            <button type="button" onclick="setEditRating(5)" class="edit-star-btn text-white text-lg transition-transform hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Data / Referência</label>
+          <input type="text" id="edit-feedback-date" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Comentário / Testemunho</label>
+          <textarea id="edit-feedback-text" rows="4" required class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm resize-none font-sans text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeEditFeedbackModal()" class="px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-mono text-xs uppercase rounded-sm">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 bg-white hover:bg-neutral-200 text-black font-title text-lg uppercase tracking-wider rounded-sm font-bold">
+            Guardar Alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: EDITAR BARBEIRO / CADEIRA
+       ========================================================================= -->
+  <div id="edit-barber-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="brutal-card w-full max-w-lg p-6 rounded-sm border-t-2 border-t-white relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-neutral-800 mb-4">
+        <h3 class="font-title text-2xl text-white uppercase">Editar Barbeiro / Cadeira</h3>
+        <button onclick="closeEditBarberModal()" class="text-neutral-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="edit-barber-form" onsubmit="saveEditedBarber(event)" class="space-y-4 font-mono text-xs">
+        <input type="hidden" id="edit-barber-id">
+
+        <!-- Miniatura Atual & Troca de Foto -->
+        <div class="flex items-center gap-4 p-3 bg-neutral-900 border border-neutral-800 rounded-sm">
+          <img id="edit-barber-photo-preview" src="" class="w-16 h-16 object-cover rounded-sm border border-neutral-700 shrink-0">
+          <div class="flex-1">
+            <span class="text-white font-bold block mb-1">Alterar Fotografia</span>
+            <input type="file" id="edit-barber-file-input" accept="image/*" class="text-[11px] text-neutral-400 block mb-2" onchange="handleEditBarberFileSelect(event)">
+            <input type="text" id="edit-barber-photo-url" placeholder="Ou insere URL/caminho da imagem..." class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-2 text-white outline-none rounded-sm text-[11px]" oninput="handleEditBarberUrlInput(event)">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Nome do Barbeiro *</label>
+          <input type="text" id="edit-barber-name" required class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm uppercase tracking-wider">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-400 uppercase mb-1 font-bold">Identificação da Cadeira *</label>
+            <input type="text" id="edit-barber-chair" required class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm uppercase">
+          </div>
+          <div>
+            <label class="block text-neutral-400 uppercase mb-1 font-bold">Badge / Nome Curto</label>
+            <input type="text" id="edit-barber-badge" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Especialidade / Título</label>
+          <input type="text" id="edit-barber-specialty" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Link de Marcação (Buk.pt)</label>
+          <input type="url" id="edit-barber-booking-url" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Ícone Representativo</label>
+          <select id="edit-barber-icon" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+            <option value="fa-scissors">Tesoura (fa-scissors)</option>
+            <option value="fa-bolt">Raio de Precisão (fa-bolt)</option>
+            <option value="fa-fire">Fogo / Estilo (fa-fire)</option>
+            <option value="fa-award">Distintivo Mestre (fa-award)</option>
+            <option value="fa-star">Estrela de Lealdade (fa-star)</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-neutral-800">
+          <button type="button" onclick="closeEditBarberModal()" class="px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-mono text-xs uppercase rounded-sm">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 bg-white hover:bg-neutral-200 text-black font-title text-lg uppercase tracking-wider rounded-sm font-bold">
+            Guardar Alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: EDITAR SERVIÇO & PREÇO
+       ========================================================================= -->
+  <div id="edit-service-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="brutal-card w-full max-w-lg p-6 rounded-sm border-t-2 border-t-white relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-neutral-800 mb-4">
+        <div>
+          <span id="edit-service-tag-display" class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">#01 • CORTE</span>
+          <h3 class="font-title text-2xl text-white uppercase" id="edit-service-modal-title">Editar Detalhes do Serviço</h3>
+        </div>
+        <button onclick="closeEditServiceModal()" class="text-neutral-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="edit-service-form" onsubmit="saveEditedService(event)" class="space-y-4 font-mono text-xs">
+        <input type="hidden" id="edit-service-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-400 uppercase mb-1 font-bold">Nome do Serviço *</label>
+            <input type="text" id="edit-service-name" required class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm uppercase tracking-wider font-title text-base">
+          </div>
+          <div>
+            <label class="block text-neutral-400 uppercase mb-1 font-bold">Preço em Euros (€) *</label>
+            <div class="relative">
+              <input type="number" id="edit-service-price" step="0.5" min="0" required class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm font-bold text-lg">
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 font-bold text-base pointer-events-none">€</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-400 uppercase mb-1 font-bold">Etiqueta Superior (Número/Tag)</label>
+            <input type="text" id="edit-service-numbertag" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm" placeholder="Ex: #01 • CORTE">
+          </div>
+          <div>
+            <label class="block text-neutral-400 uppercase mb-1 font-bold">Badge Curto</label>
+            <input type="text" id="edit-service-badge" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm" placeholder="Ex: [CLIPPER & TESOURA]">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Sub-nota de Preço (Opcional)</label>
+          <input type="text" id="edit-service-note" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm" placeholder="Ex: máquina & tesoura, ritual tradicional...">
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Descrição do Serviço</label>
+          <textarea id="edit-service-description" rows="3" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2 p-3 bg-neutral-900 border border-neutral-800 rounded-sm">
+          <input type="checkbox" id="edit-service-highlighted" class="w-4 h-4 accent-white rounded-sm cursor-pointer">
+          <label for="edit-service-highlighted" class="text-neutral-200 cursor-pointer select-none">
+            Destaque Especial (Borda Branca + Badge "★ MAIS PEDIDO")
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-neutral-800">
+          <button type="button" onclick="closeEditServiceModal()" class="px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-mono text-xs uppercase rounded-sm">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 bg-white hover:bg-neutral-200 text-black font-title text-lg uppercase tracking-wider rounded-sm font-bold">
+            Guardar Alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: ALTERAÇÃO DE PALAVRA-PASSE
        ========================================================================= -->
   <div id="password-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="brutal-card w-full max-w-md p-6 rounded-sm border-t-2 border-t-white relative">
@@ -681,7 +1311,78 @@
     </div>
   </div>
 
+  <!-- =========================================================================
+       MODAL 5: CONFIGURAÇÃO DE SINCRONIZAÇÃO CLOUD (SUPABASE)
+       ========================================================================= -->
+  <div id="cloud-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="brutal-card w-full max-w-xl p-6 rounded-sm border-t-2 border-t-white relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-neutral-800 mb-4">
+        <div>
+          <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider block">BASE DE DADOS ONLINE (GRATUITA)</span>
+          <h3 class="font-title text-2xl text-white uppercase">Sincronização Cloud • Supabase</h3>
+        </div>
+        <button onclick="closeCloudSyncModal()" class="text-neutral-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="font-sans text-xs text-neutral-300 leading-relaxed mb-4">
+        Liga o teu projeto gratuito no <strong class="text-white">Supabase</strong> para que todas as alterações feitas neste painel sejam publicadas automaticamente para todos os visitantes em segundos. Para que qualquer visitante também receba os dados automaticamente, coloca estas mesmas chaves em <code class="text-white font-mono">assets/js/cloud-config.js</code>.
+      </p>
+
+      <div id="cloud-modal-alert" class="hidden mb-4 p-3 bg-neutral-900 border border-neutral-700 text-neutral-200 font-mono text-xs rounded-sm"></div>
+
+      <form id="cloud-sync-form" onsubmit="saveCloudConfigAndSync(event)" class="space-y-4 font-mono text-xs">
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Supabase Project URL</label>
+          <input type="url" id="cloud-supabase-url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 uppercase mb-1 font-bold">Supabase Anon / Publishable Key</label>
+          <input type="text" id="cloud-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full bg-[#181818] border border-neutral-800 focus:border-white p-3 text-white outline-none rounded-sm">
+        </div>
+
+        <details class="bg-[#121212] border border-neutral-800 rounded-sm p-3">
+          <summary class="cursor-pointer text-neutral-300 hover:text-white font-bold uppercase text-[11px] flex items-center justify-between">
+            <span><i class="fa-solid fa-database mr-1.5"></i> Ver SQL para criar a tabela no Supabase (1º uso)</span>
+            <span class="text-neutral-500 text-[10px]">Expandir</span>
+          </summary>
+          <pre id="supabase-sql-snippet" class="mt-3 p-3 bg-black border border-neutral-800 text-neutral-300 text-[10px] overflow-x-auto rounded-sm leading-relaxed select-all">CREATE TABLE IF NOT EXISTS clandestina_state (
+  id TEXT PRIMARY KEY,
+  data JSONB NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE clandestina_state ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Leitura publica" ON clandestina_state FOR SELECT USING (true);
+CREATE POLICY "Atualizacao admin" ON clandestina_state FOR ALL USING (true) WITH CHECK (true);</pre>
+        </details>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-neutral-800">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="pullFromCloud()" class="px-3.5 py-2.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 font-mono text-[11px] uppercase rounded-sm transition-all">
+              <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Descarregar
+            </button>
+            <button type="button" onclick="clearCloudConfig()" class="px-3 py-2.5 bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white font-mono text-[11px] uppercase rounded-sm transition-all">
+              Desligar
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeCloudSyncModal()" class="px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-mono text-xs uppercase rounded-sm">
+              Fechar
+            </button>
+            <button type="submit" class="px-5 py-2.5 bg-white hover:bg-neutral-200 text-black font-title text-base uppercase tracking-wider rounded-sm font-bold">
+              Guardar &amp; Publicar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Lógica de Gestão e Segurança da Galeria (JavaScript Externo) -->
+  <script src="assets/js/cloud-config.js"></script>
   <script src="assets/js/dashboard.js"></script>
 </body>
 </html>
