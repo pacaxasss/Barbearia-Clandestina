@@ -534,6 +534,88 @@
       opacity: 1;
     }
 
+    @media (max-width: 640px) {
+      #barbers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      #barbers-grid .barber-card {
+        min-width: 0;
+        padding: 0.5rem;
+      }
+
+      #barbers-grid .barber-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0.35rem;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      #barbers-grid .barber-card-chair {
+        gap: 0.25rem;
+        font-size: clamp(7px, 2.1vw, 9px);
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+
+      #barbers-grid .barber-card-badge {
+        max-width: 100%;
+        padding: 0.15rem 0.25rem;
+        font-size: clamp(6px, 1.9vw, 8px);
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+        overflow-wrap: anywhere;
+      }
+
+      #barbers-grid .barber-card-photo {
+        aspect-ratio: 1;
+        margin-bottom: 0.5rem;
+      }
+
+      #barbers-grid .barber-card-caption {
+        right: 0.25rem;
+        bottom: 0.25rem;
+        left: 0.25rem;
+        font-size: 6px;
+        letter-spacing: 0.02em;
+      }
+
+      #barbers-grid .barber-card-caption span {
+        padding: 0.1rem 0.15rem;
+      }
+
+      #barbers-grid .barber-card-caption span:last-child,
+      #barbers-grid .barber-card-booking-name {
+        display: none;
+      }
+
+      #barbers-grid .barber-card-name {
+        margin-bottom: 0.5rem;
+        font-size: clamp(13px, 3.8vw, 18px);
+        line-height: 1.1;
+      }
+
+      #barbers-grid .barber-card-divider {
+        margin-bottom: 0.5rem;
+      }
+
+      #barbers-grid .barber-card-booking {
+        gap: 0.2rem;
+        padding: 0.45rem 0.15rem;
+        font-size: clamp(8px, 2.1vw, 10px);
+        letter-spacing: 0.05em;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 767px) {
+      #barbers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @keyframes barberPoleScroll {
       0% {
         background-position: 0 0;

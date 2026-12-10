@@ -716,23 +716,9 @@
         </p>
       </div>
 
-      <!-- Grid das Cadeiras / Barbeiros (Slider Horizontal em Mobile, Grid 3 Colunas em Desktop) -->
-      <div id="barbers-grid" class="flex md:grid md:grid-cols-3 gap-4 md:gap-5 lg:gap-6 items-stretch overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <!-- Grid das Cadeiras / Barbeiros (Todos visíveis em Mobile e Desktop) -->
+      <div id="barbers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 lg:gap-6 items-stretch py-1">
         <!-- Renderizado dinamicamente por loadLiveBarbers() -->
-      </div>
-
-      <!-- Controlos Mobile do Slider de Barbeiros -->
-      <div id="barbers-mobile-controls" class="flex md:hidden items-center justify-between mt-4 pt-3 border-t border-neutral-800/80">
-        <div class="flex items-center gap-2">
-          <button type="button" id="barbers-mobile-prev" aria-label="Barbeiro anterior" class="interactive-el w-9 h-9 rounded-sm border border-neutral-800 bg-[#121212] text-white flex items-center justify-center transition-all disabled:opacity-30 active:scale-95">
-            <i class="fa-solid fa-chevron-left text-xs"></i>
-          </button>
-          <button type="button" id="barbers-mobile-next" aria-label="Barbeiro seguinte" class="interactive-el w-9 h-9 rounded-sm border border-neutral-800 bg-[#121212] text-white flex items-center justify-center transition-all disabled:opacity-30 active:scale-95">
-            <i class="fa-solid fa-chevron-right text-xs"></i>
-          </button>
-        </div>
-        <div id="barbers-mobile-dots" class="flex items-center gap-1.5"></div>
-        <span id="barbers-mobile-counter" class="font-mono text-[10px] text-neutral-400 tracking-widest">01 / 03</span>
       </div>
 
       <!-- Rodapé da Secção: Garantia Clandestina -->

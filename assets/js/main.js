@@ -653,21 +653,21 @@
         const safeBooking = esc(safeUrl(barber.bookingUrl, 'https://buk.pt/barbearia-clandestina'));
 
         return `
-        <div onmouseenter="if(window.sound) sound.playRazorStrop()" class="w-[82vw] sm:w-[66vw] md:w-auto shrink-0 snap-center md:snap-align-none reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${esc(borderTop)} bg-[#121212] hover:border-neutral-500 rounded-sm p-4 sm:p-5 flex flex-col justify-between transition-all group shadow-xl">
+        <div onmouseenter="if(window.sound) sound.playRazorStrop()" class="barber-card w-full reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${esc(borderTop)} bg-[#121212] hover:border-neutral-500 rounded-sm p-4 sm:p-5 flex flex-col justify-between transition-all group shadow-xl">
           <div>
             <!-- Header do Card -->
-            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800/80 pb-2.5 mb-3.5">
-              <span class="flex items-center gap-1.5 text-white font-bold">
+            <div class="barber-card-header flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800/80 pb-2.5 mb-3.5">
+              <span class="barber-card-chair flex items-center gap-1.5 text-white font-bold">
                 <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ${safeChair}
               </span>
-              <span class="px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-white rounded-sm font-bold">${safeBadge}</span>
+              <span class="barber-card-badge px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-white rounded-sm font-bold">${safeBadge}</span>
             </div>
 
             <!-- Imagem do Barbeiro com Enquadramento Focado no Rosto/Tronco -->
-            <div class="aspect-[4/3] lg:aspect-[6/5] lg:max-h-[255px] xl:max-h-[285px] overflow-hidden bg-black mb-4 relative rounded-sm border border-neutral-800">
+            <div class="barber-card-photo aspect-[4/3] lg:aspect-[6/5] lg:max-h-[255px] xl:max-h-[285px] overflow-hidden bg-black mb-4 relative rounded-sm border border-neutral-800">
               <img src="${safePhoto}" alt="Barbeiro ${safeName} na Barbearia Clandestina" class="w-full h-full object-cover ${esc(safePhotoPos)} grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
-              <div class="absolute bottom-2.5 left-2.5 right-2.5 font-mono text-[9px] text-white/90 uppercase tracking-widest flex items-center justify-between pointer-events-none">
+              <div class="barber-card-caption absolute bottom-2.5 left-2.5 right-2.5 font-mono text-[9px] text-white/90 uppercase tracking-widest flex items-center justify-between pointer-events-none">
                 <span class="bg-black/80 px-2 py-0.5 border border-neutral-800 rounded-sm">ABRANTES</span>
                 <span class="text-neutral-400">CLANDESTINA</span>
               </div>
@@ -675,33 +675,25 @@
 
             <!-- Identidade & Especialidade -->
             <div class="mb-4">
-              <h3 class="font-title text-2xl sm:text-3xl text-white tracking-wide uppercase leading-tight mb-1 group-hover:text-neutral-200 transition-colors">
+              <h3 class="barber-card-name font-title text-2xl sm:text-3xl text-white tracking-wide uppercase leading-tight mb-1 group-hover:text-neutral-200 transition-colors">
                 ${safeName}
               </h3>
             </div>
 
             <!-- Mini Separador Estético -->
-            <div class="w-full h-[1px] bg-neutral-800/80 mb-4 relative overflow-hidden">
+            <div class="barber-card-divider w-full h-[1px] bg-neutral-800/80 mb-4 relative overflow-hidden">
               <div class="mini-barber-pole" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- Ação Direta de Marcação na Plataforma Buk.pt -->
-          <a href="${safeBooking}" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playHairCutClipper(1.2)" class="interactive-el w-full py-2.5 sm:py-3 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95">
-            <span><strong class="font-black">MARCAR</strong> COM ${safeName}</span>
+          <a href="${safeBooking}" target="_blank" rel="noopener noreferrer" aria-label="Marcar com ${safeName}" onclick="if(window.sound) sound.playHairCutClipper(1.2)" class="barber-card-booking interactive-el w-full py-2.5 sm:py-3 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95">
+            <span><strong class="font-black">MARCAR</strong><span class="barber-card-booking-name"> COM ${safeName}</span></span>
             <i class="fa-solid fa-scissors text-xs"></i>
           </a>
         </div>
         `;
       }).join('');
-
-      setupMobileSnapSlider({
-        trackId: 'barbers-grid',
-        dotsId: 'barbers-mobile-dots',
-        prevBtnId: 'barbers-mobile-prev',
-        nextBtnId: 'barbers-mobile-next',
-        counterId: 'barbers-mobile-counter'
-      });
     }
 
     /* ========================================================
