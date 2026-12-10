@@ -329,9 +329,6 @@
       heroVideo.defaultMuted = true;
       heroVideo.playsInline = true;
 
-      const saveData = navigator.connection && navigator.connection.saveData;
-      if (saveData) return;
-
       const tryPlayHeroVideo = () => {
         if (!heroVideo.src) return;
         if (heroVideo.paused) {
@@ -343,10 +340,6 @@
       };
 
       const startHeroVideo = () => {
-        if (!heroVideo.src) {
-          heroVideo.src = heroVideo.dataset.src;
-          heroVideo.load();
-        }
         tryPlayHeroVideo();
       };
 
