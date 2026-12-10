@@ -612,6 +612,7 @@
     }
 
     const siteData = { barbers: [], photos: [], services: [], feedbacks: [] };
+    let barberCardCleanup = null;
 
     const DEFAULT_BARBER_POSITIONS = {
       'barber-1': 'object-[50%_32%]',
@@ -623,6 +624,10 @@
       const container = document.getElementById('barbers-grid');
       const chairsCountBadge = document.getElementById('equipa-cadeiras-count');
       if (!container) return;
+      if (barberCardCleanup) {
+        barberCardCleanup();
+        barberCardCleanup = null;
+      }
 
       const barbers = siteData.barbers;
 
@@ -650,50 +655,126 @@
         const safeName = esc(barber.name || 'Barbeiro');
         const safeChair = esc(barber.chair || `CADEIRA ${String(index + 1).padStart(2, '0')}`);
         const safeBadge = esc(barber.badge || barber.name || '');
+        const safeSpecialty = esc(barber.specialty || '');
         const safeBooking = esc(safeUrl(barber.bookingUrl, 'https://buk.pt/barbearia-clandestina'));
+        const number = String(index + 1).padStart(2, '0');
+        const detailsId = `barber-card-details-${index + 1}`;
 
         return `
-        <div onmouseenter="if(window.sound) sound.playRazorStrop()" class="barber-card w-full reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${esc(borderTop)} bg-[#121212] hover:border-neutral-500 rounded-sm p-4 sm:p-5 flex flex-col justify-between transition-all group shadow-xl">
-          <div>
-            <!-- Header do Card -->
-            <div class="barber-card-header flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800/80 pb-2.5 mb-3.5">
-              <span class="barber-card-chair flex items-center gap-1.5 text-white font-bold">
-                <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ${safeChair}
+        <article onmouseenter="if(window.sound) sound.playRazorStrop()" class="barber-card ${index === 0 ? 'is-expanded' : ''} w-full reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${esc(borderTop)} bg-[#121212] rounded-sm shadow-xl">
+          <button type="button" class="barber-card-toggle" data-barber-name="${safeName}" aria-expanded="${index === 0}" aria-controls="${detailsId}" aria-label="Mostrar detalhes de ${safeName}">
+            <img src="${safePhoto}" alt="" class="barber-card-image ${esc(safePhotoPos)}">
+            <span class="barber-card-image-shade" aria-hidden="true"></span>
+            <span class="barber-card-number" aria-hidden="true">${number}</span>
+            <span class="barber-card-copy">
+              <span class="barber-card-collapsed-label">${number} <span aria-hidden="true">•</span> ${safeName}</span>
+              <span class="barber-card-expanded-info">
+                <span class="barber-card-meta">
+                  <span class="barber-card-badge">${safeBadge}</span>
+                  <span class="barber-card-chair">${safeChair}</span>
+                </span>
+                <span class="barber-card-name">${safeName}</span>
+                <span class="barber-card-specialty">${safeSpecialty}</span>
               </span>
-              <span class="barber-card-badge px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-white rounded-sm font-bold">${safeBadge}</span>
-            </div>
-
-            <!-- Imagem do Barbeiro com Enquadramento Focado no Rosto/Tronco -->
-            <div class="barber-card-photo aspect-[4/3] lg:aspect-[6/5] lg:max-h-[255px] xl:max-h-[285px] overflow-hidden bg-black mb-4 relative rounded-sm border border-neutral-800">
-              <img src="${safePhoto}" alt="Barbeiro ${safeName} na Barbearia Clandestina" class="w-full h-full object-cover ${esc(safePhotoPos)} grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
-              <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
-              <div class="barber-card-caption absolute bottom-2.5 left-2.5 right-2.5 font-mono text-[9px] text-white/90 uppercase tracking-widest flex items-center justify-between pointer-events-none">
-                <span class="bg-black/80 px-2 py-0.5 border border-neutral-800 rounded-sm">ABRANTES</span>
-                <span class="text-neutral-400">CLANDESTINA</span>
-              </div>
-            </div>
-
-            <!-- Identidade & Especialidade -->
-            <div class="mb-4">
-              <h3 class="barber-card-name font-title text-2xl sm:text-3xl text-white tracking-wide uppercase leading-tight mb-1 group-hover:text-neutral-200 transition-colors">
-                ${safeName}
-              </h3>
-            </div>
-
-            <!-- Mini Separador Estético -->
-            <div class="barber-card-divider w-full h-[1px] bg-neutral-800/80 mb-4 relative overflow-hidden">
-              <div class="mini-barber-pole" aria-hidden="true"></div>
+            </span>
+            <span class="barber-card-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div id="${detailsId}" class="barber-card-details" aria-hidden="${index !== 0}" ${index !== 0 ? 'inert' : ''}>
+            <div class="barber-card-details-inner">
+              <a href="${safeBooking}" target="_blank" rel="noopener noreferrer" aria-label="Marcar com ${safeName}, ${safeChair}" onclick="if(window.sound) sound.playHairCutClipper(1.2)" class="barber-card-booking interactive-el w-full bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95">
+                <span><strong class="font-black">MARCAR</strong> ${safeChair}</span>
+                <i class="fa-solid fa-scissors text-xs"></i>
+              </a>
             </div>
           </div>
-
-          <!-- Ação Direta de Marcação na Plataforma Buk.pt -->
-          <a href="${safeBooking}" target="_blank" rel="noopener noreferrer" aria-label="Marcar com ${safeName}" onclick="if(window.sound) sound.playHairCutClipper(1.2)" class="barber-card-booking interactive-el w-full py-2.5 sm:py-3 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95">
-            <span><strong class="font-black">MARCAR</strong><span class="barber-card-booking-name"> COM ${safeName}</span></span>
-            <i class="fa-solid fa-scissors text-xs"></i>
-          </a>
-        </div>
+        </article>
         `;
       }).join('');
+
+      barberCardCleanup = setupBarberCardAccordion(container);
+    }
+
+    function setupBarberCardAccordion(container) {
+      const cards = Array.from(container.querySelectorAll('.barber-card'));
+      const mobileQuery = window.matchMedia('(max-width: 767px)');
+      const handlers = [];
+      let activeCard = cards.find(card => card.classList.contains('is-expanded')) || cards[0];
+      let scrollFrame = 0;
+
+      const setCardExpanded = (card, expanded) => {
+        card.classList.toggle('is-expanded', expanded);
+        const toggle = card.querySelector('.barber-card-toggle');
+        const details = card.querySelector('.barber-card-details');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.setAttribute('aria-label', `${expanded ? 'Recolher' : 'Expandir'} detalhes de ${toggle.dataset.barberName}`);
+        details.setAttribute('aria-hidden', String(!expanded));
+        details.inert = !expanded;
+      };
+
+      const setMobileActiveCard = card => {
+        if (!card) return;
+        activeCard = card;
+        cards.forEach(item => setCardExpanded(item, item === card));
+      };
+
+      const updateCenteredCard = () => {
+        const centerY = window.innerHeight / 2;
+        const band = window.innerHeight * 0.1;
+        const candidates = cards
+          .map(card => {
+            const rect = card.getBoundingClientRect();
+            return { card, center: rect.top + rect.height / 2, visible: rect.bottom > 0 && rect.top < window.innerHeight };
+          })
+          .filter(item => item.visible && Math.abs(item.center - centerY) <= band);
+
+        if (!candidates.length) return;
+        candidates.sort((a, b) => Math.abs(a.center - centerY) - Math.abs(b.center - centerY));
+        setMobileActiveCard(candidates[0].card);
+      };
+
+      const scheduleCenteredCardUpdate = () => {
+        if (!mobileQuery.matches || scrollFrame) return;
+        scrollFrame = requestAnimationFrame(() => {
+          scrollFrame = 0;
+          updateCenteredCard();
+        });
+      };
+
+      cards.forEach(card => {
+        const toggle = card.querySelector('.barber-card-toggle');
+        const handleToggle = () => {
+          if (mobileQuery.matches) {
+            setMobileActiveCard(card);
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            setCardExpanded(card, !card.classList.contains('is-expanded'));
+          }
+        };
+        toggle.addEventListener('click', handleToggle);
+        handlers.push({ toggle, handleToggle });
+      });
+
+      const syncResponsiveState = () => {
+        if (mobileQuery.matches) {
+          setMobileActiveCard(activeCard);
+          scheduleCenteredCardUpdate();
+        } else {
+          cards.forEach(card => setCardExpanded(card, true));
+        }
+      };
+
+      mobileQuery.addEventListener('change', syncResponsiveState);
+      window.addEventListener('scroll', scheduleCenteredCardUpdate, { passive: true });
+      window.addEventListener('resize', scheduleCenteredCardUpdate);
+      syncResponsiveState();
+
+      return () => {
+        mobileQuery.removeEventListener('change', syncResponsiveState);
+        window.removeEventListener('scroll', scheduleCenteredCardUpdate);
+        window.removeEventListener('resize', scheduleCenteredCardUpdate);
+        handlers.forEach(({ toggle, handleToggle }) => toggle.removeEventListener('click', handleToggle));
+        if (scrollFrame) cancelAnimationFrame(scrollFrame);
+      };
     }
 
     /* ========================================================

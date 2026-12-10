@@ -534,85 +534,256 @@
       opacity: 1;
     }
 
-    @media (max-width: 640px) {
+    #barbers-grid .barber-card {
+      min-width: 0;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    #barbers-grid .barber-card-toggle {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 200px;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #080808;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    #barbers-grid .barber-card-toggle:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -4px;
+    }
+
+    #barbers-grid .barber-card-image,
+    #barbers-grid .barber-card-image-shade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #barbers-grid .barber-card-image {
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.15);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    }
+
+    #barbers-grid .barber-card-image-shade {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.12)),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.86), transparent 68%);
+      pointer-events: none;
+    }
+
+    #barbers-grid .barber-card-number,
+    #barbers-grid .barber-card-copy,
+    #barbers-grid .barber-card-chevron {
+      position: absolute;
+      z-index: 1;
+    }
+
+    #barbers-grid .barber-card-number {
+      top: 0.4rem;
+      left: 0.9rem;
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 5.5rem);
+      line-height: 0.9;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    #barbers-grid .barber-card-copy {
+      right: 1rem;
+      bottom: 0.9rem;
+      left: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+
+    #barbers-grid .barber-card-collapsed-label {
+      display: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    #barbers-grid .barber-card-expanded-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+
+    #barbers-grid .barber-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #barbers-grid .barber-card-badge,
+    #barbers-grid .barber-card-chair {
+      padding: 0.15rem 0.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(0, 0, 0, 0.68);
+    }
+
+    #barbers-grid .barber-card-name {
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+    }
+
+    #barbers-grid .barber-card-specialty {
+      color: rgba(255, 255, 255, 0.9);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      line-height: 1.35;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    #barbers-grid .barber-card-chevron {
+      right: 0.9rem;
+      bottom: 0.9rem;
+      display: block;
+      color: #fff;
+      transition: transform 0.3s ease;
+    }
+
+    #barbers-grid .barber-card.is-expanded .barber-card-chevron {
+      transform: rotate(180deg);
+    }
+
+    #barbers-grid .barber-card-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    #barbers-grid .barber-card.is-expanded .barber-card-details {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    #barbers-grid .barber-card-details-inner {
+      min-height: 0;
+      overflow: hidden;
+      padding: 0 0.85rem;
+      transition: padding 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #barbers-grid .barber-card.is-expanded .barber-card-details-inner {
+      padding: 0.85rem;
+    }
+
+    #barbers-grid .barber-card-booking {
+      min-height: 2.75rem;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 767px) {
       #barbers-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.5rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
       }
 
-      #barbers-grid .barber-card {
-        min-width: 0;
-        padding: 0.5rem;
+      #barbers-grid .barber-card-toggle {
+        height: 5.25rem;
+        min-height: 0;
+        aspect-ratio: auto;
+        transition: height 0.38s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      #barbers-grid .barber-card-header {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 0.35rem;
-        padding-bottom: 0.5rem;
-        margin-bottom: 0.5rem;
+      #barbers-grid .barber-card.is-expanded .barber-card-toggle {
+        height: 9.5rem;
       }
 
-      #barbers-grid .barber-card-chair {
-        gap: 0.25rem;
-        font-size: clamp(7px, 2.1vw, 9px);
-        letter-spacing: 0.03em;
-        white-space: nowrap;
+      #barbers-grid .barber-card-image {
+        opacity: 0.72;
       }
 
-      #barbers-grid .barber-card-badge {
-        max-width: 100%;
-        padding: 0.15rem 0.25rem;
-        font-size: clamp(6px, 1.9vw, 8px);
-        line-height: 1.2;
-        letter-spacing: 0.02em;
-        overflow-wrap: anywhere;
+      #barbers-grid .barber-card.is-expanded .barber-card-image {
+        opacity: 1;
+        transform: scale(1.02);
       }
 
-      #barbers-grid .barber-card-photo {
-        aspect-ratio: 1;
-        margin-bottom: 0.5rem;
-      }
-
-      #barbers-grid .barber-card-caption {
-        right: 0.25rem;
-        bottom: 0.25rem;
-        left: 0.25rem;
-        font-size: 6px;
-        letter-spacing: 0.02em;
-      }
-
-      #barbers-grid .barber-card-caption span {
-        padding: 0.1rem 0.15rem;
-      }
-
-      #barbers-grid .barber-card-caption span:last-child,
-      #barbers-grid .barber-card-booking-name {
+      #barbers-grid .barber-card-number {
         display: none;
       }
 
-      #barbers-grid .barber-card-name {
-        margin-bottom: 0.5rem;
-        font-size: clamp(13px, 3.8vw, 18px);
-        line-height: 1.1;
+      #barbers-grid .barber-card-collapsed-label {
+        display: block;
       }
 
-      #barbers-grid .barber-card-divider {
-        margin-bottom: 0.5rem;
+      #barbers-grid .barber-card-expanded-info {
+        display: none;
+      }
+
+      #barbers-grid .barber-card.is-expanded .barber-card-number {
+        display: block;
+      }
+
+      #barbers-grid .barber-card.is-expanded .barber-card-collapsed-label {
+        display: none;
+      }
+
+      #barbers-grid .barber-card.is-expanded .barber-card-expanded-info {
+        display: flex;
+      }
+
+      #barbers-grid .barber-card-chevron {
+        top: 50%;
+        right: 0.9rem;
+        bottom: auto;
+        color: #fff;
+        transform: translateY(-50%);
+      }
+
+      #barbers-grid .barber-card.is-expanded .barber-card-chevron {
+        transform: translateY(-50%) rotate(180deg);
+      }
+
+      #barbers-grid .barber-card-details {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      }
+
+      #barbers-grid .barber-card.is-expanded .barber-card-details {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      #barbers-grid .barber-card-details-inner {
+        padding: 0 0.75rem;
+        transition: padding 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      #barbers-grid .barber-card.is-expanded .barber-card-details-inner {
+        padding: 0.75rem;
       }
 
       #barbers-grid .barber-card-booking {
-        gap: 0.2rem;
-        padding: 0.45rem 0.15rem;
-        font-size: clamp(8px, 2.1vw, 10px);
-        letter-spacing: 0.05em;
-      }
-    }
-
-    @media (min-width: 641px) and (max-width: 767px) {
-      #barbers-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        min-height: 2.5rem;
+        font-size: 0.75rem;
       }
     }
 
