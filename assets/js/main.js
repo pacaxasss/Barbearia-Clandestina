@@ -1,312 +1,151 @@
-/*
-     * MOTOR ACÚSTICO DA BARBEARIA CLANDESTINA (100% Web Audio API Nativo)
-     * Sons implementados com síntese física de áudio:
-     * 1. Clipper (Máquina de cortar cabelo com motor magnético contínuo e interruptor clack)
-     * 2. Shaver (Micro-lâminas elétricas de corte rente)
-     * 3. Tesoura de barbeiro (duplo corte estaladiço)
-     * 4. Navalha no couro (strop metálico)
-     * 5. Borrifador / Spray de água
-     * 6. Switch mecânico analógico
-     */
-
     /*
-     * REAL BARBER ACOUSTICS (100% Web Audio API Nativo)
-     * Modelagem acústica e física de ferramentas reais de barbearia:
-     * - Clipper Wahl/Andis: motor magnético 120Hz/240Hz com atrito granular de cabelo cortado
-     * - Foil Shaver: cabeça rotativa rápida de alta frequência com corte cerrado de barba
-     * - Tesouras de barbeiro: duplo corte seco de lâmina japonesa convexa de aço temperado
-     * - Navalha clássica: deslizamento dinâmico em assentador de couro bovino
-     * - Borrifador profissional: gatilho de mola e névoa atomizada fina
-     * - Carimbo oficial de fidelidade: impacto encorpado de borracha/madeira em papel
-     * - Câmara 35mm: obturador mecânico com cortina e espelho reflex
+     * MOTOR ACÚSTICO DA BARBEARIA CLANDESTINA
+     * Gravações reais selecionadas:
+     * 1. camera_shutter.mp3 -> Abertura de fotografias na Galeria
+     * 2. steam.mp3          -> Serviços de Barboterapia / Vapor / Skincare
+     * 3. click.mp3          -> Botões, sliders, menus e interações de interface
      */
     class BarberAudioEngine {
       constructor() {
         this.ctx = null;
         this.isMuted = false;
-        this.activeNodes = [];
+        this.lastPlayedAt = {};
+        this.fadeTimers = new WeakMap();
 
-        // Fontes de som reais (gravações de barbearia genuínas)
+        // Apenas os novos ficheiros de som reais em assets/sounds/
         this.soundSources = {
-          scissors: 'assets/sounds/real_scissors.wav',
-          scissorsSnip: 'assets/sounds/real_scissors_snip.wav',
-          clipper: 'assets/sounds/real_clipper_binaural.wav',
-          shaver: 'assets/sounds/clipper.mp3',
-          razor: 'assets/sounds/real_razor.wav',
-          spray: 'assets/sounds/real_spray.wav'
+          cameraShutter: 'assets/sounds/camera_shutter.mp3',
+          steam: 'assets/sounds/steam.mp3',
+          click: 'assets/sounds/click.mp3'
         };
 
-        // Pool de 3 instâncias pré-carregadas por som (permite sobreposição e resposta com 0ms de latência)
+        // Os ficheiros só são descarregados depois da primeira interação
         this.pools = {};
         for (const [key, path] of Object.entries(this.soundSources)) {
           this.pools[key] = {
             index: 0,
-            instances: [
-              new Audio(path),
-              new Audio(path),
-              new Audio(path)
-            ]
+            instances: [path, path, path].map(src => {
+              const a = new Audio();
+              a.preload = 'none';
+              a.src = src;
+              return a;
+            })
           };
-          this.pools[key].instances.forEach(a => {
-            a.preload = 'auto';
-            try { a.load(); } catch (e) {}
-          });
-        }
-      }
-
-      init() {
-        if (!this.ctx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (AudioContext) {
-            this.ctx = new AudioContext();
-          }
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-        this.unlockAll();
-      }
-
-      unlockAll() {
-        for (const pool of Object.values(this.pools)) {
-          pool.instances.forEach(a => {
-            try { a.load(); } catch (e) {}
-          });
         }
       }
 
       setMute(mute) {
-        this.isMuted = false;
+        this.isMuted = Boolean(mute);
+        if (this.isMuted) this.stopAll();
       }
 
       stopAll() {
         for (const pool of Object.values(this.pools)) {
           pool.instances.forEach(a => {
             try {
+              const t = this.fadeTimers.get(a);
+              if (t) clearInterval(t);
               a.pause();
               a.currentTime = 0;
             } catch (e) {}
           });
         }
-        this.activeNodes.forEach(node => {
-          try {
-            if (node.stop) node.stop();
-            if (node.disconnect) node.disconnect();
-          } catch (e) {}
-        });
-        this.activeNodes = [];
       }
 
-      // Reproduz uma gravação real do pool de áudio com zero latência
-      playReal(key, volume = 1.0, maxDuration = null) {
+      // Reproduz gravação real com debounce de 70ms e fade-out opcional
+      playReal(key, volume = 0.8, maxDuration = null) {
         if (this.isMuted) return;
+        const now = performance.now();
+        if (this.lastPlayedAt[key] && (now - this.lastPlayedAt[key]) < 70) return;
+        this.lastPlayedAt[key] = now;
+
         const pool = this.pools[key];
         if (!pool) return;
         try {
           const a = pool.instances[pool.index];
           pool.index = (pool.index + 1) % pool.instances.length;
+
+          const existingTimer = this.fadeTimers.get(a);
+          if (existingTimer) clearInterval(existingTimer);
+
           a.pause();
           a.currentTime = 0;
-          a.volume = Math.min(1, Math.max(0, volume));
+          const targetVol = Math.min(1, Math.max(0, volume));
+          a.volume = targetVol;
+
           const p = a.play();
           if (p !== undefined) {
             p.catch(() => {});
           }
-          if (maxDuration) {
+
+          if (maxDuration && maxDuration > 0.35) {
+            const fadeMs = 350;
+            const startFadeDelay = Math.max(50, (maxDuration * 1000) - fadeMs);
             setTimeout(() => {
-              try {
-                a.pause();
-                a.currentTime = 0;
-              } catch (e) {}
-            }, maxDuration * 1000);
+              const steps = 10;
+              let step = 0;
+              const fadeInterval = setInterval(() => {
+                step++;
+                const ratio = Math.max(0, 1 - (step / steps));
+                try { a.volume = targetVol * ratio; } catch (e) {}
+                if (step >= steps) {
+                  clearInterval(fadeInterval);
+                  try {
+                    a.pause();
+                    a.currentTime = 0;
+                    a.volume = targetVol;
+                  } catch (e) {}
+                }
+              }, fadeMs / steps);
+              this.fadeTimers.set(a, fadeInterval);
+            }, startFadeDelay);
           }
         } catch (e) {}
       }
 
-      /* ========================================================
-         INSTRUMENTOS DE BARBEARIA: 100% GRAVAÇÕES ACÚSTICAS REAIS
-         ======================================================== */
-
-      /* 1. TESOURA REAL: Corte seco e nítido de cabelo com lâmina de aço */
-      playRealScissors() {
-        this.playReal('scissors', 1.0);
+      /* 1. OBTURADOR DE CÂMARA REAL (Galeria / Ampliar Fotografia) */
+      playCameraShutter() {
+        this.playReal('cameraShutter', 0.85);
       }
 
-      /* 2. TESOURA RÁPIDA: Snip individual */
-      playScissorsSnip() {
-        this.playReal('scissorsSnip', 1.0);
+      /* 2. VAPOR QUENTE / OZONO (Barboterapia & Tratamento de Rosto) */
+      playSteam(duration = 1.6) {
+        this.playReal('steam', 0.5, duration);
       }
 
-      /* 3. MÁQUINA DE CORTAR CABELO REAL (CLIPPER BINAURAL) */
-      playHairCutClipper(duration = 1.4) {
-        this.playReal('clipper', 1.0, duration);
-      }
-
-      /* 4. MÁQUINA SHAVER REAL (MOTOR ROTATIVO DE ACABAMENTO) */
-      playFoilShaver(duration = 1.3) {
-        this.playReal('shaver', 0.95, duration);
-      }
-
-      /* 5. NAVALHA CLÁSSICA REAL NO ASSENTADOR DE COURO */
-      playRazorStrop() {
-        this.playReal('razor', 1.0);
-      }
-
-      /* 6. BORRIFADOR DE BARBEIRO REAL (NÉVOA ATOMIZADA) */
       playWaterSpray() {
-        this.playReal('spray', 1.0);
+        this.playSteam(1.6);
       }
 
-      /* 7. NAVALHA NA PELE / CABEÇA AO DAR SCROLL (SÍNTESE FÍSICA + AMOSTRAGEM REAL) */
-      playRazorScrape(intensity = 1.0) {
-        if (this.isMuted) return;
-        this.init();
-        if (!this.ctx) return;
-
-        const now = this.ctx.currentTime;
-        const duration = 0.09 + Math.random() * 0.08; // 90ms a 170ms - raspada nítida de navalha
-
-        // Síntese procedural de fricção da lâmina no cabelo/pele (frequência de queratina)
-        const bufferSize = Math.max(256, Math.floor(this.ctx.sampleRate * duration));
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-
-        let lastVal = 0.0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          const follicleSnap = (Math.random() > 0.93) ? (Math.random() * 2 - 1) * 2.2 : 0;
-          lastVal = (white * 0.7 + follicleSnap * 0.3) - (lastVal * 0.25);
-          data[i] = lastVal;
-        }
-
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        // Filtro passa-banda sintonizado na ressonância do aço ao cortar cabelo
-        const bpf = this.ctx.createBiquadFilter();
-        bpf.type = 'bandpass';
-        bpf.frequency.setValueAtTime(3600 + Math.random() * 700, now);
-        bpf.Q.setValueAtTime(3.4, now);
-
-        // Filtro passa-alto para brilho e textura crocante
-        const hpf = this.ctx.createBiquadFilter();
-        hpf.type = 'highpass';
-        hpf.frequency.setValueAtTime(2000, now);
-
-        const gain = this.ctx.createGain();
-        const baseVol = Math.min(0.24, 0.12 * intensity);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(baseVol, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-        noise.connect(bpf);
-        bpf.connect(hpf);
-        hpf.connect(gain);
-        gain.connect(this.ctx.destination);
-
-        noise.start(now);
-        noise.stop(now + duration + 0.02);
-
-        // Micro-amostragem do som gravado real de navalha
-        if (Math.random() > 0.4) {
-          try {
-            const pool = this.pools['razor'];
-            if (pool) {
-              const inst = pool.instances[pool.index];
-              pool.index = (pool.index + 1) % pool.instances.length;
-              inst.currentTime = Math.random() * 0.35;
-              inst.playbackRate = 0.94 + Math.random() * 0.22;
-              inst.volume = Math.min(0.24, 0.13 * intensity);
-              const p = inst.play();
-              if (p) p.catch(() => {});
-              setTimeout(() => {
-                try { inst.pause(); } catch(e) {}
-              }, 170);
-            }
-          } catch(e) {}
-        }
+      playSpray() {
+        this.playSteam(1.6);
       }
 
-      /* ========================================================
-         MICRO-INTERAÇÕES MECÂNICAS DA INTERFACE
-         ======================================================== */
+      /* 3. CLIQUE MECÂNICO REAL (Botões, Sliders, Menu & Cards) */
+      playClick() {
+        this.playReal('click', 0.55);
+      }
 
-      /* Clique mecânico */
       playSwitch() {
         this.playClick();
       }
 
-      /* Clique tátil subtil */
-      playClick() {
-        if (this.isMuted) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(2600, now);
-        osc.frequency.exponentialRampToValueAtTime(650, now + 0.016);
-        const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.025);
-      }
-
-      /* Tique de câmara */
-      playCameraShutter() {
-        this.playClick();
-      }
-
-      /* Carimbo mecânico da Caderneta de Fidelidade */
-      playHeavyStamp() {
-        if (this.isMuted) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const lowOsc = this.ctx.createOscillator();
-        lowOsc.type = 'sine';
-        lowOsc.frequency.setValueAtTime(165, now);
-        lowOsc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
-        const lowGain = this.ctx.createGain();
-        lowGain.gain.setValueAtTime(0.55, now);
-        lowGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-        lowOsc.connect(lowGain);
-        lowGain.connect(this.ctx.destination);
-        lowOsc.start(now);
-        lowOsc.stop(now + 0.15);
-      }
-
-      /* Impacto profundo na consolidação do Logótipo Oficial */
-      playImpact() {
-        if (this.isMuted) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const sub = this.ctx.createOscillator();
-        sub.type = 'sine';
-        sub.frequency.setValueAtTime(115, now);
-        sub.frequency.exponentialRampToValueAtTime(30, now + 0.35);
-        const subGain = this.ctx.createGain();
-        subGain.gain.setValueAtTime(0.65, now);
-        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-        sub.connect(subGain);
-        subGain.connect(this.ctx.destination);
-        sub.start(now);
-        sub.stop(now + 0.42);
-      }
-
-      /* Retrocompatibilidade */
-      startClipper() { this.playHairCutClipper(1.4); }
-      stopClipper() { this.playSwitch(); }
-      startShaver() { this.playFoilShaver(1.3); }
-      stopShaver() { this.playSwitch(); }
-      playScissors() { this.playRealScissors(); }
-      playRazor() { this.playRazorStrop(); }
-      playSpray() { this.playWaterSpray(); }
-      playStamp() { this.playHeavyStamp(); }
+      /* Slots reservados (sons antigos removidos; prontos para novas gravações) */
+      playRealScissors() {}
+      playScissorsSnip() {}
+      playHairCutClipper() {}
+      playFoilShaver() {}
+      playRazorStrop() {}
+      playRazorScrape() {}
+      playHeavyStamp() {}
+      playImpact() {}
+      startClipper() {}
+      stopClipper() {}
+      startShaver() {}
+      stopShaver() {}
+      playScissors() { this.playClick(); }
+      playRazor() {}
+      playStamp() {}
     }
 
     const sound = new BarberAudioEngine();
@@ -350,7 +189,7 @@
 
       updatePreloaderProgress(0, 'A PREPARAR AMBIENTE...');
 
-      const totalDuration = 1500; // Montagem rápida e dinâmica (1.5 segundos)
+      const totalDuration = 1600;
       const stepInterval = 25;
       const totalSteps = totalDuration / stepInterval;
       let currentStep = 0;
@@ -359,25 +198,25 @@
         currentStep++;
         const progress = Math.min(100, (currentStep / totalSteps) * 100);
 
-        // 1. A Tesoura de Precisão (15% - aprox. 225ms)
+        // 1. A Tesoura de Precisão (15% - aprox. 240ms)
         if (progress >= 15 && partScissors && !partScissors.classList.contains('assembled')) {
           partScissors.classList.add('assembled');
           updatePreloaderProgress(progress, '[ 01 / 04: A TESOURA DE PRECISÃO ]');
           try { sound.playRealScissors(); } catch (e) {}
         }
-        // 2. A Máquina de Corte / Clipper (38% - aprox. 570ms)
+        // 2. A Máquina de Corte / Clipper (38% - aprox. 610ms)
         if (progress >= 38 && partClipper && !partClipper.classList.contains('assembled')) {
           partClipper.classList.add('assembled');
           updatePreloaderProgress(progress, '[ 02 / 04: A MÁQUINA DE CORTE ]');
           try { sound.playHairCutClipper(0.8); } catch (e) {}
         }
-        // 3. A Navalha Clássica (62% - aprox. 930ms)
+        // 3. A Navalha Clássica (62% - aprox. 1s)
         if (progress >= 62 && partRazor && !partRazor.classList.contains('assembled')) {
           partRazor.classList.add('assembled');
           updatePreloaderProgress(progress, '[ 03 / 04: A NAVALHA CLÁSSICA ]');
           try { sound.playRazorStrop(); } catch (e) {}
         }
-        // 4. O Brasão & Estrelas de Lealdade (82% - aprox. 1230ms)
+        // 4. O Brasão & Estrelas de Lealdade (82% - aprox. 1,3s)
         if (progress >= 82 && partCrest && !partCrest.classList.contains('assembled')) {
           partCrest.classList.add('assembled');
           updatePreloaderProgress(progress, '[ 04 / 04: O BRASÃO DE LEALDADE ]');
@@ -408,7 +247,7 @@
       if (assemblyShockwave) assemblyShockwave.classList.add('fire');
       try { sound.playImpact(); } catch (e) {}
 
-      // O logotipo final permanece visível por 2 segundos para nítida apreciação
+      // O logotipo final fica visível um instante
       setTimeout(() => {
         if (introGate) {
           introGate.style.transition = 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
@@ -418,7 +257,7 @@
             introGate.style.display = 'none';
           }, 850);
         }
-      }, 2000);
+      }, 1200);
     }
 
     function skipOrEnter(immediate = false) {
@@ -448,9 +287,12 @@
     }
 
     // Iniciar automaticamente no carregamento da página
-    window.addEventListener('load', () => {
+    // Em telemóvel a animação nem aparece (ver style.css)
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      isLoaderFinished = true;
+    } else {
       runPreloader();
-    });
+    }
 
     // Tecla ESC para saltar imediatamente
     window.addEventListener('keydown', (e) => {
@@ -481,7 +323,11 @@
       heroVideo.defaultMuted = true;
       heroVideo.playsInline = true;
 
+      const saveData = navigator.connection && navigator.connection.saveData;
+      if (saveData || window.matchMedia('(max-width: 768px)').matches) return;
+
       const tryPlayHeroVideo = () => {
+        if (!heroVideo.src) return;
         if (heroVideo.paused) {
           const playPromise = heroVideo.play();
           if (playPromise !== undefined) {
@@ -490,8 +336,10 @@
         }
       };
 
-      tryPlayHeroVideo();
-      window.addEventListener('load', tryPlayHeroVideo, { once: true });
+      window.addEventListener('load', () => {
+        heroVideo.src = heroVideo.dataset.src;
+        tryPlayHeroVideo();
+      }, { once: true });
       window.addEventListener('touchstart', tryPlayHeroVideo, { once: true, passive: true });
       window.addEventListener('click', tryPlayHeroVideo, { once: true, passive: true });
 
@@ -514,8 +362,7 @@
 
     // Ativação e desbloqueio automático do som permanente na primeira interação
     const unlockAudio = () => {
-      sound.init();
-      sound.unlockAll();
+      Object.values(sound.pools).forEach(p => p.instances.forEach(a => { a.preload = 'auto'; }));
       window.removeEventListener('click', unlockAudio);
       window.removeEventListener('touchstart', unlockAudio);
       window.removeEventListener('keydown', unlockAudio);
@@ -563,10 +410,12 @@
       loopCursor();
     }
 
-    // Hover sounds em botões e links
+    // Clique real e hover visual em botões e links
     document.querySelectorAll('.interactive-el, a, button').forEach(el => {
       el.addEventListener('mouseenter', () => {
         if (cursorRing) cursorRing.classList.add('hovering');
+      });
+      el.addEventListener('click', () => {
         sound.playClick();
       });
       el.addEventListener('mouseleave', () => {
@@ -608,54 +457,155 @@
     });
 
     /* ========================================================
-       SINCRONIZAÇÃO EM TEMPO REAL DA EQUIPA DE BARBEIROS (DO DASHBOARD)
+       CONTROLADOR UNIFICADO DE SLIDERS HORIZONTAIS NO MOBILE
+       (Equipa, Galeria, Cartão Cliente & Destaques da História)
        ======================================================== */
+    const mobileSnapSliders = {};
+
+    function setupMobileSnapSlider({ trackId, dotsId, prevBtnId, nextBtnId, counterId }) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+
+      const dotsContainer = dotsId ? document.getElementById(dotsId) : null;
+      const prevBtn = prevBtnId ? document.getElementById(prevBtnId) : null;
+      const nextBtn = nextBtnId ? document.getElementById(nextBtnId) : null;
+      const counterEl = counterId ? document.getElementById(counterId) : null;
+
+      const getSlides = () => Array.from(track.children).filter(el => el.nodeType === 1);
+
+      const getActiveIndex = () => {
+        const slides = getSlides();
+        if (slides.length === 0) return 0;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (track.scrollLeft >= maxScroll - 8 && maxScroll > 0) return slides.length - 1;
+
+        const trackRect = track.getBoundingClientRect();
+        const centerX = trackRect.left + trackRect.width / 2;
+        let closestIdx = 0;
+        let minDistance = Infinity;
+        slides.forEach((slide, idx) => {
+          const rect = slide.getBoundingClientRect();
+          const slideCenter = rect.left + rect.width / 2;
+          const dist = Math.abs(slideCenter - centerX);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestIdx = idx;
+          }
+        });
+        return closestIdx;
+      };
+
+      const scrollToSlide = (idx) => {
+        const slides = getSlides();
+        if (!slides[idx]) return;
+        const target = slides[idx];
+        const left = target.offsetLeft - track.offsetLeft;
+        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      };
+
+      const renderDots = (total, activeIdx) => {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = Array.from({ length: total }, (_, i) => {
+          const active = i === activeIdx;
+          return `<button type="button" data-slide-idx="${i}" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all duration-300 ${active ? 'bg-white w-5' : 'bg-neutral-700 w-1.5'}"></button>`;
+        }).join('');
+
+        dotsContainer.querySelectorAll('button[data-slide-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            try { if (window.sound) sound.playClick(); } catch (e) {}
+            const idx = parseInt(btn.getAttribute('data-slide-idx'), 10);
+            scrollToSlide(idx);
+          });
+        });
+      };
+
+      const updateUI = (rebuildDots = false) => {
+        const slides = getSlides();
+        const total = slides.length;
+        const activeIdx = getActiveIndex();
+
+        if (rebuildDots) {
+          renderDots(total, activeIdx);
+        } else if (dotsContainer) {
+          const btns = dotsContainer.querySelectorAll('button[data-slide-idx]');
+          if (btns.length !== total) {
+            renderDots(total, activeIdx);
+          } else {
+            btns.forEach((btn, i) => {
+              if (i === activeIdx) {
+                btn.classList.add('bg-white', 'w-5');
+                btn.classList.remove('bg-neutral-700', 'w-1.5');
+              } else {
+                btn.classList.remove('bg-white', 'w-5');
+                btn.classList.add('bg-neutral-700', 'w-1.5');
+              }
+            });
+          }
+        }
+
+        if (counterEl) {
+          counterEl.textContent = `${String(total > 0 ? activeIdx + 1 : 0).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        }
+        if (prevBtn) prevBtn.disabled = activeIdx <= 0;
+        if (nextBtn) nextBtn.disabled = activeIdx >= total - 1;
+      };
+
+      if (!mobileSnapSliders[trackId]) {
+        mobileSnapSliders[trackId] = true;
+
+        track.addEventListener('scroll', () => updateUI(false), { passive: true });
+        window.addEventListener('resize', () => updateUI(false));
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            try { if (window.sound) sound.playClick(); } catch (e) {}
+            const idx = Math.max(0, getActiveIndex() - 1);
+            scrollToSlide(idx);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            try { if (window.sound) sound.playClick(); } catch (e) {}
+            const slides = getSlides();
+            const idx = Math.min(slides.length - 1, getActiveIndex() + 1);
+            scrollToSlide(idx);
+          });
+        }
+      }
+
+      updateUI(true);
+    }
+
+    setupMobileSnapSlider({
+      trackId: 'quemsomos-cards-slider',
+      dotsId: 'quemsomos-mobile-dots'
+    });
+
+    setupMobileSnapSlider({
+      trackId: 'cartao-cards-slider',
+      dotsId: 'cartao-mobile-dots',
+      counterId: 'cartao-mobile-counter'
+    });
+
+    /* ========================================================
+       EQUIPA DE BARBEIROS (BASE DE DADOS)
+       ======================================================== */
+    // Tudo o que vem da base de dados é texto, nunca HTML nem código
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+    }
+
+    function safeUrl(url, fallback) {
+      return /^https:\/\//i.test(url || '') ? url : fallback;
+    }
+
     function resolvePhotoSrc(src) {
       if (!src) return '';
-      if (src.startsWith('data:') || src.startsWith('http://') || src.startsWith('https://') || src.startsWith('assets/')) {
-        return src;
-      }
+      if (src.startsWith('https://') || src.startsWith('assets/')) return src;
       return 'assets/images/' + src;
     }
 
-    const DEFAULT_FACTORY_BARBERS = [
-      {
-        id: 'barber-1',
-        chair: 'CADEIRA 01',
-        name: 'EDUARDO',
-        badge: 'Eduardo',
-        photo: 'assets/images/eduardo.jpeg',
-        photoPosition: 'object-[50%_32%]',
-        specialty: 'Especialista em Degradê & Fade Cirúrgico',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        icon: 'fa-scissors',
-        borderTopColor: 'border-t-white'
-      },
-      {
-        id: 'barber-2',
-        chair: 'CADEIRA 02',
-        name: 'FÁBIO',
-        badge: 'Fábio',
-        photo: 'assets/images/fabio.jpeg',
-        photoPosition: 'object-[50%_28%]',
-        specialty: 'Mestre em Barboterapia & Toalha Quente',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        icon: 'fa-bolt',
-        borderTopColor: 'border-t-neutral-400'
-      },
-      {
-        id: 'barber-3',
-        chair: 'CADEIRA 03',
-        name: 'PEDRO',
-        badge: 'Pedro',
-        photo: 'assets/images/pedro.jpeg',
-        photoPosition: 'object-[50%_36%]',
-        specialty: 'Cortes Modernos, Texturização & Tesoura',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        icon: 'fa-fire',
-        borderTopColor: 'border-t-neutral-400'
-      }
-    ];
+    const siteData = { barbers: [], photos: [], services: [], feedbacks: [] };
 
     const DEFAULT_BARBER_POSITIONS = {
       'barber-1': 'object-[50%_32%]',
@@ -668,16 +618,7 @@
       const chairsCountBadge = document.getElementById('equipa-cadeiras-count');
       if (!container) return;
 
-      let barbers = DEFAULT_FACTORY_BARBERS;
-      try {
-        const stored = localStorage.getItem('clandestina_barbers_team');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            barbers = parsed;
-          }
-        }
-      } catch (e) {}
+      const barbers = siteData.barbers;
 
       if (chairsCountBadge) {
         const count = barbers.length;
@@ -698,16 +639,15 @@
       container.innerHTML = barbers.map((barber, index) => {
         const staggerClass = `stagger-${(index % 3) + 1}`;
         const borderTop = barber.borderTopColor || (index === 0 ? 'border-t-white' : 'border-t-neutral-400');
-        const safePhoto = resolvePhotoSrc(barber.photo || 'assets/images/eduardo.jpeg');
+        const safePhoto = esc(resolvePhotoSrc(barber.photo || 'assets/images/eduardo.jpeg'));
         const safePhotoPos = barber.photoPosition || DEFAULT_BARBER_POSITIONS[barber.id] || 'object-[50%_25%]';
-        const safeName = (barber.name || 'Barbeiro').replace(/"/g, '&quot;');
-        const safeChair = (barber.chair || `CADEIRA ${String(index + 1).padStart(2, '0')}`).replace(/"/g, '&quot;');
-        const safeBadge = (barber.badge || barber.name || '').replace(/"/g, '&quot;');
-        const safeSpecialty = (barber.specialty || 'Profissional da Cadeira & Navalha').replace(/"/g, '&quot;');
-        const safeBooking = (barber.bookingUrl || 'https://buk.pt/barbearia-clandestina').replace(/"/g, '&quot;');
+        const safeName = esc(barber.name || 'Barbeiro');
+        const safeChair = esc(barber.chair || `CADEIRA ${String(index + 1).padStart(2, '0')}`);
+        const safeBadge = esc(barber.badge || barber.name || '');
+        const safeBooking = esc(safeUrl(barber.bookingUrl, 'https://buk.pt/barbearia-clandestina'));
 
         return `
-        <div onmouseenter="if(window.sound) sound.playRazorStrop()" class="reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${borderTop} bg-[#121212] hover:border-neutral-500 rounded-sm p-4 sm:p-5 flex flex-col justify-between transition-all group shadow-xl">
+        <div onmouseenter="if(window.sound) sound.playRazorStrop()" class="w-[82vw] sm:w-[66vw] md:w-auto shrink-0 snap-center md:snap-align-none reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${esc(borderTop)} bg-[#121212] hover:border-neutral-500 rounded-sm p-4 sm:p-5 flex flex-col justify-between transition-all group shadow-xl">
           <div>
             <!-- Header do Card -->
             <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800/80 pb-2.5 mb-3.5">
@@ -719,7 +659,7 @@
 
             <!-- Imagem do Barbeiro com Enquadramento Focado no Rosto/Tronco -->
             <div class="aspect-[4/3] lg:aspect-[6/5] lg:max-h-[255px] xl:max-h-[285px] overflow-hidden bg-black mb-4 relative rounded-sm border border-neutral-800">
-              <img src="${safePhoto}" alt="Barbeiro ${safeName} na Barbearia Clandestina" class="w-full h-full object-cover ${safePhotoPos} grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+              <img src="${safePhoto}" alt="Barbeiro ${safeName} na Barbearia Clandestina" class="w-full h-full object-cover ${esc(safePhotoPos)} grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
               <div class="absolute bottom-2.5 left-2.5 right-2.5 font-mono text-[9px] text-white/90 uppercase tracking-widest flex items-center justify-between pointer-events-none">
                 <span class="bg-black/80 px-2 py-0.5 border border-neutral-800 rounded-sm">ABRANTES</span>
@@ -732,9 +672,6 @@
               <h3 class="font-title text-2xl sm:text-3xl text-white tracking-wide uppercase leading-tight mb-1 group-hover:text-neutral-200 transition-colors">
                 ${safeName}
               </h3>
-              <p class="font-sans text-xs text-neutral-400 leading-relaxed line-clamp-2">
-                ${safeSpecialty}
-              </p>
             </div>
 
             <!-- Mini Separador Estético -->
@@ -745,57 +682,27 @@
 
           <!-- Ação Direta de Marcação na Plataforma Buk.pt -->
           <a href="${safeBooking}" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playHairCutClipper(1.2)" class="interactive-el w-full py-2.5 sm:py-3 bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95">
-            <span><strong class="font-black">MARCAR</strong> COM ${safeBadge}</span>
+            <span><strong class="font-black">MARCAR</strong> COM ${safeName}</span>
             <i class="fa-solid fa-scissors text-xs"></i>
           </a>
         </div>
         `;
       }).join('');
-    }
 
-    loadLiveBarbers();
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'clandestina_barbers_team') {
-        loadLiveBarbers();
-      }
-    });
+      setupMobileSnapSlider({
+        trackId: 'barbers-grid',
+        dotsId: 'barbers-mobile-dots',
+        prevBtnId: 'barbers-mobile-prev',
+        nextBtnId: 'barbers-mobile-next',
+        counterId: 'barbers-mobile-counter'
+      });
+    }
 
     /* ========================================================
        SINCRONIZAÇÃO EM TEMPO REAL DA GALERIA (COM O DASHBOARD)
        - Ordenação com FIXADOS no topo absoluto
        - Limite inicial de 4 fotos com botão "VER MAIS"
        ======================================================== */
-    const DEFAULT_FACTORY_PHOTOS = [
-      {
-        id: 'photo-default-1',
-        src: 'assets/images/5_anos.jpg',
-        title: '5 ANOS EM ABRANTES',
-        caption: '5 Anos de Barbearia Clandestina em Abrantes',
-        pinned: false
-      },
-      {
-        id: 'photo-default-2',
-        src: 'assets/images/arte_tesoura.jpg',
-        title: 'ARTE NA TESOURA',
-        caption: 'A Arte e o Detalhe da Tesoura de Barbeiro',
-        pinned: false
-      },
-      {
-        id: 'photo-default-3',
-        src: 'assets/images/life_clandestina.jpg',
-        title: 'O ESPAÇO REAL',
-        caption: 'Ambiente da Barbearia Clandestina',
-        pinned: false
-      },
-      {
-        id: 'photo-default-4',
-        src: 'assets/images/cartao_cliente.jpeg',
-        title: 'CADERNETA & LEALDADE',
-        caption: 'Cartão Cliente e Sistema de Lealdade',
-        pinned: false
-      }
-    ];
-
     let isGalleryExpanded = false;
 
     function toggleGalleryExpand() {
@@ -820,16 +727,7 @@
       const loadMoreBtnIcon = document.getElementById('btn-gallery-toggle-icon');
       if (!galleryGrid) return;
 
-      let photos = DEFAULT_FACTORY_PHOTOS;
-      try {
-        const stored = localStorage.getItem('clandestina_gallery_photos');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            photos = parsed;
-          }
-        }
-      } catch (e) {}
+      const photos = siteData.photos;
 
       // Ordenar: Pinned no topo absoluto
       const sortedPhotos = [...photos].sort((a, b) => {
@@ -859,15 +757,15 @@
       galleryGrid.innerHTML = displayPhotos.map((photo, index) => {
         const num = String(index + 1).padStart(2, '0');
         const staggerClass = `stagger-${(index % 4) + 1}`;
-        const safeTitle = (photo.title || `REGISTO #${num}`).replace(/"/g, '&quot;');
-        const safeCaption = (photo.caption || photo.title || '').replace(/'/g, "\'").replace(/"/g, '&quot;');
-        const safeSrc = resolvePhotoSrc(photo.src);
+        const safeTitle = esc(photo.title || `REGISTO #${num}`);
+        const safeCaption = esc(photo.caption || photo.title || '');
+        const safeSrc = esc(resolvePhotoSrc(photo.src));
         const pinBadge = photo.pinned
           ? '<span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 border border-amber-500/40 rounded-sm font-bold flex items-center gap-1 text-[9px] tracking-wider shrink-0 shadow-sm"><i class="fa-solid fa-thumbtack text-[9px]"></i> FIXADO</span>'
           : '';
 
         return `
-        <div onmouseenter="sound.playClick()" class="reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 bg-[#121212] hover:border-neutral-500 p-2.5 cursor-pointer group rounded-sm shadow-md transition-all relative" onclick="openPhoto('${safeSrc}', '${safeCaption}')">
+        <div class="w-[80vw] sm:w-[58vw] md:w-auto shrink-0 snap-center md:snap-align-none reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 bg-[#121212] hover:border-neutral-500 p-2.5 cursor-pointer group rounded-sm shadow-md transition-all relative" data-src="${safeSrc}" data-caption="${safeCaption}" onclick="openPhoto(this.dataset.src, this.dataset.caption)">
           <div class="aspect-square overflow-hidden bg-black relative rounded-sm">
             <img src="${safeSrc}" alt="${safeCaption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center font-mono text-xs text-white uppercase tracking-wider">
@@ -882,45 +780,19 @@
         </div>
         `;
       }).join('');
-    }
 
-    loadLiveGalleryPhotos();
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'clandestina_gallery_photos') {
-        loadLiveGalleryPhotos();
-      }
-    });
+      setupMobileSnapSlider({
+        trackId: 'gallery-grid',
+        dotsId: 'gallery-mobile-dots',
+        prevBtnId: 'gallery-mobile-prev',
+        nextBtnId: 'gallery-mobile-next',
+        counterId: 'gallery-mobile-counter'
+      });
+    }
 
     /* ========================================================
        SLIDER / CARROSSEL EM TEMPO REAL DOS FEEDBACKS (DO DASHBOARD)
        ======================================================== */
-    const DEFAULT_FACTORY_FEEDBACKS = [
-      {
-        id: 'fb-1',
-        author: 'Rui Ferreira',
-        tag: 'Cliente Habitual • Corte & Barba',
-        rating: 5,
-        date: 'Há 2 semanas',
-        text: 'A melhor barbearia de Abrantes sem qualquer margem de dúvida. O detalhe na navalha, a música e o ambiente fazem toda a diferença. Sais de lá sempre impecável.'
-      },
-      {
-        id: 'fb-2',
-        author: 'Gonçalo Mendes',
-        tag: 'Corte Degradé • Fade',
-        rating: 5,
-        date: 'Há 1 mês',
-        text: 'Cuidado sem pressas levado à risca. Não é daquelas barbearias que te despacham em 15 minutos; aqui há mestria, técnica e respeito pelo corte.'
-      },
-      {
-        id: 'fb-3',
-        author: 'Tiago Antunes',
-        tag: 'Tratamento de Barba Completo',
-        rating: 5,
-        date: 'Há 2 meses',
-        text: 'A toalha quente, o óleo e o alinhamento da barba na lâmina são de outro nível. O sistema da caderneta de fidelização é um bónus espetacular.'
-      }
-    ];
-
     let currentFeedbackSlide = 0;
     let feedbacksData = [];
 
@@ -1011,16 +883,16 @@
       const track = document.getElementById('feedbacks-track');
       if (!track) return;
 
-      let feedbacks = DEFAULT_FACTORY_FEEDBACKS;
-      try {
-        const stored = localStorage.getItem('clandestina_client_feedbacks');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            feedbacks = parsed;
-          }
-        }
-      } catch (e) {}
+      const feedbacks = siteData.feedbacks;
+
+      // Sem avaliações, a secção e as ligações para ela ficam escondidas
+      const empty = feedbacks.length === 0;
+      document.querySelectorAll('#feedbacks, a[href="#feedbacks"]').forEach(el => el.classList.toggle('hidden', empty));
+      const average = document.getElementById('feedback-average');
+      if (average && !empty) {
+        const sum = feedbacks.reduce((total, f) => total + (Number(f.rating) || 5), 0);
+        average.textContent = `${(sum / feedbacks.length).toFixed(1)} / 5.0`;
+      }
 
       feedbacksData = feedbacks;
 
@@ -1039,10 +911,10 @@
           .map(w => w[0].toUpperCase())
           .join('') || 'C';
 
-        const safeAuthor = (fb.author || 'Cliente').replace(/"/g, '&quot;');
-        const safeTag = (fb.tag || 'Cliente Habitual').replace(/"/g, '&quot;');
-        const safeDate = (fb.date || 'Recente').replace(/"/g, '&quot;');
-        const safeText = (fb.text || '').replace(/"/g, '&quot;');
+        const safeAuthor = esc(fb.author || 'Cliente');
+        const safeTag = esc(fb.tag || 'Cliente Habitual');
+        const safeDate = esc(fb.date || 'Recente');
+        const safeText = esc(fb.text || '');
 
         return `
         <div onmouseenter="sound.playClick()" class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 bg-[#121212] hover:border-neutral-500 p-6 sm:p-7 rounded-sm shadow-xl flex flex-col justify-between group transition-all">
@@ -1051,9 +923,7 @@
               <div class="flex items-center gap-1.5 text-white">
                 ${starsHtml}
               </div>
-              <span class="font-mono text-[10px] text-neutral-500 uppercase tracking-widest flex items-center gap-1">
-                <i class="fa-solid fa-circle-check text-white text-[10px]"></i> VERIFICADO
-              </span>
+              
             </div>
 
             <i class="fa-solid fa-quote-left text-neutral-500 text-2xl mb-3 block"></i>
@@ -1066,7 +936,7 @@
           <div class="pt-4 border-t border-neutral-800/80 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <div class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-700 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 shadow-inner">
-                ${initials}
+                ${esc(initials)}
               </div>
               <div>
                 <h4 class="font-title text-xl text-white uppercase tracking-wider leading-none">${safeAuthor}</h4>
@@ -1113,133 +983,11 @@
       updateFeedbacksSliderPosition();
     });
 
-    loadLiveFeedbacks();
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'clandestina_client_feedbacks') {
-        loadLiveFeedbacks();
-      }
-    });
-
     /* ========================================================
        SLIDER HORIZONTAL DE SERVIÇOS & PREÇÁRIO DINÂMICO
        (Sincronizado em tempo real com o Dashboard)
        ======================================================== */
-    const DEFAULT_FACTORY_SERVICES = [
-      {
-        id: 'srv-1',
-        order: 1,
-        numberTag: '#01 • CORTE',
-        badge: '[CLIPPER & TESOURA]',
-        name: 'CORTE',
-        price: 15,
-        note: 'máquina & tesoura',
-        description: 'Corte de cabelo à máquina ou tesoura. Fade, taper fade, low fade, high fade… ou simplesmente um clássico à tesoura.',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR CORTE',
-        highlighted: false,
-        sound: 'sound.playHairCutClipper(1.4)'
-      },
-      {
-        id: 'srv-2',
-        order: 2,
-        numberTag: '#02 • DUPLO',
-        badge: '[CORTE + BARBA]',
-        name: 'CORTE + BARBA',
-        price: 21,
-        note: '',
-        description: 'O combo clássico, corte completo acompanhado de aparar, desenhar ou desfazer a barba com toalha quente.',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR CORTE + BARBA',
-        highlighted: false,
-        sound: 'sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);'
-      },
-      {
-        id: 'srv-3',
-        order: 3,
-        numberTag: '#03 • COMBO VIP',
-        badge: '[OZONO & NAVALHA]',
-        name: 'CORTE + BARBOTERAPIA',
-        price: 23,
-        note: 'experiência completa',
-        description: 'Cuidado supremo. Corte de cabelo aliado à experiência da barboterapia, com toalha quente, vaporizador de ozono e bálsamos para um melhor cuidado do pêlo.',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR COMBO VIP',
-        highlighted: true,
-        sound: 'sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);'
-      },
-      {
-        id: 'srv-4',
-        order: 4,
-        numberTag: '#04 • BARBA',
-        badge: '[TOALHA QUENTE]',
-        name: 'BARBA (C/ TOALHA QUENTE)',
-        price: 8,
-        note: 'ritual tradicional',
-        description: 'Ritual tradicional com toalha quente aromática para relaxamento dos poros, desenho detalhado de linhas com lâmina afiada e bálsamo refrescante.',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR BARBA',
-        highlighted: false,
-        sound: 'sound.playRazorStrop()'
-      },
-      {
-        id: 'srv-5',
-        order: 5,
-        numberTag: '#05 • SÉNIOR',
-        badge: '[+60 ANOS]',
-        name: 'CORTE DE CABELO SÉNIOR',
-        price: 12,
-        note: 'tarifa especial +60',
-        description: 'Corte clássico tanto de máquina como de tesoura para os mais clientes senior (+60 anos).',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR SÉNIOR',
-        highlighted: false,
-        sound: 'sound.playRealScissors()'
-      },
-      {
-        id: 'srv-6',
-        order: 6,
-        numberTag: '#06 • TERAPIA',
-        badge: '[OZONO & BÁLSAMO]',
-        name: 'BARBOTERAPIA',
-        price: 11,
-        note: 'vapor & ozono',
-        description: 'Definição e desenho da barba, aliado a toalha quente, bálsamos, óleo e vaporizador de ozono.',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR BARBOTERAPIA',
-        highlighted: false,
-        sound: 'sound.playWaterSpray()'
-      },
-      {
-        id: 'srv-7',
-        order: 7,
-        numberTag: '#07 • CUIDADO TOTAL',
-        badge: '[CABELO + PELE]',
-        name: 'CORTE + TRATAMENTO DE ROSTO',
-        price: 34,
-        note: 'cabelo & pele',
-        description: 'Corte de cabelo aliado a tratamento de rosto, incluindo limpeza de pele, oxigenação da pele, máscara góji, creme hidratante…',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR TRATAMENTO TOTAL',
-        highlighted: false,
-        sound: 'sound.playWaterSpray(); sound.playHairCutClipper(1.2);'
-      },
-      {
-        id: 'srv-8',
-        order: 8,
-        numberTag: '#08 • SKINCARE',
-        badge: '[SPA MASCULINO]',
-        name: 'TRATAMENTO DE ROSTO',
-        price: 21,
-        note: 'skincare masculino',
-        description: 'Limpeza da pele feita através de esfoliação, oxigenação da pele, máscara góji e de vitaminas, creme hidratante e bálsamo.',
-        bookingUrl: 'https://buk.pt/barbearia-clandestina',
-        bookingText: 'MARCAR TRATAMENTO DE ROSTO',
-        highlighted: false,
-        sound: 'sound.playWaterSpray()'
-      }
-    ];
-
-    let liveServicesData = DEFAULT_FACTORY_SERVICES;
+    let liveServicesData = [];
     const servicesSlider = document.getElementById('services-slider');
     const servicesPrevBtn = document.getElementById('services-prev');
     const servicesNextBtn = document.getElementById('services-next');
@@ -1269,7 +1017,7 @@
 
     function updateServicesSliderState() {
       if (!servicesSlider) return;
-      const totalCards = liveServicesData.length || 8;
+      const totalCards = liveServicesData.length;
       const step = getServiceCardStep();
       const scrollLeft = servicesSlider.scrollLeft;
       const maxScroll = servicesSlider.scrollWidth - servicesSlider.clientWidth;
@@ -1308,35 +1056,25 @@
       const dotsContainer = document.getElementById('services-dots-container');
       if (!slider) return;
 
-      let services = DEFAULT_FACTORY_SERVICES;
-      try {
-        const stored = localStorage.getItem('clandestina_services_pricing');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            services = parsed;
-          }
-        }
-      } catch (e) {}
+      const services = siteData.services;
 
       liveServicesData = services;
 
       slider.innerHTML = services.map((service, index) => {
         const isHighlighted = Boolean(service.highlighted);
-        const safeName = (service.name || 'Serviço').replace(/"/g, '&quot;');
-        const safeNumberTag = (service.numberTag || `#0${index + 1}`).replace(/"/g, '&quot;');
-        const safeBadge = (service.badge || '').replace(/"/g, '&quot;');
-        const safeDesc = (service.description || '').replace(/"/g, '&quot;');
-        const safeNote = (service.note || '').replace(/"/g, '&quot;');
+        const safeName = esc(service.name || 'Serviço');
+        const safeNumberTag = esc(service.numberTag || `#0${index + 1}`);
+        const safeBadge = esc(service.badge || '');
+        const safeDesc = esc(service.description || '');
+        const safeNote = esc(service.note || '');
         const safePrice = Number(service.price) || 0;
-        const safeBookingUrl = (service.bookingUrl || 'https://buk.pt/barbearia-clandestina').replace(/"/g, '&quot;');
-        const safeBookingText = (service.bookingText || `MARCAR ${safeName}`).replace(/"/g, '&quot;');
-        const soundAction = service.sound || 'sound.playClick()';
+        const safeBookingUrl = esc(safeUrl(service.bookingUrl, 'https://buk.pt/barbearia-clandestina'));
+        const safeBookingText = service.bookingText ? esc(service.bookingText) : `MARCAR ${safeName}`;
+        const soundAction = service.steam ? 'sound.playWaterSpray()' : '';
 
         if (isHighlighted) {
           return `
-          <!-- Card Destaque: ${safeName} -->
-          <div onmouseenter="${soundAction}" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border-2 border-white bg-[#141414] p-7 flex flex-col justify-between transition-all relative group cursor-pointer shadow-xl shadow-black/80 rounded-sm">
+                    <div onmouseenter="${soundAction}" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border-2 border-white bg-[#141414] p-7 flex flex-col justify-between transition-all relative group cursor-pointer shadow-xl shadow-black/80 rounded-sm">
             <div>
               <div class="font-mono text-xs text-neutral-400 mb-4 flex items-center justify-between">
                 <span class="font-bold text-white">${safeNumberTag}</span>
@@ -1364,8 +1102,7 @@
         }
 
         return `
-        <!-- Card: ${safeName} -->
-        <div onmouseenter="${soundAction}" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
+                <div onmouseenter="${soundAction}" class="service-card-slide w-[85vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-15px)] shrink-0 snap-start razor-sheen-card border border-neutral-800 border-t-2 border-t-white bg-[#121212] hover:bg-[#161616] hover:border-neutral-600 p-7 flex flex-col justify-between transition-all group cursor-pointer shadow-lg rounded-sm">
           <div>
             <div class="font-mono text-xs text-neutral-400 mb-5 flex items-center justify-between">
               <span class="font-bold text-white">${safeNumberTag}</span>
@@ -1426,14 +1163,6 @@
         servicesSlider.scrollLeft = dragScrollLeft - walk;
       });
     }
-
-    // Inicializar e escutar alterações em tempo real do Dashboard
-    loadLiveServices();
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'clandestina_services_pricing') {
-        loadLiveServices();
-      }
-    });
 
     // Exposição global de funções do slider
     window.slideServices = slideServices;
@@ -1605,17 +1334,9 @@
                 }
               });
 
-              // Disparo acústico temático único de transição de secção
+              // Registo das secções visitadas (sem disparos automáticos no scroll)
               if (!visitedSections.has(id)) {
                 visitedSections.add(id);
-                try {
-                  if (id === 'quemsomos') sound.playRealScissors();
-                  else if (id === 'servicos') sound.playHairCutClipper(0.9);
-                  else if (id === 'cartao') sound.playHeavyStamp();
-                  else if (id === 'galeria') sound.playWaterSpray();
-                  else if (id === 'feedbacks') sound.playScissorsSnip();
-                  else if (id === 'contacto') sound.playRazorStrop();
-                } catch(e) {}
               }
             }
             break;
@@ -1723,90 +1444,51 @@
     });
 
     /* ========================================================
-       HIDRATAÇÃO EM PRODUÇÃO (SUPABASE CLOUD / SITE-DATA.JSON)
-       Permite que visitantes vejam os dados publicados no servidor
-       mantendo prioridade para alterações locais mais recentes.
+       CARREGAR OS DADOS DA BASE DE DADOS
+       Se a base de dados não responder, mostra a cópia em assets/data/site-data.json
        ======================================================== */
-    (async function hydrateLiveProductionData() {
-      const staticCfg = window.CLANDESTINA_CLOUD || {};
-      let localCfg = {};
+    (async function loadSiteData() {
+      // Apaga o que versões anteriores guardaram no navegador do visitante
       try {
-        const rawCfg = localStorage.getItem('clandestina_cloud_config');
-        if (rawCfg) localCfg = JSON.parse(rawCfg) || {};
+        Object.keys(localStorage).filter(k => k.startsWith('clandestina_')).forEach(k => localStorage.removeItem(k));
       } catch (e) {}
 
-      const supabaseUrl = (localCfg.supabaseUrl || staticCfg.supabaseUrl || '').trim().replace(/\/+$/, '');
-      const supabaseKey = (localCfg.supabaseAnonKey || staticCfg.supabaseAnonKey || '').trim();
-      const tableName = (localCfg.tableName || staticCfg.tableName || 'clandestina_state').trim();
-      const rowId = (localCfg.rowId || staticCfg.rowId || 'production').trim();
+      const cfg = window.CLANDESTINA_CLOUD || {};
+      const url = (cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+      const key = (cfg.supabaseAnonKey || '').trim();
+      const localDataRequest = fetch('assets/data/site-data.json')
+        .then(res => res.ok ? res.json() : null)
+        .catch(() => null);
+      let cloudDataRequest = Promise.resolve(null);
 
-      const applyRemotePayload = (payload) => {
-        if (!payload || typeof payload !== 'object') return;
-        const localTs = parseInt(localStorage.getItem('clandestina_local_updated_at') || '0', 10);
-        const remoteTs = Number(payload.updatedAt) || 0;
-
-        // Só sobrepõe se não houver edições locais mais recentes neste navegador
-        if (localTs > 0 && remoteTs <= localTs) return;
-
-        try {
-          if (Array.isArray(payload.barbers) && payload.barbers.length > 0) {
-            localStorage.setItem('clandestina_barbers_team', JSON.stringify(payload.barbers));
-          }
-          if (Array.isArray(payload.photos) && payload.photos.length > 0) {
-            localStorage.setItem('clandestina_gallery_photos', JSON.stringify(payload.photos));
-          }
-          if (Array.isArray(payload.feedbacks) && payload.feedbacks.length > 0) {
-            localStorage.setItem('clandestina_client_feedbacks', JSON.stringify(payload.feedbacks));
-          }
-          if (Array.isArray(payload.services) && payload.services.length > 0) {
-            localStorage.setItem('clandestina_services_pricing', JSON.stringify(payload.services));
-          }
-          if (remoteTs > 0) {
-            localStorage.setItem('clandestina_local_updated_at', String(remoteTs));
-          }
-        } catch (e) {}
-
-        loadLiveBarbers();
-        loadLiveGalleryPhotos();
-        loadLiveFeedbacks();
-        loadLiveServices();
-      };
-
-      // 1. Tentar Supabase Cloud se estiver configurado
-      if (supabaseUrl && supabaseKey) {
-        try {
-          const endpoint = `${supabaseUrl}/rest/v1/${encodeURIComponent(tableName)}?id=eq.${encodeURIComponent(rowId)}&select=data,updated_at`;
-          const res = await fetch(endpoint, {
-            headers: {
-              'apikey': supabaseKey,
-              'Authorization': `Bearer ${supabaseKey}`
-            },
-            cache: 'no-store'
-          });
-          if (res.ok) {
+      if (url && key) {
+        cloudDataRequest = fetch(`${url}/rest/v1/site_items?select=collection,data&order=position.asc`, {
+          headers: { apikey: key },
+          cache: 'no-store',
+          signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined
+        })
+          .then(async res => {
+            if (!res.ok) return null;
             const rows = await res.json();
-            if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
-              const cloudData = rows[0].data;
-              if (!cloudData.updatedAt && rows[0].updated_at) {
-                cloudData.updatedAt = new Date(rows[0].updated_at).getTime();
-              }
-              applyRemotePayload(cloudData);
-              return;
-            }
-          }
-        } catch (e) {
-          // Continua para o fallback estático site-data.json
-        }
+            if (!rows.length) return null;
+            const data = {};
+            rows.forEach(r => (data[r.collection] = data[r.collection] || []).push(r.data));
+            return data;
+          })
+          .catch(() => null);
       }
 
-      // 2. Fallback para ficheiro estático publicado assets/data/site-data.json
-      if (window.location.protocol !== 'file:') {
-        try {
-          const res = await fetch(`assets/data/site-data.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const staticData = await res.json();
-            applyRemotePayload(staticData);
-          }
-        } catch (e) {}
-      }
+      const localData = await localDataRequest;
+      if (localData) applySiteData(localData);
+
+      const cloudData = await cloudDataRequest;
+      if (cloudData) applySiteData(cloudData);
     })();
+
+    function applySiteData(data) {
+      Object.keys(siteData).forEach(k => { siteData[k] = data[k] || []; });
+      loadLiveBarbers();
+      loadLiveGalleryPhotos();
+      loadLiveFeedbacks();
+      loadLiveServices();
+    }

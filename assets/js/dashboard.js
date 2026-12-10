@@ -3,23 +3,12 @@
    assets/js/dashboard.js
    ======================================================== */
 
-// Hash SHA-256 predefinido para 'clandestina2019'
-const DEFAULT_PASS_HASH = '789a2c38d0f833b19de0b3caee9262b7f511fe3206acef5065c0c9eb7970a521';
-const VALID_USERS = ['admin', 'barbeiro', 'clandestina'];
-const MAX_FAILED_ATTEMPTS = 5;
-const LOCKOUT_MINUTES = 15;
 const SESSION_TIMEOUT_MINUTES = 60;
+const SESSION_KEY = 'clandestina_session'; // sessionStorage: apaga-se ao fechar o separador
+const BUCKET = 'fotos';
 
-const STORAGE_KEY_PHOTOS = 'clandestina_gallery_photos';
-const STORAGE_KEY_FEEDBACKS = 'clandestina_client_feedbacks';
-const STORAGE_KEY_BARBERS = 'clandestina_barbers_team';
-const STORAGE_KEY_SERVICES = 'clandestina_services_pricing';
-const STORAGE_KEY_UPDATED_AT = 'clandestina_local_updated_at';
-const STORAGE_KEY_CLOUD_CFG = 'clandestina_cloud_config';
-const STORAGE_KEY_AUTH = 'clandestina_admin_session';
-const STORAGE_KEY_PASS_HASH = 'clandestina_admin_hash';
-const STORAGE_KEY_ATTEMPTS = 'clandestina_login_attempts';
-const STORAGE_KEY_LOCKOUT = 'clandestina_login_lockout';
+// Cópia em memória do que está na base de dados
+const db = { barbers: [], services: [], photos: [], feedbacks: [] };
 
 function resolvePhotoSrc(src) {
   if (!src) return '';
@@ -28,225 +17,6 @@ function resolvePhotoSrc(src) {
   }
   return 'assets/images/' + src;
 }
-
-// 4 Fotografias originais de fábrica
-const DEFAULT_FACTORY_PHOTOS = [
-  {
-    id: 'photo-default-1',
-    src: 'assets/images/5_anos.jpg',
-    title: '5 ANOS EM ABRANTES',
-    caption: '5 Anos de Barbearia Clandestina em Abrantes',
-    pinned: false,
-    createdAt: 1000
-  },
-  {
-    id: 'photo-default-2',
-    src: 'assets/images/arte_tesoura.jpg',
-    title: 'ARTE NA TESOURA',
-    caption: 'A Arte e o Detalhe da Tesoura de Barbeiro',
-    pinned: false,
-    createdAt: 1001
-  },
-  {
-    id: 'photo-default-3',
-    src: 'assets/images/life_clandestina.jpg',
-    title: 'O ESPAÇO REAL',
-    caption: 'Ambiente da Barbearia Clandestina',
-    pinned: false,
-    createdAt: 1002
-  },
-  {
-    id: 'photo-default-4',
-    src: 'assets/images/cartao_cliente.jpeg',
-    title: 'CADERNETA & LEALDADE',
-    caption: 'Cartão Cliente e Sistema de Lealdade',
-    pinned: false,
-    createdAt: 1003
-  }
-];
-
-// 3 Feedbacks de clientes originais de fábrica
-const DEFAULT_FACTORY_FEEDBACKS = [
-  {
-    id: 'fb-1',
-    author: 'Rui Ferreira',
-    tag: 'Cliente Habitual • Corte & Barba',
-    rating: 5,
-    date: 'Há 2 semanas',
-    text: 'A melhor barbearia de Abrantes sem qualquer margem de dúvida. O detalhe na navalha, a música e o ambiente fazem toda a diferença. Sais de lá sempre impecável.'
-  },
-  {
-    id: 'fb-2',
-    author: 'Gonçalo Mendes',
-    tag: 'Corte Degradé • Fade',
-    rating: 5,
-    date: 'Há 1 mês',
-    text: 'Cuidado sem pressas levado à risca. Não é daquelas barbearias que te despacham em 15 minutos; aqui há mestria, técnica e respeito pelo corte.'
-  },
-  {
-    id: 'fb-3',
-    author: 'Tiago Antunes',
-    tag: 'Tratamento de Barba Completo',
-    rating: 5,
-    date: 'Há 2 meses',
-    text: 'A toalha quente, o óleo e o alinhamento da barba na lâmina são de outro nível. O sistema da caderneta de fidelização é um bónus espetacular.'
-  }
-];
-
-// 3 Barbeiros originais de fábrica
-const DEFAULT_FACTORY_BARBERS = [
-  {
-    id: 'barber-1',
-    chair: 'CADEIRA 01',
-    name: 'EDUARDO',
-    badge: 'Eduardo',
-    photo: 'assets/images/eduardo.jpeg',
-    photoPosition: 'object-[50%_32%]',
-    specialty: 'Especialista em Degradê & Fade Cirúrgico',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    icon: 'fa-scissors',
-    borderTopColor: 'border-t-white'
-  },
-  {
-    id: 'barber-2',
-    chair: 'CADEIRA 02',
-    name: 'FÁBIO',
-    badge: 'Fábio',
-    photo: 'assets/images/fabio.jpeg',
-    photoPosition: 'object-[50%_28%]',
-    specialty: 'Mestre em Barboterapia & Toalha Quente',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    icon: 'fa-bolt',
-    borderTopColor: 'border-t-neutral-400'
-  },
-  {
-    id: 'barber-3',
-    chair: 'CADEIRA 03',
-    name: 'PEDRO',
-    badge: 'Pedro',
-    photo: 'assets/images/pedro.jpeg',
-    photoPosition: 'object-[50%_36%]',
-    specialty: 'Cortes Modernos, Texturização & Tesoura',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    icon: 'fa-fire',
-    borderTopColor: 'border-t-neutral-400'
-  }
-];
-// 8 Serviços e Preços originais de fábrica
-const DEFAULT_FACTORY_SERVICES = [
-  {
-    id: 'srv-1',
-    order: 1,
-    numberTag: '#01 • CORTE',
-    badge: '[CLIPPER & TESOURA]',
-    name: 'CORTE',
-    price: 15,
-    note: 'máquina & tesoura',
-    description: 'Corte de cabelo à máquina ou tesoura. Fade, taper fade, low fade, high fade… ou simplesmente um clássico à tesoura.',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR CORTE',
-    highlighted: false,
-    sound: 'sound.playHairCutClipper(1.4)'
-  },
-  {
-    id: 'srv-2',
-    order: 2,
-    numberTag: '#02 • DUPLO',
-    badge: '[CORTE + BARBA]',
-    name: 'CORTE + BARBA',
-    price: 21,
-    note: '',
-    description: 'O combo clássico, corte completo acompanhado de aparar, desenhar ou desfazer a barba com toalha quente.',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR CORTE + BARBA',
-    highlighted: false,
-    sound: 'sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);'
-  },
-  {
-    id: 'srv-3',
-    order: 3,
-    numberTag: '#03 • COMBO VIP',
-    badge: '[OZONO & NAVALHA]',
-    name: 'CORTE + BARBOTERAPIA',
-    price: 23,
-    note: 'experiência completa',
-    description: 'Cuidado supremo. Corte de cabelo aliado à experiência da barboterapia, com toalha quente, vaporizador de ozono e bálsamos para um melhor cuidado do pêlo.',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR COMBO VIP',
-    highlighted: true,
-    sound: 'sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);'
-  },
-  {
-    id: 'srv-4',
-    order: 4,
-    numberTag: '#04 • BARBA',
-    badge: '[TOALHA QUENTE]',
-    name: 'BARBA (C/ TOALHA QUENTE)',
-    price: 8,
-    note: 'ritual tradicional',
-    description: 'Ritual tradicional com toalha quente aromática para relaxamento dos poros, desenho detalhado de linhas com lâmina afiada e bálsamo refrescante.',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR BARBA',
-    highlighted: false,
-    sound: 'sound.playRazorStrop()'
-  },
-  {
-    id: 'srv-5',
-    order: 5,
-    numberTag: '#05 • SÉNIOR',
-    badge: '[+60 ANOS]',
-    name: 'CORTE DE CABELO SÉNIOR',
-    price: 12,
-    note: 'tarifa especial +60',
-    description: 'Corte clássico tanto de máquina como de tesoura para os mais clientes senior (+60 anos).',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR SÉNIOR',
-    highlighted: false,
-    sound: 'sound.playRealScissors()'
-  },
-  {
-    id: 'srv-6',
-    order: 6,
-    numberTag: '#06 • TERAPIA',
-    badge: '[OZONO & BÁLSAMO]',
-    name: 'BARBOTERAPIA',
-    price: 11,
-    note: 'vapor & ozono',
-    description: 'Definição e desenho da barba, aliado a toalha quente, bálsamos, óleo e vaporizador de ozono.',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR BARBOTERAPIA',
-    highlighted: false,
-    sound: 'sound.playWaterSpray()'
-  },
-  {
-    id: 'srv-7',
-    order: 7,
-    numberTag: '#07 • CUIDADO TOTAL',
-    badge: '[CABELO + PELE]',
-    name: 'CORTE + TRATAMENTO DE ROSTO',
-    price: 34,
-    note: 'cabelo & pele',
-    description: 'Corte de cabelo aliado a tratamento de rosto, incluindo limpeza de pele, oxigenação da pele, máscara góji, creme hidratante…',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR TRATAMENTO TOTAL',
-    highlighted: false,
-    sound: 'sound.playWaterSpray(); sound.playHairCutClipper(1.2);'
-  },
-  {
-    id: 'srv-8',
-    order: 8,
-    numberTag: '#08 • SKINCARE',
-    badge: '[SPA MASCULINO]',
-    name: 'TRATAMENTO DE ROSTO',
-    price: 21,
-    note: 'skincare masculino',
-    description: 'Limpeza da pele feita através de esfoliação, oxigenação da pele, máscara góji e de vitaminas, creme hidratante e bálsamo.',
-    bookingUrl: 'https://buk.pt/barbearia-clandestina',
-    bookingText: 'MARCAR TRATAMENTO DE ROSTO',
-    highlighted: false,
-    sound: 'sound.playWaterSpray()'
-  }
-];
 
 let currentDashboardTab = 'gallery';
 let currentNewRating = 5;
@@ -261,55 +31,132 @@ let currentEditBarberPhoto = null;
 let barberPhotoInputMode = 'upload';
 
 /* ========================================================
-   FUNÇÕES CRIPTOGRÁFICAS (SHA-256 COM WEB CRYPTO API)
+   LIGAÇÃO À BASE DE DADOS (SUPABASE)
    ======================================================== */
-async function sha256(message) {
-  const msgBuffer = new TextEncoder().encode(message);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+function getConfig() {
+  const c = window.CLANDESTINA_CLOUD || {};
+  return {
+    url: (c.supabaseUrl || '').trim().replace(/\/+$/, ''),
+    key: (c.supabaseAnonKey || '').trim()
+  };
 }
 
-function generateSecureToken() {
-  const array = new Uint8Array(24);
-  crypto.getRandomValues(array);
-  return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
+function readSession() {
+  try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch (e) { return null; }
+}
+
+async function authRequest(grant, body) {
+  const { url, key } = getConfig();
+  const res = await fetch(`${url}/auth/v1/token?grant_type=${grant}`, {
+    method: 'POST',
+    headers: { apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error_description || data.msg || 'Erro de autenticação'), { status: res.status });
+  return {
+    access: data.access_token,
+    refresh: data.refresh_token,
+    expires: Date.now() + data.expires_in * 1000,
+    email: data.user && data.user.email
+  };
+}
+
+async function api(path, options = {}) {
+  const { url, key } = getConfig();
+  let session = readSession();
+  if (!session) throw new Error('Sem sessão');
+  if (Date.now() > session.expires - 60000) {
+    session = await authRequest('refresh_token', { refresh_token: session.refresh });
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  }
+  const res = await fetch(url + path, {
+    ...options,
+    headers: { apikey: key, Authorization: `Bearer ${session.access}`, ...(options.headers || {}) }
+  });
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} ${await res.text().catch(() => '')}`), { status: res.status });
+  return res.status === 204 ? null : res.json().catch(() => null);
+}
+
+const jsonPost = (path, body) => api(path, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body)
+});
+
+async function loadDatabase() {
+  const rows = await api('/rest/v1/site_items?select=collection,data&order=position.asc', { cache: 'no-store' });
+  Object.keys(db).forEach(k => { db[k] = rows.filter(r => r.collection === k).map(r => r.data); });
+}
+
+// Envia para o armazenamento as imagens novas (data:) e devolve o endereço público
+async function uploadImage(dataUrl) {
+  const blob = await (await fetch(dataUrl)).blob();
+  const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+  await api(`/storage/v1/object/${BUCKET}/${name}`, {
+    method: 'POST',
+    headers: { 'Content-Type': blob.type },
+    body: blob
+  });
+  return `${getConfig().url}/storage/v1/object/public/${BUCKET}/${name}`;
+}
+
+function storedFiles() {
+  const prefix = `${getConfig().url}/storage/v1/object/public/${BUCKET}/`;
+  return [...db.photos.map(p => p.src), ...db.barbers.map(b => b.photo)]
+    .filter(src => src && src.startsWith(prefix))
+    .map(src => src.slice(prefix.length));
+}
+
+let saveQueue = Promise.resolve();
+
+// Grava uma lista na base de dados (uma gravação de cada vez, pela ordem pedida)
+function saveCollection(name, items) {
+  document.body.inert = true; // sem cliques repetidos enquanto grava
+  const task = saveQueue.then(async () => {
+    const before = storedFiles();
+    for (const item of items) {
+      for (const field of ['src', 'photo']) {
+        if (item[field] && item[field].startsWith('data:')) item[field] = await uploadImage(item[field]);
+      }
+    }
+    await jsonPost('/rest/v1/rpc/replace_collection', { p_collection: name, p_items: items });
+    db[name] = items;
+    // Apaga do armazenamento as fotos que deixaram de ser usadas
+    const after = new Set(storedFiles());
+    for (const file of before.filter(f => !after.has(f))) {
+      await api(`/storage/v1/object/${BUCKET}/${file}`, { method: 'DELETE' }).catch(() => {});
+    }
+  });
+  saveQueue = task.catch(() => {}).then(() => { document.body.inert = false; });
+  return task.then(() => true, err => {
+    console.warn('Falha ao gravar:', err);
+    showToast('Não foi possível gravar. Verifica a ligação e tenta novamente.', 'error');
+    return false;
+  });
+}
+
+async function factoryData(name) {
+  const res = await fetch('assets/data/site-data.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('site-data.json em falta');
+  return (await res.json())[name];
+}
+
+async function restoreCollection(name, render, message) {
+  try {
+    if (await saveCollection(name, await factoryData(name))) {
+      render();
+      updateDashboardStats();
+      showToast(message, 'success');
+    }
+  } catch (e) {
+    showToast('Não foi possível ler os dados originais.', 'error');
+  }
 }
 
 /* ========================================================
-   VERIFICAÇÃO DE BLOQUEIO POR FORÇA BRUTA
+   LOGIN
    ======================================================== */
-function checkLockout() {
-  const lockoutTimestamp = localStorage.getItem(STORAGE_KEY_LOCKOUT);
-  if (!lockoutTimestamp) return false;
-
-  const now = Date.now();
-  const lockUntil = parseInt(lockoutTimestamp, 10);
-  if (now < lockUntil) {
-    const remainingMinutes = Math.ceil((lockUntil - now) / 60000);
-    showLoginAlert(`Bloqueado por segurança devido a tentativas excessivas. Tenta novamente em ${remainingMinutes} minuto(s).`);
-    return true;
-  } else {
-    localStorage.removeItem(STORAGE_KEY_LOCKOUT);
-    localStorage.removeItem(STORAGE_KEY_ATTEMPTS);
-    return false;
-  }
-}
-
-function recordFailedAttempt() {
-  let attempts = parseInt(localStorage.getItem(STORAGE_KEY_ATTEMPTS) || '0', 10) + 1;
-  localStorage.setItem(STORAGE_KEY_ATTEMPTS, attempts.toString());
-
-  if (attempts >= MAX_FAILED_ATTEMPTS) {
-    const lockUntil = Date.now() + (LOCKOUT_MINUTES * 60 * 1000);
-    localStorage.setItem(STORAGE_KEY_LOCKOUT, lockUntil.toString());
-    showLoginAlert(`Demasiadas tentativas incorretas. Sistema bloqueado durante ${LOCKOUT_MINUTES} minutos.`);
-  } else {
-    const remaining = MAX_FAILED_ATTEMPTS - attempts;
-    showLoginAlert(`Credenciais incorretas. Tens mais ${remaining} tentativa(s) antes do bloqueio temporário.`);
-  }
-}
-
 function showLoginAlert(msg) {
   const alertBox = document.getElementById('login-alert');
   const alertText = document.getElementById('login-alert-text');
@@ -326,105 +173,79 @@ function togglePasswordVisibility() {
   const passInput = document.getElementById('login-pass');
   const icon = document.getElementById('toggle-pwd-icon');
   if (!passInput || !icon) return;
-  if (passInput.type === 'password') {
-    passInput.type = 'text';
-    icon.classList.remove('fa-eye');
-    icon.classList.add('fa-eye-slash');
-  } else {
-    passInput.type = 'password';
-    icon.classList.remove('fa-eye-slash');
-    icon.classList.add('fa-eye');
-  }
+  const show = passInput.type === 'password';
+  passInput.type = show ? 'text' : 'password';
+  icon.classList.toggle('fa-eye', !show);
+  icon.classList.toggle('fa-eye-slash', show);
 }
 
-/* ========================================================
-   PROCESSAMENTO DE LOGIN
-   ======================================================== */
 async function handleLogin(e) {
   e.preventDefault();
   hideLoginAlert();
-
-  if (checkLockout()) return;
-
-  const user = document.getElementById('login-user').value.trim().toLowerCase();
-  const pass = document.getElementById('login-pass').value;
-  const remember = document.getElementById('login-remember').checked;
-
-  const targetHash = localStorage.getItem(STORAGE_KEY_PASS_HASH) || DEFAULT_PASS_HASH;
-  const inputHash = await sha256(pass);
-
-  const isValidUser = VALID_USERS.includes(user);
-  const isValidPass = (inputHash === targetHash);
-
-  if (isValidUser && isValidPass) {
-    localStorage.removeItem(STORAGE_KEY_ATTEMPTS);
-    localStorage.removeItem(STORAGE_KEY_LOCKOUT);
-
-    const sessionData = {
-      token: generateSecureToken(),
-      user: user,
-      expires: Date.now() + (SESSION_TIMEOUT_MINUTES * 60 * 1000)
-    };
-
-    if (remember) {
-      localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(sessionData));
-    } else {
-      sessionStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(sessionData));
-    }
-
-    startDashboardSession();
-  } else {
-    recordFailedAttempt();
+  const { url, key } = getConfig();
+  if (!url || !key) {
+    showLoginAlert('A base de dados ainda não está ligada. Preenche assets/js/cloud-config.js (ver LEIA-ME.md).');
+    return;
+  }
+  const button = document.getElementById('login-btn');
+  button.disabled = true;
+  try {
+    const session = await authRequest('password', {
+      email: document.getElementById('login-user').value.trim(),
+      password: document.getElementById('login-pass').value
+    });
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    await startDashboardSession();
+  } catch (err) {
+    showLoginAlert(err.status === 400 ? 'Email ou palavra-passe incorretos.' : 'Não foi possível entrar. Tenta novamente.');
+  } finally {
+    button.disabled = false;
   }
 }
 
 function handleLogout() {
-  localStorage.removeItem(STORAGE_KEY_AUTH);
-  sessionStorage.removeItem(STORAGE_KEY_AUTH);
+  const { url, key } = getConfig();
+  const session = readSession();
+  if (session) {
+    fetch(`${url}/auth/v1/logout`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${session.access}` } }).catch(() => {});
+  }
+  sessionStorage.removeItem(SESSION_KEY);
   clearInterval(sessionInterval);
-
-  const appEl = document.getElementById('dashboard-app');
-  const authEl = document.getElementById('auth-screen');
-  const passEl = document.getElementById('login-pass');
-  if (appEl) appEl.classList.add('hidden');
-  if (authEl) authEl.classList.remove('hidden');
-  if (passEl) passEl.value = '';
-  showToast('Sessão terminada em segurança.', 'info');
+  document.getElementById('dashboard-app').classList.add('hidden');
+  document.getElementById('auth-screen').classList.remove('hidden');
+  document.getElementById('login-pass').value = '';
 }
 
-function checkActiveSession() {
-  const raw = sessionStorage.getItem(STORAGE_KEY_AUTH) || localStorage.getItem(STORAGE_KEY_AUTH);
-  if (!raw) return false;
-
+async function startDashboardSession() {
+  // Só abre o painel depois de ler a base de dados e confirmar que és administrador,
+  // para nunca gravar por cima com listas vazias.
   try {
-    const session = JSON.parse(raw);
-    if (session && session.expires && Date.now() < session.expires) {
-      return true;
+    if (!(await jsonPost('/rest/v1/rpc/is_admin', {}))) {
+      handleLogout();
+      showLoginAlert('Esta conta não tem permissão para gerir o site.');
+      return;
     }
-  } catch (e) {}
+    await loadDatabase();
+  } catch (e) {
+    handleLogout();
+    showLoginAlert('Não foi possível ler a base de dados.');
+    return;
+  }
 
-  localStorage.removeItem(STORAGE_KEY_AUTH);
-  sessionStorage.removeItem(STORAGE_KEY_AUTH);
-  return false;
-}
-
-function startDashboardSession() {
-  const authEl = document.getElementById('auth-screen');
-  const appEl = document.getElementById('dashboard-app');
-  if (authEl) authEl.classList.add('hidden');
-  if (appEl) appEl.classList.remove('hidden');
+  document.getElementById('auth-screen').classList.add('hidden');
+  document.getElementById('dashboard-app').classList.remove('hidden');
+  const label = document.getElementById('active-user-label');
+  if (label) label.textContent = (readSession().email || 'ADMIN').split('@')[0];
 
   sessionRemainingSeconds = SESSION_TIMEOUT_MINUTES * 60;
   clearInterval(sessionInterval);
   sessionInterval = setInterval(updateSessionTimer, 1000);
 
-  initGalleryManagement();
-  initFeedbacksManagement();
-  initBarbersManagement();
-  initServicesManagement();
+  renderPhotosList();
+  renderFeedbacksList();
+  renderBarbersList();
+  renderServicesList();
   updateDashboardStats();
-  updateCloudStatusBadge();
-  hydrateDashboardInitialData();
   showToast('Bem-vindo ao Painel de Gestão da Barbearia Clandestina.', 'success');
 }
 
@@ -435,21 +256,16 @@ function updateSessionTimer() {
     showLoginAlert('Sessão expirada por inatividade. Por favor autentica-te novamente.');
     return;
   }
-
   const m = Math.floor(sessionRemainingSeconds / 60);
   const s = sessionRemainingSeconds % 60;
   const el = document.getElementById('session-timer');
-  if (el) {
-    el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  }
+  if (el) el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
 // Reset ao temporizador em caso de interação do utilizador
 ['click', 'keydown', 'scroll'].forEach(evt => {
   window.addEventListener(evt, () => {
-    if (checkActiveSession()) {
-      sessionRemainingSeconds = SESSION_TIMEOUT_MINUTES * 60;
-    }
+    sessionRemainingSeconds = SESSION_TIMEOUT_MINUTES * 60;
   }, { passive: true });
 });
 
@@ -580,38 +396,16 @@ function handleUrlInput(e) {
    GESTÃO DO REPOSITÓRIO DE FOTOGRAFIAS (LOCALSTORAGE)
    ======================================================== */
 function getStoredPhotos() {
-  try {
-    const data = localStorage.getItem(STORAGE_KEY_PHOTOS);
-    if (data) {
-      const parsed = JSON.parse(data);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch (e) {}
-  return [...DEFAULT_FACTORY_PHOTOS];
+  return structuredClone(db.photos);
 }
 
-function savePhotos(photos) {
-  try {
-    localStorage.setItem(STORAGE_KEY_PHOTOS, JSON.stringify(photos));
-    markLocalDataUpdated();
+async function savePhotos(items) {
+  const ok = await saveCollection('photos', items);
+  if (ok) {
     renderPhotosList();
     updateDashboardStats();
-    // Disparar evento para outras abas (index.html atualizar em direto)
-    window.dispatchEvent(new Event('storage'));
-    syncToCloudIfConfigured();
-    return true;
-  } catch (e) {
-    showToast('Erro de quota de armazenamento. Tenta usar uma foto menor.', 'error');
-    return false;
   }
-}
-
-function initGalleryManagement() {
-  if (!localStorage.getItem(STORAGE_KEY_PHOTOS)) {
-    localStorage.setItem(STORAGE_KEY_PHOTOS, JSON.stringify(DEFAULT_FACTORY_PHOTOS));
-  }
-  renderPhotosList();
-  updateDashboardStats();
+  return ok;
 }
 
 function renderPhotosList() {
@@ -718,7 +512,7 @@ function renderPhotosList() {
   }).join('');
 }
 
-function handleAddPhoto(e) {
+async function handleAddPhoto(e) {
   e.preventDefault();
 
   if (!currentPreparedImageBase64) {
@@ -757,7 +551,7 @@ function handleAddPhoto(e) {
     }
   }
 
-  if (savePhotos(photos)) {
+  if (await savePhotos(photos)) {
     showToast(isPinned ? 'Nova fotografia adicionada e fixada no início da galeria!' : 'Nova fotografia adicionada ao início da galeria!', 'success');
     document.getElementById('add-photo-form').reset();
     document.getElementById('preview-box').classList.add('hidden');
@@ -765,7 +559,7 @@ function handleAddPhoto(e) {
   }
 }
 
-function togglePinPhoto(id) {
+async function togglePinPhoto(id) {
   const photos = getStoredPhotos();
   const photoIndex = photos.findIndex(p => p.id === id);
   if (photoIndex === -1) return;
@@ -780,7 +574,6 @@ function togglePinPhoto(id) {
   if (willPin) {
     // Mover para o início absoluto
     photos.unshift(photo);
-    showToast(`Fotografia "${photo.title || 'Registo'}" fixada no início da galeria!`, 'success');
   } else {
     // Mover para após as fixadas
     const firstUnpinnedIndex = photos.findIndex(p => !p.pinned);
@@ -789,22 +582,23 @@ function togglePinPhoto(id) {
     } else {
       photos.splice(firstUnpinnedIndex, 0, photo);
     }
-    showToast(`Fotografia "${photo.title || 'Registo'}" desafixada do topo.`, 'info');
   }
 
-  savePhotos(photos);
+  if (await savePhotos(photos)) {
+    showToast(willPin ? 'Fotografia fixada no início da galeria.' : 'Fotografia desafixada do topo.', 'success');
+  }
 }
 
-function deletePhoto(id) {
+async function deletePhoto(id) {
   if (!confirm('Tens a certeza de que desejas remover esta fotografia da galeria?')) return;
 
   const photos = getStoredPhotos().filter(p => p.id !== id);
-  if (savePhotos(photos)) {
+  if (await savePhotos(photos)) {
     showToast('Fotografia removida da galeria.', 'info');
   }
 }
 
-function movePhoto(index, direction) {
+async function movePhoto(index, direction) {
   const photos = getStoredPhotos();
   const targetIndex = index + direction;
   if (targetIndex < 0 || targetIndex >= photos.length) return;
@@ -813,13 +607,12 @@ function movePhoto(index, direction) {
   photos[index] = photos[targetIndex];
   photos[targetIndex] = temp;
 
-  savePhotos(photos);
+  await savePhotos(photos);
 }
 
 function resetToDefaultPhotos() {
-  if (!confirm('Repor as 4 fotografias originais de fábrica da galeria?')) return;
-  savePhotos([...DEFAULT_FACTORY_PHOTOS]);
-  showToast('Galeria reposta para as fotos originais de fábrica.', 'success');
+  if (!confirm('Repor as 4 fotografias originais da galeria?')) return;
+  restoreCollection('photos', renderPhotosList, 'Galeria reposta.');
 }
 
 function exportGalleryBackup() {
@@ -861,7 +654,7 @@ function closeEditModal() {
   modal.classList.remove('flex');
 }
 
-function saveEditedPhoto(e) {
+async function saveEditedPhoto(e) {
   e.preventDefault();
   const id = document.getElementById('edit-photo-id').value;
   const title = document.getElementById('edit-photo-title').value.trim().toUpperCase();
@@ -890,7 +683,7 @@ function saveEditedPhoto(e) {
     }
   }
 
-  if (savePhotos(photos)) {
+  if (await savePhotos(photos)) {
     closeEditModal();
     showToast('Registo da galeria atualizado com sucesso.', 'success');
   }
@@ -937,37 +730,16 @@ function switchDashboardTab(tab) {
    GESTÃO DE FEEDBACKS & AVALIAÇÕES (LOCALSTORAGE)
    ======================================================== */
 function getStoredFeedbacks() {
-  try {
-    const data = localStorage.getItem(STORAGE_KEY_FEEDBACKS);
-    if (data) {
-      const parsed = JSON.parse(data);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch (e) {}
-  return [...DEFAULT_FACTORY_FEEDBACKS];
+  return structuredClone(db.feedbacks);
 }
 
-function saveFeedbacks(feedbacks) {
-  try {
-    localStorage.setItem(STORAGE_KEY_FEEDBACKS, JSON.stringify(feedbacks));
-    markLocalDataUpdated();
+async function saveFeedbacks(items) {
+  const ok = await saveCollection('feedbacks', items);
+  if (ok) {
     renderFeedbacksList();
     updateDashboardStats();
-    window.dispatchEvent(new Event('storage'));
-    syncToCloudIfConfigured();
-    return true;
-  } catch (e) {
-    showToast('Erro ao gravar comentários na memória.', 'error');
-    return false;
   }
-}
-
-function initFeedbacksManagement() {
-  if (!localStorage.getItem(STORAGE_KEY_FEEDBACKS)) {
-    localStorage.setItem(STORAGE_KEY_FEEDBACKS, JSON.stringify(DEFAULT_FACTORY_FEEDBACKS));
-  }
-  renderFeedbacksList();
-  updateDashboardStats();
+  return ok;
 }
 
 function renderFeedbacksList() {
@@ -1061,7 +833,7 @@ function renderFeedbacksList() {
   }).join('');
 }
 
-function handleAddFeedback(e) {
+async function handleAddFeedback(e) {
   e.preventDefault();
   const author = document.getElementById('feedback-author').value.trim().toUpperCase();
   const tag = document.getElementById('feedback-tag').value.trim();
@@ -1085,7 +857,7 @@ function handleAddFeedback(e) {
 
   feedbacks.unshift(newFeedback);
 
-  if (saveFeedbacks(feedbacks)) {
+  if (await saveFeedbacks(feedbacks)) {
     showToast('Feedback adicionado com sucesso!', 'success');
     document.getElementById('add-feedback-form').reset();
     setNewRating(5);
@@ -1128,28 +900,22 @@ function setEditRating(val) {
   });
 }
 
-function deleteFeedback(id) {
+async function deleteFeedback(id) {
   if (!confirm('Tens a certeza de que desejas remover esta avaliação?')) return;
   const feedbacks = getStoredFeedbacks().filter(f => f.id !== id);
-  if (saveFeedbacks(feedbacks)) {
+  if (await saveFeedbacks(feedbacks)) {
     showToast('Feedback removido.', 'info');
   }
 }
 
-function moveFeedback(index, direction) {
+async function moveFeedback(index, direction) {
   const feedbacks = getStoredFeedbacks();
   const targetIndex = index + direction;
   if (targetIndex < 0 || targetIndex >= feedbacks.length) return;
   const temp = feedbacks[index];
   feedbacks[index] = feedbacks[targetIndex];
   feedbacks[targetIndex] = temp;
-  saveFeedbacks(feedbacks);
-}
-
-function resetToDefaultFeedbacks() {
-  if (!confirm('Repor os 3 feedbacks originais de fábrica?')) return;
-  saveFeedbacks([...DEFAULT_FACTORY_FEEDBACKS]);
-  showToast('Feedbacks repostos com sucesso.', 'success');
+  await saveFeedbacks(feedbacks);
 }
 
 function exportFeedbacksBackup() {
@@ -1187,7 +953,7 @@ function closeEditFeedbackModal() {
   modal.classList.remove('flex');
 }
 
-function saveEditedFeedback(e) {
+async function saveEditedFeedback(e) {
   e.preventDefault();
   const id = document.getElementById('edit-feedback-id').value;
   const author = document.getElementById('edit-feedback-author').value.trim();
@@ -1206,7 +972,7 @@ function saveEditedFeedback(e) {
   fb.text = text;
   fb.rating = rating;
 
-  if (saveFeedbacks(feedbacks)) {
+  if (await saveFeedbacks(feedbacks)) {
     closeEditFeedbackModal();
     showToast('Comentário atualizado com sucesso.', 'success');
   }
@@ -1216,37 +982,16 @@ function saveEditedFeedback(e) {
    GESTÃO DO CORPO TÉCNICO (BARBEIROS & CADEIRAS)
    ======================================================== */
 function getStoredBarbers() {
-  try {
-    const data = localStorage.getItem(STORAGE_KEY_BARBERS);
-    if (data) {
-      const parsed = JSON.parse(data);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch (e) {}
-  return [...DEFAULT_FACTORY_BARBERS];
+  return structuredClone(db.barbers);
 }
 
-function saveBarbers(barbers) {
-  try {
-    localStorage.setItem(STORAGE_KEY_BARBERS, JSON.stringify(barbers));
-    markLocalDataUpdated();
+async function saveBarbers(items) {
+  const ok = await saveCollection('barbers', items);
+  if (ok) {
     renderBarbersList();
     updateDashboardStats();
-    window.dispatchEvent(new Event('storage'));
-    syncToCloudIfConfigured();
-    return true;
-  } catch (e) {
-    showToast('Erro ao guardar barbeiros. Tenta usar uma foto menor.', 'error');
-    return false;
   }
-}
-
-function initBarbersManagement() {
-  if (!localStorage.getItem(STORAGE_KEY_BARBERS)) {
-    localStorage.setItem(STORAGE_KEY_BARBERS, JSON.stringify(DEFAULT_FACTORY_BARBERS));
-  }
-  renderBarbersList();
-  updateDashboardStats();
+  return ok;
 }
 
 function renderBarbersList() {
@@ -1414,7 +1159,7 @@ function clearBarberPhotoPreview() {
   currentPreparedBarberPhoto = null;
 }
 
-function handleAddBarber(e) {
+async function handleAddBarber(e) {
   e.preventDefault();
   const name = document.getElementById('barber-name').value.trim().toUpperCase();
   const chair = document.getElementById('barber-chair').value.trim().toUpperCase();
@@ -1445,7 +1190,7 @@ function handleAddBarber(e) {
 
   barbers.push(newBarber);
 
-  if (saveBarbers(barbers)) {
+  if (await saveBarbers(barbers)) {
     showToast(`Barbeiro ${name} adicionado com sucesso à equipa!`, 'success');
     document.getElementById('add-barber-form').reset();
     clearBarberPhotoPreview();
@@ -1497,7 +1242,7 @@ function handleEditBarberUrlInput(e) {
   }
 }
 
-function saveEditedBarber(e) {
+async function saveEditedBarber(e) {
   e.preventDefault();
   const id = document.getElementById('edit-barber-id').value;
   const name = document.getElementById('edit-barber-name').value.trim().toUpperCase();
@@ -1521,34 +1266,33 @@ function saveEditedBarber(e) {
     barbers[idx].photo = currentEditBarberPhoto;
   }
 
-  if (saveBarbers(barbers)) {
+  if (await saveBarbers(barbers)) {
     closeEditBarberModal();
     showToast(`Barbeiro ${name} atualizado com sucesso.`, 'success');
   }
 }
 
-function deleteBarber(id) {
+async function deleteBarber(id) {
   if (!confirm('Tens a certeza de que desejas remover esta cadeira/barbeiro da equipa?')) return;
   const barbers = getStoredBarbers().filter(b => b.id !== id);
-  if (saveBarbers(barbers)) {
+  if (await saveBarbers(barbers)) {
     showToast('Barbeiro removido da equipa.', 'info');
   }
 }
 
-function moveBarber(index, direction) {
+async function moveBarber(index, direction) {
   const barbers = getStoredBarbers();
   const targetIndex = index + direction;
   if (targetIndex < 0 || targetIndex >= barbers.length) return;
   const temp = barbers[index];
   barbers[index] = barbers[targetIndex];
   barbers[targetIndex] = temp;
-  saveBarbers(barbers);
+  await saveBarbers(barbers);
 }
 
 function restoreFactoryBarbers() {
-  if (!confirm('Repor as 3 cadeiras e barbeiros originais de fábrica (Eduardo, Fábio e Pedro)?')) return;
-  saveBarbers([...DEFAULT_FACTORY_BARBERS]);
-  showToast('Barbeiros originais de fábrica repostos com sucesso.', 'success');
+  if (!confirm('Repor as 3 cadeiras originais (Eduardo, Fábio e Pedro)?')) return;
+  restoreCollection('barbers', renderBarbersList, 'Barbeiros originais repostos.');
 }
 
 /* ========================================================
@@ -1599,7 +1343,7 @@ function updateDashboardStats() {
   const elAvg = document.getElementById('stat-avg-rating');
   if (elAvg) {
     if (feedbackCount === 0) {
-      elAvg.textContent = '5.0 ★';
+      elAvg.textContent = '—';
     } else {
       const sum = feedbacks.reduce((acc, f) => acc + (Number(f.rating) || 5), 0);
       const avg = (sum / feedbackCount).toFixed(1);
@@ -1607,22 +1351,6 @@ function updateDashboardStats() {
     }
   }
 
-  // 5. Espaço usado
-  updateStorageStats();
-}
-
-function updateStorageStats() {
-  let totalBytes = 0;
-  for (let i = 0; i < localStorage.length; i++) {
-    const key = localStorage.key(i);
-    if (key && key.startsWith('clandestina_')) {
-      const val = localStorage.getItem(key);
-      if (val) totalBytes += (key.length + val.length) * 2;
-    }
-  }
-  const kb = Math.round(totalBytes / 1024);
-  const el = document.getElementById('stat-storage-used');
-  if (el) el.textContent = `~${kb} KB em cache`;
 }
 
 /* ========================================================
@@ -1654,27 +1382,27 @@ async function handleChangePassword(e) {
   const newPwd = document.getElementById('pwd-new').value;
   const confirmPwd = document.getElementById('pwd-confirm').value;
   const alertBox = document.getElementById('pwd-modal-alert');
+  const fail = msg => { alertBox.textContent = msg; alertBox.classList.remove('hidden'); };
 
-  if (newPwd !== confirmPwd) {
-    alertBox.textContent = 'A nova palavra-passe e a confirmação não coincidem.';
-    alertBox.classList.remove('hidden');
-    return;
+  if (newPwd !== confirmPwd) return fail('A nova palavra-passe e a confirmação não coincidem.');
+
+  try {
+    const session = await authRequest('password', { email: readSession().email, password: current });
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  } catch (err) {
+    return fail('Palavra-passe atual incorreta.');
   }
-
-  const storedHash = localStorage.getItem(STORAGE_KEY_PASS_HASH) || DEFAULT_PASS_HASH;
-  const currentHash = await sha256(current);
-
-  if (currentHash !== storedHash) {
-    alertBox.textContent = 'Palavra-passe atual incorreta.';
-    alertBox.classList.remove('hidden');
-    return;
+  try {
+    await api('/auth/v1/user', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: newPwd })
+    });
+  } catch (err) {
+    return fail('A nova palavra-passe não foi aceite. Usa uma mais longa e diferente.');
   }
-
-  const newHash = await sha256(newPwd);
-  localStorage.setItem(STORAGE_KEY_PASS_HASH, newHash);
-
   closeChangePasswordModal();
-  showToast('Palavra-passe de administrador alterada com sucesso!', 'success');
+  showToast('Palavra-passe alterada com sucesso!', 'success');
 }
 
 /* ========================================================
@@ -1686,41 +1414,16 @@ async function handleChangePassword(e) {
 let servicesFilterTerm = '';
 
 function getStoredServices() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY_SERVICES);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
-      }
-    }
-  } catch (e) {
-    console.warn('Erro ao ler serviços do localStorage:', e);
-  }
-  return [...DEFAULT_FACTORY_SERVICES];
+  return structuredClone(db.services);
 }
 
-function saveServices(services) {
-  try {
-    localStorage.setItem(STORAGE_KEY_SERVICES, JSON.stringify(services));
-    markLocalDataUpdated();
+async function saveServices(items) {
+  const ok = await saveCollection('services', items);
+  if (ok) {
     renderServicesList(servicesFilterTerm);
     updateDashboardStats();
-    window.dispatchEvent(new Event('storage'));
-    syncToCloudIfConfigured();
-    return true;
-  } catch (e) {
-    showToast('Erro ao guardar alterações nos serviços.', 'error');
-    return false;
   }
-}
-
-function initServicesManagement() {
-  if (!localStorage.getItem(STORAGE_KEY_SERVICES)) {
-    localStorage.setItem(STORAGE_KEY_SERVICES, JSON.stringify(DEFAULT_FACTORY_SERVICES));
-  }
-  renderServicesList();
-  updateDashboardStats();
+  return ok;
 }
 
 function handleFilterServices(e) {
@@ -1848,7 +1551,7 @@ function renderServicesList(filterTerm = '') {
   }).join('');
 }
 
-function quickSaveServicePrice(serviceId) {
+async function quickSaveServicePrice(serviceId) {
   const input = document.getElementById('quick-price-' + serviceId);
   if (!input) return;
 
@@ -1868,7 +1571,7 @@ function quickSaveServicePrice(serviceId) {
   const oldPrice = services[serviceIndex].price;
   services[serviceIndex].price = newPrice;
 
-  if (saveServices(services)) {
+  if (await saveServices(services)) {
     showToast('Preço de "' + services[serviceIndex].name + '" atualizado de ' + oldPrice + ' € para ' + newPrice + ' € com sucesso!', 'success');
   }
 }
@@ -1905,7 +1608,7 @@ function closeEditServiceModal() {
   }
 }
 
-function saveEditedService(event) {
+async function saveEditedService(event) {
   event.preventDefault();
   const id = document.getElementById('edit-service-id').value;
   const name = document.getElementById('edit-service-name').value.trim();
@@ -1936,19 +1639,15 @@ function saveEditedService(event) {
   services[serviceIndex].description = description;
   services[serviceIndex].highlighted = highlighted;
 
-  if (saveServices(services)) {
+  if (await saveServices(services)) {
     closeEditServiceModal();
     showToast('Serviço "' + name + '" atualizado com sucesso para ' + price + ' €!', 'success');
   }
 }
 
 function restoreFactoryServices() {
-  if (!confirm('Tens a certeza que queres repor todos os preços e serviços originais da barbearia? Todas as alterações personalizadas serão repostas.')) {
-    return;
-  }
-
-  saveServices([...DEFAULT_FACTORY_SERVICES]);
-  showToast('Tabela de preços original reposta com sucesso.', 'success');
+  if (!confirm('Repor todos os preços e serviços originais? As alterações personalizadas perdem-se.')) return;
+  restoreCollection('services', () => renderServicesList(servicesFilterTerm), 'Tabela de preços original reposta.');
 }
 
 
@@ -1996,87 +1695,8 @@ function escapeHtml(str) {
 /* ========================================================
    PUBLICAÇÃO, EXPORTAÇÃO JSON & SINCRONIZAÇÃO NA CLOUD
    ======================================================== */
-function markLocalDataUpdated(ts = Date.now()) {
-  try {
-    localStorage.setItem(STORAGE_KEY_UPDATED_AT, String(ts));
-  } catch (e) {}
-}
-
-function getEffectiveCloudConfig() {
-  const staticCfg = window.CLANDESTINA_CLOUD || {};
-  let localCfg = {};
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY_CLOUD_CFG);
-    if (raw) localCfg = JSON.parse(raw) || {};
-  } catch (e) {}
-
-  return {
-    supabaseUrl: (localCfg.supabaseUrl || staticCfg.supabaseUrl || '').trim().replace(/\/+$/, ''),
-    supabaseAnonKey: (localCfg.supabaseAnonKey || staticCfg.supabaseAnonKey || '').trim(),
-    tableName: (localCfg.tableName || staticCfg.tableName || 'clandestina_state').trim(),
-    rowId: (localCfg.rowId || staticCfg.rowId || 'production').trim()
-  };
-}
-
-function isCloudConfigured() {
-  const cfg = getEffectiveCloudConfig();
-  return Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
-}
-
-function updateCloudStatusBadge(customLabel = null, isOk = null) {
-  const badge = document.getElementById('cloud-status-badge');
-  if (!badge) return;
-
-  if (customLabel) {
-    badge.textContent = customLabel;
-    badge.className = isOk
-      ? 'px-2 py-0.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[9px] uppercase rounded-sm'
-      : 'px-2 py-0.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-[9px] uppercase rounded-sm';
-    return;
-  }
-
-  if (isCloudConfigured()) {
-    badge.textContent = 'Cloud Supabase Ligado';
-    badge.className = 'px-2 py-0.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[9px] uppercase rounded-sm';
-  } else {
-    badge.textContent = 'Modo Local (Este Dispositivo)';
-    badge.className = 'px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-400 font-mono text-[9px] uppercase rounded-sm';
-  }
-}
-
-function buildSiteDataPayload() {
-  const updatedAt = parseInt(localStorage.getItem(STORAGE_KEY_UPDATED_AT) || '0', 10) || Date.now();
-  return {
-    version: 1,
-    updatedAt,
-    barbers: getStoredBarbers(),
-    photos: getStoredPhotos(),
-    feedbacks: getStoredFeedbacks(),
-    services: getStoredServices()
-  };
-}
-
-function applySiteDataPayload(payload, markTs = true) {
-  if (!payload || typeof payload !== 'object') return false;
-  if (Array.isArray(payload.photos)) localStorage.setItem(STORAGE_KEY_PHOTOS, JSON.stringify(payload.photos));
-  if (Array.isArray(payload.feedbacks)) localStorage.setItem(STORAGE_KEY_FEEDBACKS, JSON.stringify(payload.feedbacks));
-  if (Array.isArray(payload.barbers)) localStorage.setItem(STORAGE_KEY_BARBERS, JSON.stringify(payload.barbers));
-  if (Array.isArray(payload.services)) localStorage.setItem(STORAGE_KEY_SERVICES, JSON.stringify(payload.services));
-  if (markTs) {
-    markLocalDataUpdated(Number(payload.updatedAt) || Date.now());
-  }
-  renderPhotosList();
-  renderFeedbacksList();
-  renderBarbersList();
-  renderServicesList(servicesFilterTerm);
-  updateDashboardStats();
-  window.dispatchEvent(new Event('storage'));
-  return true;
-}
-
 function exportSiteDataJson() {
-  const payload = buildSiteDataPayload();
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -2085,227 +1705,17 @@ function exportSiteDataJson() {
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
-  showToast('Ficheiro site-data.json exportado! Substitui-o em assets/data/site-data.json para publicar.', 'success');
-}
-
-function importSiteDataJson(event) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result || '{}'));
-      const hasKnownKeys = Array.isArray(parsed.photos) || Array.isArray(parsed.feedbacks) || Array.isArray(parsed.barbers) || Array.isArray(parsed.services);
-      if (!hasKnownKeys) {
-        showToast('Ficheiro JSON inválido ou sem dados da barbearia.', 'error');
-        return;
-      }
-      applySiteDataPayload(parsed, true);
-      syncToCloudIfConfigured();
-      showToast('Backup JSON importado e aplicado com sucesso!', 'success');
-    } catch (err) {
-      showToast('Erro ao ler ficheiro JSON. Verifica o formato.', 'error');
-    } finally {
-      event.target.value = '';
-    }
-  };
-  reader.readAsText(file);
-}
-
-let cloudSyncTimer = null;
-function syncToCloudIfConfigured(immediate = false) {
-  if (!isCloudConfigured()) return;
-  clearTimeout(cloudSyncTimer);
-  const run = async () => {
-    const ok = await pushToCloud(false);
-    if (ok) {
-      updateCloudStatusBadge('Sincronizado na Cloud', true);
-    }
-  };
-  if (immediate) {
-    run();
-  } else {
-    cloudSyncTimer = setTimeout(run, 400);
-  }
-}
-
-async function pushToCloud(showNotifications = true) {
-  const cfg = getEffectiveCloudConfig();
-  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-    if (showNotifications) showToast('Configura primeiro o URL e a Key do Supabase.', 'error');
-    return false;
-  }
-
-  const payload = buildSiteDataPayload();
-  const endpoint = `${cfg.supabaseUrl}/rest/v1/${encodeURIComponent(cfg.tableName)}?on_conflict=id`;
-
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': cfg.supabaseAnonKey,
-        'Authorization': `Bearer ${cfg.supabaseAnonKey}`,
-        'Prefer': 'resolution=merge-duplicates,return=minimal'
-      },
-      body: JSON.stringify({
-        id: cfg.rowId,
-        data: payload,
-        updated_at: new Date(payload.updatedAt).toISOString()
-      })
-    });
-
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(`HTTP ${res.status} ${errText}`);
-    }
-
-    if (showNotifications) {
-      showToast('Dados publicados na Cloud com sucesso!', 'success');
-    }
-    updateCloudStatusBadge('Sincronizado na Cloud', true);
-    return true;
-  } catch (err) {
-    console.warn('Falha ao publicar na Cloud:', err);
-    updateCloudStatusBadge('Erro na Cloud', false);
-    if (showNotifications) {
-      showToast('Erro ao ligar ao Supabase. Confirma o URL, Key e tabela SQL.', 'error');
-    }
-    return false;
-  }
-}
-
-async function pullFromCloud(silent = false) {
-  const cfg = getEffectiveCloudConfig();
-  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-    if (!silent) showToast('Preenche o URL e a Key do Supabase primeiro.', 'error');
-    return false;
-  }
-
-  const endpoint = `${cfg.supabaseUrl}/rest/v1/${encodeURIComponent(cfg.tableName)}?id=eq.${encodeURIComponent(cfg.rowId)}&select=data,updated_at`;
-  try {
-    const res = await fetch(endpoint, {
-      headers: {
-        'apikey': cfg.supabaseAnonKey,
-        'Authorization': `Bearer ${cfg.supabaseAnonKey}`
-      },
-      cache: 'no-store'
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rows = await res.json();
-    if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
-      const remoteData = rows[0].data;
-      const remoteTs = Number(remoteData.updatedAt) || new Date(rows[0].updated_at || 0).getTime() || 0;
-      const localTs = parseInt(localStorage.getItem(STORAGE_KEY_UPDATED_AT) || '0', 10);
-      if (!silent || remoteTs > localTs) {
-        applySiteDataPayload(remoteData, true);
-        if (!silent) showToast('Dados descarregados da Cloud com sucesso!', 'success');
-      }
-      updateCloudStatusBadge('Sincronizado na Cloud', true);
-      return true;
-    } else if (!silent) {
-      showToast('Ainda não existem dados guardados na Cloud.', 'info');
-    }
-  } catch (err) {
-    console.warn('Erro ao ler da Cloud:', err);
-    if (!silent) showToast('Não foi possível ler da Cloud. Verifica as credenciais.', 'error');
-  }
-  return false;
-}
-
-async function hydrateDashboardInitialData() {
-  if (isCloudConfigured()) {
-    await pullFromCloud(true);
-    return;
-  }
-  // Sem alterações locais anteriores, tentar carregar assets/data/site-data.json
-  const hasLocalTimestamp = Boolean(localStorage.getItem(STORAGE_KEY_UPDATED_AT));
-  if (!hasLocalTimestamp) {
-    try {
-      const res = await fetch(`assets/data/site-data.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        applySiteDataPayload(data, false);
-      }
-    } catch (e) {}
-  }
-}
-
-function openCloudSyncModal() {
-  const cfg = getEffectiveCloudConfig();
-  const urlInput = document.getElementById('cloud-supabase-url');
-  const keyInput = document.getElementById('cloud-supabase-key');
-  const alertBox = document.getElementById('cloud-modal-alert');
-
-  if (urlInput) urlInput.value = cfg.supabaseUrl;
-  if (keyInput) keyInput.value = cfg.supabaseAnonKey;
-  if (alertBox) alertBox.classList.add('hidden');
-
-  const modal = document.getElementById('cloud-modal');
-  if (modal) {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-}
-
-function closeCloudSyncModal() {
-  const modal = document.getElementById('cloud-modal');
-  if (modal) {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-}
-
-async function saveCloudConfigAndSync(event) {
-  event.preventDefault();
-  const url = (document.getElementById('cloud-supabase-url').value || '').trim().replace(/\/+$/, '');
-  const key = (document.getElementById('cloud-supabase-key').value || '').trim();
-  const alertBox = document.getElementById('cloud-modal-alert');
-
-  if (!url || !key) {
-    if (alertBox) {
-      alertBox.textContent = 'Preenche ambos os campos (Project URL e Anon Key).';
-      alertBox.classList.remove('hidden');
-    }
-    return;
-  }
-
-  localStorage.setItem(STORAGE_KEY_CLOUD_CFG, JSON.stringify({ supabaseUrl: url, supabaseAnonKey: key }));
-  updateCloudStatusBadge('A publicar...', false);
-
-  const ok = await pushToCloud(true);
-  if (ok) {
-    closeCloudSyncModal();
-  } else if (alertBox) {
-    alertBox.textContent = 'Ligação falhou. Confirma se executaste o SQL no Supabase e se o URL/Key estão corretos.';
-    alertBox.classList.remove('hidden');
-  }
-}
-
-function clearCloudConfig() {
-  localStorage.removeItem(STORAGE_KEY_CLOUD_CFG);
-  const urlInput = document.getElementById('cloud-supabase-url');
-  const keyInput = document.getElementById('cloud-supabase-key');
-  if (urlInput) urlInput.value = '';
-  if (keyInput) keyInput.value = '';
-  updateCloudStatusBadge();
-  showToast('Sincronização Cloud desligada neste dispositivo.', 'info');
-  closeCloudSyncModal();
+  showToast('Cópia de segurança descarregada.', 'success');
 }
 
 /* ========================================================
    INICIALIZAÇÃO NO CARREGAMENTO DA PÁGINA
    ======================================================== */
 window.addEventListener('DOMContentLoaded', () => {
-  checkLockout();
+  // Limpa o que versões anteriores deixaram no navegador
+  try {
+    Object.keys(localStorage).filter(k => k.startsWith('clandestina_')).forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
 
-  if (checkActiveSession()) {
-    startDashboardSession();
-  } else {
-    const authScreen = document.getElementById('auth-screen');
-    const appEl = document.getElementById('dashboard-app');
-    if (authScreen) authScreen.classList.remove('hidden');
-    if (appEl) appEl.classList.add('hidden');
-  }
+  if (readSession() && getConfig().url) startDashboardSession();
 });

@@ -5,15 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Favicon / Ícone do Site (Logo Oficial) -->
-  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
-  <link rel="icon" type="image/png" href="assets/images/logo_semfundo.png">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="assets/images/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
   <title>Termos, Condições & Privacidade | Barbearia Clandestina • Abrantes</title>
   
-  <!-- Tailwind CSS CDN & Configuração Externa -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind-config.js"></script>
   
   <!-- Google Fonts: Bebas Neue, Space Mono, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +17,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
 
   <!-- Estilos Personalizados da Barbearia Clandestina -->
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
 </head>
 <body class="bg-black text-neutral-300 font-sans selection:bg-white selection:text-black min-h-screen flex flex-col justify-between">
 
@@ -73,7 +70,7 @@
         TERMOS DE SERVIÇO &amp; PRIVACIDADE
       </h1>
       <p class="font-mono text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-2xl">
-        Compromisso de clareza e conformidade com a legislação portuguesa e europeia (RGPD, Decreto-Lei n.º 7/2004 e Lei de Defesa do Consumidor). Última atualização: Novembro de 2026.
+        Compromisso de clareza e conformidade com a legislação portuguesa e europeia (RGPD, Decreto-Lei n.º 7/2004 e Lei de Defesa do Consumidor). Última atualização: Dezembro de 2026.
       </p>
     </div>
 
@@ -91,7 +88,8 @@
         </p>
         <ul class="space-y-1.5 font-mono text-xs text-neutral-400 bg-[#161616] p-4 border border-neutral-800/80 rounded-sm">
           <li>• <strong class="text-neutral-200">Denominação Comercial:</strong> Barbearia Clandestina</li>
-          <li>• <strong class="text-neutral-200">Localização Física:</strong> Centro Histórico de Abrantes, Portugal</li>
+          <li>• <strong class="text-neutral-200">Localização Física:</strong> Rua do Montepio Abrantino 16, R/C E, 2200-049 Abrantes</li>
+          <li>• <strong class="text-neutral-200">Telefone:</strong> <a href="tel:+351966072727" class="text-white underline">966 072 727</a></li>
           <li>• <strong class="text-neutral-200">Plataforma de Reservas Oficial:</strong> <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" class="text-white underline">buk.pt/barbearia-clandestina</a></li>
           <li>• <strong class="text-neutral-200">Contacto / Redes:</strong> Instagram <a href="https://instagram.com/abarbeariaclandestina" target="_blank" class="text-white underline">@abarbeariaclandestina</a></li>
         </ul>
@@ -182,7 +180,7 @@
           </li>
           <li class="flex items-start gap-2">
             <i class="fa-solid fa-check text-white mt-0.5"></i>
-            <span><strong class="text-white">Armazenamento Local Estritamente Técnico:</strong> Utilizamos apenas funcionalidades de armazenamento local do seu próprio navegador (<code class="text-neutral-300">localStorage</code>) para guardar preferências visuais e operacionais da interface de forma temporária.</span>
+            <span><strong class="text-white">Sem Armazenamento no Navegador:</strong> O sítio público não guarda dados no seu navegador. O conteúdo é lido de uma base de dados alojada no serviço Supabase.</span>
           </li>
           <li class="flex items-start gap-2">
             <i class="fa-solid fa-check text-white mt-0.5"></i>

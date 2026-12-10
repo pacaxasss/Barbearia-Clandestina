@@ -1,0 +1,1 @@
+module.exports={"theme":{"extend":{"colors":{"brand":{"black":"#0a0a0a","card":"#121212","cardAlt":"#181818","border":"#262626","amber":"#D4AF37"}},"fontFamily":{"title":["\"Bebas Neue\"","Impact","sans-serif"],"mono":["\"Space Mono\"","monospace"],"sans":["\"Plus Jakarta Sans\"","sans-serif"]}}},"content":["./dashboard.html","./assets/js/dashboard.js"]}

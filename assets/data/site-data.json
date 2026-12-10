@@ -1,42 +1,40 @@
 {
-  "version": 1,
-  "updatedAt": 1700000000000,
   "barbers": [
     {
       "id": "barber-1",
       "chair": "CADEIRA 01",
       "name": "EDUARDO",
-      "badge": "Eduardo",
+      "badge": "MESTRE BARBEIRO",
       "photo": "assets/images/eduardo.jpeg",
       "photoPosition": "object-[50%_32%]",
-      "specialty": "Especialista em Degradê & Fade Cirúrgico",
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "icon": "fa-scissors",
-      "borderTopColor": "border-t-white"
+      "borderTopColor": "border-t-white",
+      "specialty": "Especialista em Degradê & Fade Cirúrgico"
     },
     {
       "id": "barber-2",
       "chair": "CADEIRA 02",
       "name": "FÁBIO",
-      "badge": "Fábio",
+      "badge": "MESTRE BARBEIRO",
       "photo": "assets/images/fabio.jpeg",
       "photoPosition": "object-[50%_28%]",
-      "specialty": "Mestre em Barboterapia & Toalha Quente",
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "icon": "fa-bolt",
-      "borderTopColor": "border-t-neutral-400"
+      "borderTopColor": "border-t-neutral-400",
+      "specialty": "Mestre em Barboterapia & Toalha Quente"
     },
     {
       "id": "barber-3",
       "chair": "CADEIRA 03",
       "name": "PEDRO",
-      "badge": "Pedro",
+      "badge": "MESTRE BARBEIRO",
       "photo": "assets/images/pedro.jpeg",
       "photoPosition": "object-[50%_36%]",
-      "specialty": "Cortes Modernos, Texturização & Tesoura",
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "icon": "fa-fire",
-      "borderTopColor": "border-t-neutral-400"
+      "borderTopColor": "border-t-neutral-400",
+      "specialty": "Cortes Modernos, Texturização & Tesoura"
     }
   ],
   "photos": [
@@ -45,60 +43,31 @@
       "src": "assets/images/5_anos.jpg",
       "title": "5 ANOS EM ABRANTES",
       "caption": "5 Anos de Barbearia Clandestina em Abrantes",
-      "pinned": false,
-      "createdAt": 1000
+      "pinned": false
     },
     {
       "id": "photo-default-2",
       "src": "assets/images/arte_tesoura.jpg",
       "title": "ARTE NA TESOURA",
       "caption": "A Arte e o Detalhe da Tesoura de Barbeiro",
-      "pinned": false,
-      "createdAt": 1001
+      "pinned": false
     },
     {
       "id": "photo-default-3",
       "src": "assets/images/life_clandestina.jpg",
       "title": "O ESPAÇO REAL",
       "caption": "Ambiente da Barbearia Clandestina",
-      "pinned": false,
-      "createdAt": 1002
+      "pinned": false
     },
     {
       "id": "photo-default-4",
       "src": "assets/images/cartao_cliente.jpeg",
       "title": "CADERNETA & LEALDADE",
       "caption": "Cartão Cliente e Sistema de Lealdade",
-      "pinned": false,
-      "createdAt": 1003
+      "pinned": false
     }
   ],
-  "feedbacks": [
-    {
-      "id": "fb-1",
-      "author": "Rui Ferreira",
-      "tag": "Cliente Habitual • Corte & Barba",
-      "rating": 5,
-      "date": "Há 2 semanas",
-      "text": "A melhor barbearia de Abrantes sem qualquer margem de dúvida. O detalhe na navalha, a música e o ambiente fazem toda a diferença. Sais de lá sempre impecável."
-    },
-    {
-      "id": "fb-2",
-      "author": "Gonçalo Mendes",
-      "tag": "Corte Degradé • Fade",
-      "rating": 5,
-      "date": "Há 1 mês",
-      "text": "Cuidado sem pressas levado à risca. Não é daquelas barbearias que te despacham em 15 minutos; aqui há mestria, técnica e respeito pelo corte."
-    },
-    {
-      "id": "fb-3",
-      "author": "Tiago Antunes",
-      "tag": "Tratamento de Barba Completo",
-      "rating": 5,
-      "date": "Há 2 meses",
-      "text": "A toalha quente, o óleo e o alinhamento da barba na lâmina são de outro nível. O sistema da caderneta de fidelização é um bónus espetacular."
-    }
-  ],
+  "feedbacks": [],
   "services": [
     {
       "id": "srv-1",
@@ -112,7 +81,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR CORTE",
       "highlighted": false,
-      "sound": "sound.playHairCutClipper(1.4)"
+      "steam": false
     },
     {
       "id": "srv-2",
@@ -126,7 +95,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR CORTE + BARBA",
       "highlighted": false,
-      "sound": "sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);"
+      "steam": true
     },
     {
       "id": "srv-3",
@@ -140,7 +109,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR COMBO VIP",
       "highlighted": true,
-      "sound": "sound.playWaterSpray(); setTimeout(() => sound.playRazorStrop(), 300);"
+      "steam": true
     },
     {
       "id": "srv-4",
@@ -154,7 +123,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR BARBA",
       "highlighted": false,
-      "sound": "sound.playRazorStrop()"
+      "steam": false
     },
     {
       "id": "srv-5",
@@ -168,7 +137,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR SÉNIOR",
       "highlighted": false,
-      "sound": "sound.playRealScissors()"
+      "steam": false
     },
     {
       "id": "srv-6",
@@ -182,7 +151,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR BARBOTERAPIA",
       "highlighted": false,
-      "sound": "sound.playWaterSpray()"
+      "steam": true
     },
     {
       "id": "srv-7",
@@ -196,7 +165,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR TRATAMENTO TOTAL",
       "highlighted": false,
-      "sound": "sound.playWaterSpray(); sound.playHairCutClipper(1.2);"
+      "steam": true
     },
     {
       "id": "srv-8",
@@ -210,7 +179,7 @@
       "bookingUrl": "https://buk.pt/barbearia-clandestina",
       "bookingText": "MARCAR TRATAMENTO DE ROSTO",
       "highlighted": false,
-      "sound": "sound.playWaterSpray()"
+      "steam": true
     }
   ]
 }

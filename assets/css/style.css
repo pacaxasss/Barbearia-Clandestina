@@ -552,7 +552,19 @@
       }
     }
 
+/* Telemóvel: entra logo no site, sem animação de abertura */
+@media (max-width: 768px) {
+  #intro-gate { display: none !important; }
+}
 
-
-
-
+/* Flash ao abrir uma fotografia */
+#camera-flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1100;
+  transition: opacity 0.25s ease;
+}
+#camera-flash.flash { opacity: 0.8; transition: none; }
