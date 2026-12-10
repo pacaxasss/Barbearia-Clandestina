@@ -661,7 +661,7 @@
         const detailsId = `barber-card-details-${index + 1}`;
 
         return `
-        <article onmouseenter="if(window.sound) sound.playRazorStrop()" class="barber-card ${index === 0 ? 'is-expanded' : ''} w-full reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${esc(borderTop)} bg-[#121212] rounded-sm shadow-xl">
+        <article onmouseenter="if(window.sound) sound.playRazorStrop()" class="barber-card ${index === 0 ? 'is-expanded' : ''} w-full reveal is-visible ${staggerClass} razor-sheen-card border border-neutral-800 border-t-2 ${esc(borderTop)} rounded-sm shadow-xl">
           <button type="button" class="barber-card-toggle" data-barber-name="${safeName}" aria-expanded="${index === 0}" aria-controls="${detailsId}" aria-label="Mostrar detalhes de ${safeName}">
             <img src="${safePhoto}" alt="" class="barber-card-image ${esc(safePhotoPos)}">
             <span class="barber-card-image-shade" aria-hidden="true"></span>
@@ -681,7 +681,7 @@
           </button>
           <div id="${detailsId}" class="barber-card-details" aria-hidden="${index !== 0}" ${index !== 0 ? 'inert' : ''}>
             <div class="barber-card-details-inner">
-              <a href="${safeBooking}" target="_blank" rel="noopener noreferrer" aria-label="Marcar com ${safeName}, ${safeChair}" onclick="if(window.sound) sound.playHairCutClipper(1.2)" class="barber-card-booking interactive-el w-full bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-title uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95">
+              <a href="${safeBooking}" target="_blank" rel="noopener noreferrer" aria-label="Marcar com ${safeName}, ${safeChair}" onclick="if(window.sound) sound.playHairCutClipper(1.2)" class="barber-card-booking interactive-el w-full hover:bg-white text-neutral-300 hover:text-black font-title uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-neutral-800 hover:border-white rounded-sm shadow-sm active:scale-95">
                 <span><strong class="font-black">MARCAR</strong> ${safeChair}</span>
                 <i class="fa-solid fa-scissors text-xs"></i>
               </a>
