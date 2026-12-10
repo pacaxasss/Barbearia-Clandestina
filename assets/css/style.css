@@ -628,39 +628,11 @@
       bottom: 4.5rem;
     }
 
-    #barbers-grid .barber-card-collapsed-label {
-      display: none;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.25rem;
-      line-height: 1;
-      letter-spacing: 0.04em;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
     #barbers-grid .barber-card-expanded-info {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 0.25rem;
-    }
-
-    #barbers-grid .barber-card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.35rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    #barbers-grid .barber-card-badge,
-    #barbers-grid .barber-card-chair {
-      padding: 0.15rem 0.35rem;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(0, 0, 0, 0.68);
     }
 
     #barbers-grid .barber-card-name {
@@ -669,14 +641,6 @@
       font-size: clamp(1.8rem, 3vw, 2.6rem);
       line-height: 0.95;
       letter-spacing: 0.04em;
-    }
-
-    #barbers-grid .barber-card-specialty {
-      color: rgba(255, 255, 255, 0.9);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      line-height: 1.35;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
     }
 
     #barbers-grid .barber-card-chevron {
@@ -749,10 +713,6 @@
 
       #barbers-grid .barber-card-number {
         display: block;
-      }
-
-      #barbers-grid .barber-card-collapsed-label {
-        display: none;
       }
 
       #barbers-grid .barber-card-expanded-info {

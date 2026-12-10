@@ -654,8 +654,6 @@
         const safePhotoPos = barber.photoPosition || DEFAULT_BARBER_POSITIONS[barber.id] || 'object-[50%_25%]';
         const safeName = esc(barber.name || 'Barbeiro');
         const safeChair = esc(barber.chair || `CADEIRA ${String(index + 1).padStart(2, '0')}`);
-        const safeBadge = esc(barber.badge || barber.name || '');
-        const safeSpecialty = esc(barber.specialty || '');
         const safeBooking = esc(safeUrl(barber.bookingUrl, 'https://buk.pt/barbearia-clandestina'));
         const number = String(index + 1).padStart(2, '0');
         const detailsId = `barber-card-details-${index + 1}`;
@@ -667,14 +665,8 @@
             <span class="barber-card-image-shade" aria-hidden="true"></span>
             <span class="barber-card-number" aria-hidden="true">${number}</span>
             <span class="barber-card-copy">
-              <span class="barber-card-collapsed-label">${number} <span aria-hidden="true">•</span> ${safeName}</span>
               <span class="barber-card-expanded-info">
-                <span class="barber-card-meta">
-                  <span class="barber-card-badge">${safeBadge}</span>
-                  <span class="barber-card-chair">${safeChair}</span>
-                </span>
                 <span class="barber-card-name">${safeName}</span>
-                <span class="barber-card-specialty">${safeSpecialty}</span>
               </span>
             </span>
             <span class="barber-card-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
