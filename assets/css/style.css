@@ -536,7 +536,6 @@
 
     #barbers-grid .barber-card {
       position: relative;
-      align-self: start;
       min-width: 0;
       overflow: hidden;
       padding: 0;
@@ -546,8 +545,8 @@
       position: relative;
       display: block;
       width: 100%;
-      height: clamp(17.5rem, 24vw, 22rem);
-      min-height: 0;
+      aspect-ratio: 6 / 5;
+      min-height: 280px;
       padding: 0;
       overflow: hidden;
       border: 0;
@@ -555,23 +554,6 @@
       color: #fff;
       text-align: left;
       cursor: pointer;
-      transition: height 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    #barbers-grid .barber-card:not(.is-expanded) .barber-card-toggle {
-      height: 6.5rem;
-    }
-
-    #barbers-grid .barber-card:not(.is-expanded) .barber-card-number {
-      display: none;
-    }
-
-    #barbers-grid .barber-card:not(.is-expanded) .barber-card-collapsed-label {
-      display: block;
-    }
-
-    #barbers-grid .barber-card:not(.is-expanded) .barber-card-expanded-info {
-      display: none;
     }
 
     #barbers-grid .barber-card-toggle:focus-visible {
@@ -749,10 +731,13 @@
 
       #barbers-grid .barber-card-toggle {
         height: 6.5rem;
+        min-height: 0;
+        aspect-ratio: auto;
+        transition: height 0.38s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       #barbers-grid .barber-card.is-expanded .barber-card-toggle {
-        height: 20rem;
+        height: 15rem;
       }
 
       #barbers-grid .barber-card-image {
