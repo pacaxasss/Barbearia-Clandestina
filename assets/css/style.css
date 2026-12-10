@@ -552,9 +552,16 @@
       }
     }
 
-/* Telemóvel: entra logo no site, sem animação de abertura */
-@media (max-width: 768px) {
-  #intro-gate { display: none !important; }
+/* Mantém a página imóvel enquanto a animação de entrada está visível */
+html.intro-active,
+body.intro-active {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.intro-active,
+#intro-gate {
+  touch-action: none;
 }
 
 /* Flash ao abrir uma fotografia */

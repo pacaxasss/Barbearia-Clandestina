@@ -175,9 +175,20 @@
       if (assemblyStepBadge && labelText) assemblyStepBadge.textContent = labelText;
     }
 
+    function setIntroScrollLock(locked) {
+      document.documentElement.classList.toggle('intro-active', locked);
+      document.body.classList.toggle('intro-active', locked);
+    }
+
+    function hideIntroGate() {
+      if (introGate) introGate.style.display = 'none';
+      setIntroScrollLock(false);
+    }
+
     function runPreloader() {
       if (isLoaderFinished) return;
       if (loaderInterval) clearInterval(loaderInterval);
+      setIntroScrollLock(true);
 
       // Reset dos elementos visuais
       if (assemblyStage) assemblyStage.classList.remove('intro-exit-zoom');
@@ -254,9 +265,9 @@
           introGate.style.opacity = '0';
           introGate.style.pointerEvents = 'none';
           setTimeout(() => {
-            introGate.style.display = 'none';
+            hideIntroGate();
           }, 850);
-        }
+        } else setIntroScrollLock(false);
       }, 1200);
     }
 
@@ -269,9 +280,9 @@
           introGate.style.opacity = '0';
           introGate.style.pointerEvents = 'none';
           setTimeout(() => {
-            introGate.style.display = 'none';
+            hideIntroGate();
           }, 400);
-        }
+        } else setIntroScrollLock(false);
         return;
       }
       finishPreloader();
@@ -283,16 +294,11 @@
       introGate.style.display = 'flex';
       introGate.style.pointerEvents = 'all';
       introGate.style.opacity = '1';
+      setIntroScrollLock(true);
       runPreloader();
     }
 
-    // Iniciar automaticamente no carregamento da página
-    // Em telemóvel a animação nem aparece (ver style.css)
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      isLoaderFinished = true;
-    } else {
-      runPreloader();
-    }
+    runPreloader();
 
     // Tecla ESC para saltar imediatamente
     window.addEventListener('keydown', (e) => {
@@ -324,7 +330,7 @@
       heroVideo.playsInline = true;
 
       const saveData = navigator.connection && navigator.connection.saveData;
-      if (saveData || window.matchMedia('(max-width: 768px)').matches) return;
+      if (saveData) return;
 
       const tryPlayHeroVideo = () => {
         if (!heroVideo.src) return;
@@ -336,12 +342,19 @@
         }
       };
 
-      window.addEventListener('load', () => {
-        heroVideo.src = heroVideo.dataset.src;
+      const startHeroVideo = () => {
+        if (!heroVideo.src) {
+          heroVideo.src = heroVideo.dataset.src;
+          heroVideo.load();
+        }
         tryPlayHeroVideo();
+      };
+
+      window.addEventListener('load', () => {
+        startHeroVideo();
       }, { once: true });
-      window.addEventListener('touchstart', tryPlayHeroVideo, { once: true, passive: true });
-      window.addEventListener('click', tryPlayHeroVideo, { once: true, passive: true });
+      window.addEventListener('touchstart', startHeroVideo, { once: true, passive: true });
+      window.addEventListener('click', startHeroVideo, { once: true, passive: true });
 
       if ('IntersectionObserver' in window) {
         const heroSection = document.getElementById('home');
@@ -349,7 +362,7 @@
           const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
               if (entry.isIntersecting) {
-                tryPlayHeroVideo();
+                startHeroVideo();
               } else if (!heroVideo.paused) {
                 heroVideo.pause();
               }
