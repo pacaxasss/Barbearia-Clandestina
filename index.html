@@ -457,7 +457,7 @@
       <!-- Painel de Ações & Marcação -->
       <div class="flex items-center gap-2.5 sm:gap-3">
         <!-- Botão Marcar Discreto na Barra Superior (evita competir com o CTA principal da Hero) -> Plataforma Buk.pt -->
-        <a href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="interactive-el hidden sm:flex px-4 sm:px-5 py-2 bg-transparent hover:bg-white text-white hover:text-black border border-white/30 hover:border-white font-title text-xs sm:text-sm uppercase tracking-wider transition-all items-center gap-1.5 sm:gap-2 active:scale-95 rounded-sm">
+        <a id="header-booking-link" href="https://buk.pt/barbearia-clandestina" target="_blank" rel="noopener noreferrer" onclick="if(window.sound) sound.playScissors()" class="interactive-el hidden sm:flex px-4 sm:px-5 py-2 bg-transparent hover:bg-white text-white hover:text-black border border-white/30 hover:border-white font-title text-xs sm:text-sm uppercase tracking-wider transition-all items-center gap-1.5 sm:gap-2 active:scale-95 rounded-sm">
           <span><strong class="font-bold">MARCAR</strong> SERVIÇOS</span>
           <i class="fa-solid fa-scissors text-[10px] sm:text-xs"></i>
         </a>
@@ -716,7 +716,7 @@
         </p>
       </div>
 
-      <!-- Cartões expansíveis em Mobile e grelha de equipa em Desktop -->
+      <!-- Cartões expansíveis numa grelha adaptativa para mobile, tablet e desktop -->
       <div id="barbers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 lg:gap-6 items-stretch py-1">
         <!-- Renderizado dinamicamente por loadLiveBarbers() -->
       </div>
